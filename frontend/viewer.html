@@ -271,17 +271,28 @@ function toggleCeilings() {
 const EYE_HEIGHT = 1.6;
 const BODY_RADIUS = 0.3;
 const RAY_HEIGHTS = [0.4, 1.0];
+const BODY_SAMPLES = [-1, -0.5, 0, 0.5, 1];
 const walkRay = new THREE.Raycaster();
 const walkOrigin = new THREE.Vector3();
 const walkDir = new THREE.Vector3();
+const walkPerp = new THREE.Vector3();
 
 function blocked(dirX, dirZ, distance) {
   walkDir.set(dirX, 0, dirZ).normalize();
-  for (const h of RAY_HEIGHTS) {
-    walkOrigin.set(camera.position.x, h, camera.position.z);
-    walkRay.set(walkOrigin, walkDir);
-    walkRay.far = distance + BODY_RADIUS;
-    if (walkRay.intersectObjects(state.collisionMeshes, false).length) return true;
+  walkPerp.set(-walkDir.z, 0, walkDir.x);
+  for (const t of BODY_SAMPLES) {
+    const side = t * BODY_RADIUS;
+    const reach = distance + Math.sqrt(Math.max(BODY_RADIUS * BODY_RADIUS - side * side, 0));
+    for (const h of RAY_HEIGHTS) {
+      walkOrigin.set(
+        camera.position.x + walkPerp.x * side,
+        h,
+        camera.position.z + walkPerp.z * side
+      );
+      walkRay.set(walkOrigin, walkDir);
+      walkRay.far = reach;
+      if (walkRay.intersectObjects(state.collisionMeshes, false).length) return true;
+    }
   }
   return false;
 }
