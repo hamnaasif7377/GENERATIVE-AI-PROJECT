@@ -55,8 +55,7 @@
     <div class="sub" id="planName">3D walkthrough</div>
   </div>
   <div id="modes">
-    <button id="orbitBtn" class="active">Orbit</button>
-    <button id="walkBtn">Walk</button>
+    <button id="modeBtn">Orbit / Walk</button>
   </div>
   <button id="ceilingBtn">Ceilings: on</button>
   <button id="fitBtn">Fit</button>
@@ -70,7 +69,7 @@
 
 <div id="hint" class="panel">
   <b>Orbit:</b> drag to rotate · scroll to zoom · click a floor for the room name<br>
-  <b>Walk:</b> click the view, then <b>W A S D</b> to move, <b>Shift</b> to run, <b>Esc</b> to release.
+  <b>Walk:</b> Click to look - WASD move - Shift run - V switch mode - Esc release mouse
 </div>
 
 <div id="toast" class="panel"></div>
@@ -190,6 +189,7 @@ const state = {
   center: new THREE.Vector3(),
   size: new THREE.Vector3(15, 3, 15),
   wallBoxes: [],
+  collisionMeshes: [],
   floorMeshes: [],
   ceilingMeshes: [],
   walkStart: new THREE.Vector3(),
@@ -242,8 +242,7 @@ function fit() {
 function setMode(mode) {
   if (!state.model) return;
   state.mode = mode;
-  document.getElementById('orbitBtn').classList.toggle('active', mode === 'orbit');
-  document.getElementById('walkBtn').classList.toggle('active', mode === 'walk');
+  document.getElementById('modeBtn').classList.toggle('active', mode === 'walk');
   if (mode === 'orbit') {
     pointer.unlock();
     document.getElementById('lock').classList.remove('show');
@@ -254,9 +253,9 @@ function setMode(mode) {
     orbit.enabled = false;
     grid.visible = false;
     camera.position.copy(state.walkStart);
-    camera.position.y = 1.65;
+    camera.position.y = 1.6;
     const look = state.center.clone();
-    look.y = 1.65;
+    look.y = 1.6;
     camera.lookAt(look);
     document.getElementById('lock').classList.add('show');
   }
@@ -269,11 +268,20 @@ function toggleCeilings() {
   document.getElementById('ceilingBtn').textContent = `Ceilings: ${state.ceilings ? 'on' : 'off'}`;
 }
 
-function collides(x, z) {
-  const r = 0.24;
-  for (const b of state.wallBoxes) {
-    if (b.min.y > 1.7 || b.max.y < 0.12) continue; // lintels are above the walker
-    if (x > b.min.x - r && x < b.max.x + r && z > b.min.z - r && z < b.max.z + r) return true;
+const EYE_HEIGHT = 1.6;
+const BODY_RADIUS = 0.3;
+const RAY_HEIGHTS = [0.4, 1.0];
+const walkRay = new THREE.Raycaster();
+const walkOrigin = new THREE.Vector3();
+const walkDir = new THREE.Vector3();
+
+function blocked(dirX, dirZ, distance) {
+  walkDir.set(dirX, 0, dirZ).normalize();
+  for (const h of RAY_HEIGHTS) {
+    walkOrigin.set(camera.position.x, h, camera.position.z);
+    walkRay.set(walkOrigin, walkDir);
+    walkRay.far = distance + BODY_RADIUS;
+    if (walkRay.intersectObjects(state.collisionMeshes, false).length) return true;
   }
   return false;
 }
@@ -291,12 +299,24 @@ function moveWalk(dt) {
   if (state.keys.has('KeyD') || state.keys.has('ArrowRight')) move.add(right);
   if (state.keys.has('KeyA') || state.keys.has('ArrowLeft')) move.sub(right);
   if (move.lengthSq() === 0) return;
-  move.normalize().multiplyScalar((state.keys.has('ShiftLeft') || state.keys.has('ShiftRight') ? 5.2 : 2.6) * dt);
-  const nextX = camera.position.x + move.x;
-  if (!collides(nextX, camera.position.z)) camera.position.x = nextX;
-  const nextZ = camera.position.z + move.z;
-  if (!collides(camera.position.x, nextZ)) camera.position.z = nextZ;
-  camera.position.y = 1.65;
+  const speed = state.keys.has('ShiftLeft') || state.keys.has('ShiftRight') ? 3.0 : 1.4;
+  move.normalize().multiplyScalar(speed * dt);
+  const dist = move.length();
+
+  if (!blocked(move.x, move.z, dist)) {
+    camera.position.x += move.x;
+    camera.position.z += move.z;
+  } else {
+    if (move.x && !blocked(Math.sign(move.x), 0, Math.abs(move.x))) camera.position.x += move.x;
+    if (move.z && !blocked(0, Math.sign(move.z), Math.abs(move.z))) camera.position.z += move.z;
+  }
+
+  // keep the walker inside the building's outer footprint
+  const halfX = Math.max(state.size.x / 2 - BODY_RADIUS, 0);
+  const halfZ = Math.max(state.size.z / 2 - BODY_RADIUS, 0);
+  camera.position.x = Math.min(Math.max(camera.position.x, state.center.x - halfX), state.center.x + halfX);
+  camera.position.z = Math.min(Math.max(camera.position.z, state.center.z - halfZ), state.center.z + halfZ);
+  camera.position.y = EYE_HEIGHT;
 }
 
 function pickRoom(event) {
@@ -327,6 +347,7 @@ function loadModel(url) {
     if (state.model) scene.remove(state.model);
     state.model = gltf.scene;
     state.wallBoxes = [];
+    state.collisionMeshes = [];
     state.floorMeshes = [];
     state.ceilingMeshes = [];
     state.meshCount = 0;
@@ -337,6 +358,8 @@ function loadModel(url) {
       const name = o.name || '';
       const only = params.get('only');
       if (only) o.visible = name.startsWith(only);
+      if (o.visible && (name.startsWith('Wall') || name.startsWith('Door') || name.startsWith('Window')))
+        state.collisionMeshes.push(o);
       o.castShadow = shadowsOn && !(name.startsWith('Ceiling') || name.startsWith('Window'));
       o.receiveShadow = true;
       if (name.startsWith('Wall')) {
@@ -380,21 +403,15 @@ function loadModel(url) {
     });
     scene.add(state.model);
 
-    // start the walker in the largest room, on the floor
-    let best = null;
-    for (const f of state.floorMeshes) {
-      const b = new THREE.Box3().setFromObject(f);
-      const s = b.getSize(new THREE.Vector3());
-      const area = s.x * s.z;
-      if (!best || area > best.area) best = { f, b, area };
-    }
-    if (best) {
-      const c = best.b.getCenter(new THREE.Vector3());
-      state.walkStart.set(c.x, 1.65, c.z);
+    // start the walker in the entrance/first room, on the floor
+    const startFloor = state.floorMeshes.find((f) => /entrance|entry|hall|lobby/i.test(f.name || '')) || state.floorMeshes[0];
+    if (startFloor) {
+      const c = new THREE.Box3().setFromObject(startFloor).getCenter(new THREE.Vector3());
+      state.walkStart.set(c.x, EYE_HEIGHT, c.z);
     } else {
       const b = new THREE.Box3().setFromObject(state.model);
       b.getCenter(state.walkStart);
-      state.walkStart.y = 1.65;
+      state.walkStart.y = EYE_HEIGHT;
     }
 
     frameModel();
@@ -419,8 +436,7 @@ function loadModel(url) {
   });
 }
 
-document.getElementById('orbitBtn').addEventListener('click', () => setMode('orbit'));
-document.getElementById('walkBtn').addEventListener('click', () => setMode('walk'));
+document.getElementById('modeBtn').addEventListener('click', () => setMode(state.mode === 'orbit' ? 'walk' : 'orbit'));
 document.getElementById('fitBtn').addEventListener('click', fit);
 document.getElementById('ceilingBtn').addEventListener('click', toggleCeilings);
 renderer.domElement.addEventListener('click', (e) => {
@@ -434,8 +450,15 @@ renderer.domElement.addEventListener('click', (e) => {
 pointer.addEventListener('unlock', () => {
   if (state.mode === 'walk') document.getElementById('lock').classList.add('show');
 });
+document.getElementById('lock').addEventListener('click', () => {
+  if (state.mode === 'walk' && !pointer.isLocked) {
+    pointer.lock();
+    document.getElementById('lock').classList.remove('show');
+  }
+});
 window.addEventListener('keydown', (e) => {
   state.keys.add(e.code);
+  if (e.code === 'KeyV' && !e.repeat) setMode(state.mode === 'orbit' ? 'walk' : 'orbit');
   if (e.code === 'Escape' && state.mode === 'walk') {
     pointer.unlock();
     document.getElementById('lock').classList.add('show');
