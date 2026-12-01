@@ -10,3 +10,5 @@ pymupdf
 pandas
 tqdm
 scipy
+python-multipart
+trimesh

@@ -1,0 +1,721 @@
+{
+  "plan_id": "chat_layout-93f433",
+  "title": "Chat layout",
+  "units": "m",
+  "grid": 1.0,
+  "plan_width_m": 1.0,
+  "wall_height": 2.7,
+  "plot": {
+    "width_m": 12.0,
+    "depth_m": 10.0
+  },
+  "vertices": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      5.3
+    ],
+    [
+      0.0,
+      10.0
+    ],
+    [
+      3.95,
+      0.0
+    ],
+    [
+      3.95,
+      3.4
+    ],
+    [
+      3.95,
+      5.3
+    ],
+    [
+      3.95,
+      5.9
+    ],
+    [
+      3.95,
+      10.0
+    ],
+    [
+      7.85,
+      3.4
+    ],
+    [
+      7.85,
+      5.9
+    ],
+    [
+      7.85,
+      10.0
+    ],
+    [
+      9.4,
+      0.0
+    ],
+    [
+      9.4,
+      3.4
+    ],
+    [
+      12.0,
+      0.0
+    ],
+    [
+      12.0,
+      3.4
+    ],
+    [
+      12.0,
+      10.0
+    ]
+  ],
+  "walls": [
+    {
+      "id": 0,
+      "a": 0,
+      "b": 1,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        null,
+        3
+      ]
+    },
+    {
+      "id": 1,
+      "a": 1,
+      "b": 2,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        null,
+        4
+      ]
+    },
+    {
+      "id": 2,
+      "a": 3,
+      "b": 4,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": 3,
+      "a": 4,
+      "b": 5,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": 4,
+      "a": 5,
+      "b": 6,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": 5,
+      "a": 6,
+      "b": 7,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": 6,
+      "a": 8,
+      "b": 9,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": 7,
+      "a": 9,
+      "b": 10,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": 8,
+      "a": 11,
+      "b": 12,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 9,
+      "a": 13,
+      "b": 14,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        6,
+        null
+      ]
+    },
+    {
+      "id": 10,
+      "a": 14,
+      "b": 15,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        0,
+        null
+      ]
+    },
+    {
+      "id": 11,
+      "a": 0,
+      "b": 3,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        null,
+        3
+      ]
+    },
+    {
+      "id": 12,
+      "a": 3,
+      "b": 11,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        null,
+        5
+      ]
+    },
+    {
+      "id": 13,
+      "a": 11,
+      "b": 13,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        null,
+        6
+      ]
+    },
+    {
+      "id": 14,
+      "a": 4,
+      "b": 8,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        5,
+        2
+      ]
+    },
+    {
+      "id": 15,
+      "a": 8,
+      "b": 12,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        5,
+        0
+      ]
+    },
+    {
+      "id": 16,
+      "a": 12,
+      "b": 14,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        6,
+        0
+      ]
+    },
+    {
+      "id": 17,
+      "a": 1,
+      "b": 5,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": 18,
+      "a": 6,
+      "b": 9,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": 19,
+      "a": 2,
+      "b": 7,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        4,
+        null
+      ]
+    },
+    {
+      "id": 20,
+      "a": 7,
+      "b": 10,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        1,
+        null
+      ]
+    },
+    {
+      "id": 21,
+      "a": 10,
+      "b": 15,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        0,
+        null
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": 0,
+      "type": "living_room",
+      "name": "Living room",
+      "source_name": "Living room",
+      "windows": 2,
+      "doors": 1,
+      "polygon": [
+        [
+          7.85,
+          3.4
+        ],
+        [
+          12.0,
+          3.4
+        ],
+        [
+          12.0,
+          10.0
+        ],
+        [
+          7.85,
+          10.0
+        ]
+      ],
+      "area_m2": 27.39
+    },
+    {
+      "id": 1,
+      "type": "kitchen",
+      "name": "Kitchen",
+      "source_name": "Kitchen",
+      "windows": 1,
+      "doors": 1,
+      "polygon": [
+        [
+          3.95,
+          5.9
+        ],
+        [
+          7.85,
+          5.9
+        ],
+        [
+          7.85,
+          10.0
+        ],
+        [
+          3.95,
+          10.0
+        ]
+      ],
+      "area_m2": 15.99
+    },
+    {
+      "id": 2,
+      "type": "hall",
+      "name": "Hall",
+      "source_name": "Hall",
+      "windows": 0,
+      "doors": 2,
+      "polygon": [
+        [
+          3.95,
+          3.4
+        ],
+        [
+          7.85,
+          3.4
+        ],
+        [
+          7.85,
+          5.9
+        ],
+        [
+          3.95,
+          5.9
+        ]
+      ],
+      "area_m2": 9.75
+    },
+    {
+      "id": 3,
+      "type": "bedroom",
+      "name": "Master bedroom",
+      "source_name": "Master bedroom",
+      "windows": 1,
+      "doors": 1,
+      "polygon": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          3.95,
+          0.0
+        ],
+        [
+          3.95,
+          5.3
+        ],
+        [
+          0.0,
+          5.3
+        ]
+      ],
+      "area_m2": 20.93
+    },
+    {
+      "id": 4,
+      "type": "bedroom",
+      "name": "Bedroom 2",
+      "source_name": "Bedroom 2",
+      "windows": 1,
+      "doors": 1,
+      "polygon": [
+        [
+          0.0,
+          5.3
+        ],
+        [
+          3.95,
+          5.3
+        ],
+        [
+          3.95,
+          10.0
+        ],
+        [
+          0.0,
+          10.0
+        ]
+      ],
+      "area_m2": 18.57
+    },
+    {
+      "id": 5,
+      "type": "bedroom",
+      "name": "Bedroom 3",
+      "source_name": "Bedroom 3",
+      "windows": 1,
+      "doors": 1,
+      "polygon": [
+        [
+          3.95,
+          0.0
+        ],
+        [
+          9.4,
+          0.0
+        ],
+        [
+          9.4,
+          3.4
+        ],
+        [
+          3.95,
+          3.4
+        ]
+      ],
+      "area_m2": 18.53
+    },
+    {
+      "id": 6,
+      "type": "bathroom",
+      "name": "Bathroom",
+      "source_name": "Bathroom",
+      "windows": 1,
+      "doors": 1,
+      "polygon": [
+        [
+          9.4,
+          0.0
+        ],
+        [
+          12.0,
+          0.0
+        ],
+        [
+          12.0,
+          3.4
+        ],
+        [
+          9.4,
+          3.4
+        ]
+      ],
+      "area_m2": 8.84
+    }
+  ],
+  "openings": [
+    {
+      "id": 0,
+      "kind": "door",
+      "wall": 6,
+      "offset": 0.83,
+      "width": 0.85,
+      "sill": 0.0,
+      "height": 2.05
+    },
+    {
+      "id": 1,
+      "kind": "door",
+      "wall": 7,
+      "offset": 1.62,
+      "width": 0.85,
+      "sill": 0.0,
+      "height": 2.05
+    },
+    {
+      "id": 2,
+      "kind": "door",
+      "wall": 3,
+      "offset": 0.52,
+      "width": 0.85,
+      "sill": 0.0,
+      "height": 2.05
+    },
+    {
+      "id": 3,
+      "kind": "door",
+      "wall": 5,
+      "offset": 1.62,
+      "width": 0.85,
+      "sill": 0.0,
+      "height": 2.05
+    },
+    {
+      "id": 4,
+      "kind": "door",
+      "wall": 14,
+      "offset": 1.52,
+      "width": 0.85,
+      "sill": 0.0,
+      "height": 2.05
+    },
+    {
+      "id": 5,
+      "kind": "door",
+      "wall": 8,
+      "offset": 1.27,
+      "width": 0.85,
+      "sill": 0.0,
+      "height": 2.05
+    },
+    {
+      "id": 6,
+      "kind": "window",
+      "wall": 10,
+      "offset": 1.5,
+      "width": 1.4,
+      "sill": 0.9,
+      "height": 1.2
+    },
+    {
+      "id": 7,
+      "kind": "window",
+      "wall": 10,
+      "offset": 3.7,
+      "width": 1.4,
+      "sill": 0.9,
+      "height": 1.2
+    },
+    {
+      "id": 8,
+      "kind": "window",
+      "wall": 20,
+      "offset": 0.6,
+      "width": 1.4,
+      "sill": 0.9,
+      "height": 1.2
+    },
+    {
+      "id": 9,
+      "kind": "window",
+      "wall": 0,
+      "offset": 1.07,
+      "width": 1.4,
+      "sill": 0.9,
+      "height": 1.2
+    },
+    {
+      "id": 10,
+      "kind": "window",
+      "wall": 1,
+      "offset": 0.87,
+      "width": 1.4,
+      "sill": 0.9,
+      "height": 1.2
+    },
+    {
+      "id": 11,
+      "kind": "window",
+      "wall": 12,
+      "offset": 1.12,
+      "width": 1.4,
+      "sill": 0.9,
+      "height": 1.2
+    },
+    {
+      "id": 12,
+      "kind": "window",
+      "wall": 9,
+      "offset": 0.43,
+      "width": 1.4,
+      "sill": 0.9,
+      "height": 1.2
+    }
+  ],
+  "program": {
+    "title": "Chat layout",
+    "summary": "A 12.0 \u00d7 10.0 m plan with 3 bedroom(s) and 1 bathroom(s).",
+    "plot": {
+      "width_m": 12.0,
+      "depth_m": 10.0
+    },
+    "rooms": [
+      {
+        "name": "Living room",
+        "type": "living_room",
+        "weight": 3.4,
+        "zone": "front",
+        "windows": 2,
+        "doors": 1
+      },
+      {
+        "name": "Kitchen",
+        "type": "kitchen",
+        "weight": 2.0,
+        "zone": "front",
+        "windows": 1,
+        "doors": 1
+      },
+      {
+        "name": "Hall",
+        "type": "hall",
+        "weight": 1.2,
+        "zone": "middle",
+        "windows": 0,
+        "doors": 2
+      },
+      {
+        "name": "Master bedroom",
+        "type": "bedroom",
+        "weight": 2.6,
+        "zone": "back",
+        "windows": 1,
+        "doors": 1
+      },
+      {
+        "name": "Bedroom 2",
+        "type": "bedroom",
+        "weight": 2.3,
+        "zone": "back",
+        "windows": 1,
+        "doors": 1
+      },
+      {
+        "name": "Bedroom 3",
+        "type": "bedroom",
+        "weight": 2.3,
+        "zone": "back",
+        "windows": 1,
+        "doors": 1
+      },
+      {
+        "name": "Bathroom",
+        "type": "bathroom",
+        "weight": 1.1,
+        "zone": "middle",
+        "windows": 1,
+        "doors": 1
+      }
+    ],
+    "entrance": "Hall",
+    "notes": "Generated by the deterministic fallback because no GenAI provider was reachable.",
+    "variant": 3
+  },
+  "source": "offline",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "repairs": [],
+    "metrics": {
+      "rooms": 7,
+      "walls": 22,
+      "openings": 13,
+      "doors": 6,
+      "windows": 7,
+      "area_m2": 120.0,
+      "min_room_m2": 8.8,
+      "wall_height_m": 2.7,
+      "scale_m_per_unit": 1.0
+    }
+  },
+  "prompt": "I need a 3 bedroom  room design with  a drawing room and  a kitchen with and stair lobby all the bedrooms have attached bathrooms",
+  "updated_at": 1795850575.700418
+}

@@ -824,7 +824,26 @@
     if (!state.plan) return;
     const model = `/api/plans/${encodeURIComponent(state.plan.plan_id)}/scene.glb`;
     const name = state.plan.title || state.plan.plan_id;
-    window.open(`/frontend/viewer.html?model=${encodeURIComponent(model)}&name=${encodeURIComponent(name)}`, '_blank');
+    const overlay = $('viewerOverlay');
+    const frame = $('viewerFrame');
+    if (!overlay || !frame) return;
+    $('viewerTitle').textContent = name;
+    frame.src = `/frontend/viewer.html?model=${encodeURIComponent(model)}&name=${encodeURIComponent(name)}`;
+    overlay.classList.add('show');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('viewer-open');
+    $('viewerClose').focus();
+  }
+
+  function close3d() {
+    const overlay = $('viewerOverlay');
+    if (!overlay || !overlay.classList.contains('show')) return;
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('viewer-open');
+    const frame = $('viewerFrame');
+    if (frame) frame.src = 'about:blank';
+    $('open3dBtn').focus();
   }
 
   function downloadJson() {
@@ -890,6 +909,13 @@
     $('validateBtn').addEventListener('click', () => validatePlan(false));
     $('repairBtn').addEventListener('click', () => validatePlan(true));
     $('open3dBtn').addEventListener('click', open3d);
+    $('viewerClose').addEventListener('click', close3d);
+    $('viewerOverlay').addEventListener('click', (e) => {
+      if (e.target === $('viewerOverlay')) close3d();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && $('viewerOverlay').classList.contains('show')) close3d();
+    });
     $('exportBtn').addEventListener('click', downloadJson);
     $('exportGlbBtn').addEventListener('click', downloadGlb);
     $('docsBtn').addEventListener('click', () => window.open('/docs', '_blank'));

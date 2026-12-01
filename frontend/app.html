@@ -9,10 +9,23 @@
 <body>
 
 <header class="topbar">
-  <div class="brand">Plan2<span>Walk</span><span class="tag">AI-4009</span></div>
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5 12 3l9 7.5"></path>
+        <path d="M5 9.5V21h14V9.5"></path>
+        <path d="M9.5 21v-6h5v6"></path>
+      </svg>
+    </span>
+    <div class="brand-copy">
+      <div class="brand-name">Plan2<span>Walk</span></div>
+      <div class="brand-sub">Chat to 3D floor plans</div>
+    </div>
+    <span class="tag">AI-4009</span>
+  </div>
   <div class="provider" id="providerPill"><span class="spinner"></span> checking models…</div>
   <div class="top-actions">
-    <a href="/frontend/gallery.html"><button class="ghost">Gallery</button></a>
+    <a class="ghost link-btn" href="/frontend/gallery.html">Gallery</a>
     <button class="ghost" id="docsBtn">API docs</button>
   </div>
 </header>
@@ -21,7 +34,7 @@
 
   <!-- ---------------------------------------------------------------- F1/F2 -->
   <aside class="left">
-    <section class="card">
+    <section class="card chat-card">
       <h2>Describe your home</h2>
       <div class="messages" id="messages">
         <div class="msg assistant">Tell me the plot size, the rooms you need and any preferences. For example: <b>“A 3 bedroom house on a 12 × 10 m plot with an open kitchen, two bathrooms and a hall.”</b></div>
@@ -38,9 +51,9 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card import-card">
       <h2>Import a floor plan</h2>
-      <label class="field">PNG, JPG or PDF page
+      <label class="field file-field">PNG, JPG or PDF page
         <input type="file" id="planFile" accept="image/png,image/jpeg,image/webp,application/pdf">
       </label>
       <div class="row">
@@ -51,12 +64,10 @@
       <div class="row">
         <button id="uploadBtn">Read plan with vision model</button>
       </div>
-      <div class="examples">
-        <span style="font-size:10.5px;color:var(--muted)">Tip: a clear, straight-on scan works best. The VLM reads room labels, then code rebuilds the geometry.</span>
-      </div>
+      <p class="hint-line">Tip: a clear, straight-on scan works best. The VLM reads room labels, then code rebuilds the geometry.</p>
     </section>
 
-    <section class="card">
+    <section class="card saved-card">
       <h2>Saved plans</h2>
       <ul class="plan-list" id="planList"><li><small>No plans yet.</small></li></ul>
     </section>
@@ -70,6 +81,7 @@
         <button id="addDoorBtn" title="Place a door by clicking a wall">+ Door</button>
         <button id="addWindowBtn" title="Place a window by clicking an exterior wall">+ Window</button>
         <button id="deleteOpeningBtn" disabled title="Delete the selected opening">Delete opening</button>
+        <span class="tool-divider" aria-hidden="true"></span>
         <button id="validateBtn" title="Run the geometry checks">Re-validate</button>
         <button id="repairBtn" title="Fix small geometry problems automatically">Repair</button>
         <button class="primary" id="open3dBtn" disabled>Open 3D walkthrough</button>
@@ -78,7 +90,18 @@
 
     <div class="canvas-wrap">
       <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
-      <div class="empty" id="emptyState">Your 2D plan will appear here.<br>Generate from chat or upload an existing plan.</div>
+      <div class="empty" id="emptyState">
+        <div class="empty-inner">
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3h18v18H3z"></path>
+              <path d="M3 10h18M10 3v18"></path>
+            </svg>
+          </span>
+          <b>Your 2D plan will appear here</b>
+          <span>Generate from chat or upload an existing plan.</span>
+        </div>
+      </div>
     </div>
 
     <div class="legend">
@@ -88,7 +111,7 @@
       <span><i style="background:#cffafe"></i>Bathroom</span>
       <span><i style="background:#f3e8ff"></i>Hall</span>
       <span><i style="background:#fee2e2"></i>Other</span>
-      <span style="margin-left:auto">Drag to pan · scroll to zoom · click a room, door or window to edit</span>
+      <span class="legend-hint">Drag to pan · scroll to zoom · click a room, door or window to edit</span>
     </div>
   </section>
 
@@ -99,25 +122,39 @@
       <div class="empty-note" id="inspectorBody">Select a room, door or window on the plan to rename it or change its size and position.</div>
     </section>
 
-    <section class="card">
+    <section class="card report-card">
       <div class="report-head">
-        <h2 style="margin:0">Geometry check</h2>
+        <h2>Geometry check</h2>
         <span class="pill" id="okPill">not run</span>
       </div>
       <ul class="issues" id="issues"><li><small>No plan loaded.</small></li></ul>
       <div class="metrics" id="metrics"></div>
     </section>
 
-    <section class="card">
+    <section class="card export-card">
       <h2>Export</h2>
       <div class="row">
         <button id="exportBtn" disabled>Download layout JSON</button>
         <button id="exportGlbBtn" disabled>Download GLB</button>
       </div>
-      <div class="examples"><span style="font-size:10.5px;color:var(--muted)">The GLB is built deterministically from this layout, not generated by the model.</span></div>
+      <p class="hint-line">The GLB is built deterministically from this layout, not generated by the model.</p>
     </section>
   </aside>
 </main>
+
+<!-- ------------------------------------------------------------ 3D overlay -->
+<div class="viewer-overlay" id="viewerOverlay" aria-hidden="true">
+  <div class="viewer-shell" role="dialog" aria-modal="true" aria-label="3D walkthrough">
+    <div class="viewer-bar">
+      <span class="viewer-dot" aria-hidden="true"></span>
+      <span class="viewer-title" id="viewerTitle">3D walkthrough</span>
+      <span class="viewer-sub">orbit · walk · ceilings</span>
+      <span class="spacer"></span>
+      <button class="ghost" id="viewerClose">← Back to 2D plan</button>
+    </div>
+    <iframe id="viewerFrame" title="3D walkthrough" allow="fullscreen"></iframe>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
