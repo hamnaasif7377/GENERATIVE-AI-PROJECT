@@ -272,6 +272,7 @@ const EYE_HEIGHT = 1.6;
 const BODY_RADIUS = 0.3;
 const RAY_HEIGHTS = [0.4, 1.0];
 const BODY_SAMPLES = [-1, -0.5, 0, 0.5, 1];
+const CONTAIN_SAMPLES = [[0, 0], [0.05, 0], [-0.05, 0], [0, 0.05], [0, -0.05]];
 const walkRay = new THREE.Raycaster();
 const walkOrigin = new THREE.Vector3();
 const walkDir = new THREE.Vector3();
@@ -297,6 +298,18 @@ function blocked(dirX, dirZ, distance) {
   return false;
 }
 
+function insideBuilding(x, z) {
+  if (!state.floorMeshes.length) return true;
+  walkDir.set(0, -1, 0);
+  for (const [ox, oz] of CONTAIN_SAMPLES) {
+    walkOrigin.set(x + ox, camera.position.y + 0.5, z + oz);
+    walkRay.set(walkOrigin, walkDir);
+    walkRay.far = 10;
+    if (walkRay.intersectObjects(state.floorMeshes, false).length) return true;
+  }
+  return false;
+}
+
 function moveWalk(dt) {
   const forward = new THREE.Vector3();
   camera.getWorldDirection(forward);
@@ -314,19 +327,29 @@ function moveWalk(dt) {
   move.normalize().multiplyScalar(speed * dt);
   const dist = move.length();
 
-  if (!blocked(move.x, move.z, dist)) {
-    camera.position.x += move.x;
-    camera.position.z += move.z;
+  const targetX = camera.position.x + move.x;
+  const targetZ = camera.position.z + move.z;
+  if (!blocked(move.x, move.z, dist) && insideBuilding(targetX, targetZ)) {
+    camera.position.x = targetX;
+    camera.position.z = targetZ;
   } else {
-    if (move.x && !blocked(Math.sign(move.x), 0, Math.abs(move.x))) camera.position.x += move.x;
-    if (move.z && !blocked(0, Math.sign(move.z), Math.abs(move.z))) camera.position.z += move.z;
+    if (move.x && !blocked(Math.sign(move.x), 0, Math.abs(move.x))
+        && insideBuilding(camera.position.x + move.x, camera.position.z)) {
+      camera.position.x += move.x;
+    }
+    if (move.z && !blocked(0, Math.sign(move.z), Math.abs(move.z))
+        && insideBuilding(camera.position.x, camera.position.z + move.z)) {
+      camera.position.z += move.z;
+    }
   }
 
-  // keep the walker inside the building's outer footprint
-  const halfX = Math.max(state.size.x / 2 - BODY_RADIUS, 0);
-  const halfZ = Math.max(state.size.z / 2 - BODY_RADIUS, 0);
-  camera.position.x = Math.min(Math.max(camera.position.x, state.center.x - halfX), state.center.x + halfX);
-  camera.position.z = Math.min(Math.max(camera.position.z, state.center.z - halfZ), state.center.z + halfZ);
+  // fallback only if the model has no floor meshes
+  if (!state.floorMeshes.length) {
+    const halfX = Math.max(state.size.x / 2 - BODY_RADIUS, 0);
+    const halfZ = Math.max(state.size.z / 2 - BODY_RADIUS, 0);
+    camera.position.x = Math.min(Math.max(camera.position.x, state.center.x - halfX), state.center.x + halfX);
+    camera.position.z = Math.min(Math.max(camera.position.z, state.center.z - halfZ), state.center.z + halfZ);
+  }
   camera.position.y = EYE_HEIGHT;
 }
 
@@ -351,10 +374,29 @@ function pickRoom(event) {
   pickRoom.timer = setTimeout(() => toast.classList.remove('show'), 1800);
 }
 
+async function fetchEntranceRoom(url) {
+  const match = /\/api\/plans\/([^/]+)\/scene\.glb(?:\?|$)/.exec(url);
+  if (!match) return null;
+  try {
+    const res = await fetch(`/api/plans/${encodeURIComponent(decodeURIComponent(match[1]))}`);
+    if (!res.ok) return null;
+    const plan = await res.json();
+    const wanted = String(plan?.program?.entrance || '').toLowerCase();
+    if (!wanted) return null;
+    const rooms = plan.rooms || [];
+    return rooms.find((r) => String(r.name || '').toLowerCase() === wanted)
+      || rooms.find((r) => String(r.type || '').toLowerCase() === wanted)
+      || null;
+  } catch {
+    return null;
+  }
+}
+
 function loadModel(url) {
   document.getElementById('loading').classList.remove('hide');
   document.getElementById('error').classList.remove('show');
-  loader.load(url, (gltf) => {
+  const entranceRoomPromise = fetchEntranceRoom(url);
+  loader.load(url, async (gltf) => {
     if (state.model) scene.remove(state.model);
     state.model = gltf.scene;
     state.wallBoxes = [];
@@ -414,8 +456,16 @@ function loadModel(url) {
     });
     scene.add(state.model);
 
-    // start the walker in the entrance/first room, on the floor
-    const startFloor = state.floorMeshes.find((f) => /entrance|entry|hall|lobby/i.test(f.name || '')) || state.floorMeshes[0];
+    // start the walker in the entrance room, on the floor
+    let startFloor = null;
+    const entranceRoom = await entranceRoomPromise;
+    if (entranceRoom) {
+      startFloor = state.floorMeshes.find((f) => f.name === `Floor_${entranceRoom.id}_${entranceRoom.type}`)
+        || state.floorMeshes.find((f) => f.name.endsWith(`_${entranceRoom.type}`));
+    }
+    if (!startFloor) {
+      startFloor = state.floorMeshes.find((f) => /entrance|entry|hall|lobby/i.test(f.name || '')) || state.floorMeshes[0];
+    }
     if (startFloor) {
       const c = new THREE.Box3().setFromObject(startFloor).getCenter(new THREE.Vector3());
       state.walkStart.set(c.x, EYE_HEIGHT, c.z);
