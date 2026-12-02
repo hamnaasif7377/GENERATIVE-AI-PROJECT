@@ -411,8 +411,14 @@ function loadModel(url) {
       const name = o.name || '';
       const only = params.get('only');
       if (only) o.visible = name.startsWith(only);
-      if (o.visible && (name.startsWith('Wall') || name.startsWith('Door') || name.startsWith('Window')))
-        state.collisionMeshes.push(o);
+      if (o.visible) {
+        if (name.startsWith('Wall') || name.startsWith('Door') || name.startsWith('Window')) {
+          state.collisionMeshes.push(o);
+        } else if (!name.startsWith('Floor') && !name.startsWith('Ceiling')) {
+          const b = new THREE.Box3().setFromObject(o);
+          if (b.max.y - b.min.y >= 1.0 && b.min.y <= 0.6) state.collisionMeshes.push(o);
+        }
+      }
       o.castShadow = shadowsOn && !(name.startsWith('Ceiling') || name.startsWith('Window'));
       o.receiveShadow = true;
       if (name.startsWith('Wall')) {
