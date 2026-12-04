@@ -255,6 +255,7 @@
     const has = !!state.plan;
     const opening = selectedOpening();
     $('open3dBtn').disabled = !has;
+    $('historyBtn').disabled = !has;
     $('exportBtn').disabled = !has;
     $('exportGlbBtn').disabled = !has;
     $('validateBtn').disabled = !has;
@@ -986,6 +987,54 @@
     } catch (err) { toast(err.message, true); }
   }
 
+  function versionTime(at) {
+    if (!at) return 'Unknown time';
+    try {
+      return new Date(at * 1000).toLocaleString([], {
+        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
+      });
+    } catch {
+      return 'Unknown time';
+    }
+  }
+
+  async function loadHistory() {
+    const pop = $('historyPop');
+    if (!state.plan) return;
+    pop.innerHTML = '<button disabled><b>Loading history…</b></button>';
+    try {
+      const data = await api('GET', `/api/plans/${state.plan.plan_id}/versions`);
+      renderHistory(data.versions || []);
+    } catch (err) {
+      pop.innerHTML = `<button disabled><b>Could not load history</b><small>${esc(err.message)}</small></button>`;
+    }
+  }
+
+  function renderHistory(items) {
+    const pop = $('historyPop');
+    if (!items.length) {
+      pop.innerHTML = '<button disabled><b>No versions yet</b></button>';
+      return;
+    }
+    pop.innerHTML = items.map((version) => `
+      <button data-version="${esc(version.id)}">
+        <b>${esc(version.label || 'Version')}</b>
+        <small>${esc(versionTime(version.at))} · ${esc(version.area_m2 || 0)} m² · ${esc(version.rooms || 0)} rooms</small>
+      </button>`).join('');
+  }
+
+  async function restoreVersion(versionId) {
+    if (!state.plan) return;
+    try {
+      const data = await api('POST', `/api/plans/${state.plan.plan_id}/versions/${encodeURIComponent(versionId)}/restore`);
+      applyPlan(data.plan, data.validation);
+      addMessage('assistant', data.message || 'Restored an earlier version.');
+      closePops();
+      refreshPlans();
+      toast('Earlier version restored.');
+    } catch (err) { toast(err.message, true); }
+  }
+
   function open3d() {
     if (!state.plan) return;
     const model = `/api/plans/${encodeURIComponent(state.plan.plan_id)}/scene.glb`;
@@ -1062,6 +1111,8 @@
     if (legendPop) { legendPop.hidden = true; $('legendBtn').setAttribute('aria-expanded', 'false'); }
     const menuPop = $('exportMenuPop');
     if (menuPop) { menuPop.hidden = true; $('exportMenuBtn').setAttribute('aria-expanded', 'false'); }
+    const historyPop = $('historyPop');
+    if (historyPop) { historyPop.hidden = true; $('historyBtn').setAttribute('aria-expanded', 'false'); }
   }
 
   function togglePop(btnId, popId) {
@@ -1193,6 +1244,16 @@
         $('shell').classList.remove('sidebar-open');
         $('sidebarToggle').setAttribute('aria-expanded', 'false');
       }
+    });
+    $('historyBtn').addEventListener('click', () => {
+      const willOpen = $('historyPop').hidden;
+      togglePop('historyBtn', 'historyPop');
+      if (willOpen) loadHistory();
+    });
+    $('historyPop').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-version]');
+      if (!btn) return;
+      restoreVersion(btn.dataset.version);
     });
     $('exportBtn').addEventListener('click', () => { closePops(); downloadJson(); });
     $('exportGlbBtn').addEventListener('click', () => { closePops(); downloadGlb(); });

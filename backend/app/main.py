@@ -81,10 +81,12 @@ def _get_plan(plan_id: str) -> dict:
     return plan
 
 
-def _revalidate(plan: dict, repair: bool = False) -> dict:
+def _revalidate(plan: dict, repair: bool = False, version_label: str | None = None) -> dict:
     report = validate(plan, repair=repair)
     plan["validation"] = report
     store.save(plan)
+    if version_label:
+        store.save_version(plan, version_label)
     return report
 
 
@@ -165,15 +167,20 @@ def chat(request: ChatRequest):
                 history = _edit_history.get(plan["plan_id"]) or []
                 if not history:
                     raise HTTPException(status_code=422, detail="There is nothing to undo yet.")
+                store.save_version(plan, "Before undo")
                 restored = history.pop()
                 store.save(restored)
+                store.save_version(restored, "Undo")
                 return _response(restored, "Undid the last edit.", "history", mode="undo")
 
             history = _edit_history.setdefault(plan["plan_id"], [])
             history.append(copy.deepcopy(plan))
             if len(history) > MAX_EDIT_HISTORY:
                 del history[0]
+            if not store.list_versions(plan["plan_id"]):
+                store.save_version(plan, "Before edit")
             store.save(result["plan"])
+            store.save_version(result["plan"], message or "Edit")
             return _response(
                 result["plan"],
                 result["message"],
@@ -190,6 +197,7 @@ def chat(request: ChatRequest):
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     store.save(result["plan"])
+    store.save_version(result["plan"], "Created")
     return _response(
         result["plan"],
         result["message"],
@@ -221,6 +229,7 @@ async def upload(
     except VisionError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     store.save(result["plan"])
+    store.save_version(result["plan"], "Imported")
     return _response(result["plan"], result["message"], result["provider"], result["warnings"])
 
 
@@ -246,6 +255,31 @@ def get_plan(plan_id: str):
     return _get_plan(plan_id)
 
 
+@app.get("/api/plans/{plan_id}/versions")
+def plan_versions(plan_id: str):
+    plan = _get_plan(plan_id)
+    versions = store.list_versions(plan_id)
+    if not versions:
+        store.save_version(plan, "Current")
+        versions = store.list_versions(plan_id)
+    return {"versions": versions}
+
+
+@app.post("/api/plans/{plan_id}/versions/{version_id}/restore")
+def restore_plan_version(plan_id: str, version_id: str):
+    current = _get_plan(plan_id)
+    snapshot = store.get_version(plan_id, version_id)
+    if snapshot is None:
+        raise HTTPException(status_code=404, detail=f"version {version_id} not found")
+    store.save_version(current, "Before restore")
+    snapshot["plan_id"] = plan_id
+    report = validate(snapshot)
+    snapshot["validation"] = report
+    store.save(snapshot)
+    store.save_version(snapshot, "Restored")
+    return {"plan": snapshot, "validation": report, "message": "Restored an earlier version."}
+
+
 @app.delete("/api/plans/{plan_id}")
 def delete_plan(plan_id: str):
     if not store.delete(plan_id):
@@ -268,7 +302,7 @@ def patch_room(plan_id: str, room_id: int, patch: RoomPatch):
         room["name"] = patch.name.strip()[:80]
     if patch.type is not None:
         room["type"] = normalise_type(patch.type, room.get("name"))
-    report = _revalidate(plan)
+    report = _revalidate(plan, version_label="Manual edit")
     return {"plan": plan, "validation": report}
 
 
@@ -297,7 +331,7 @@ def add_opening(plan_id: str, body: OpeningCreate):
         "height": body.height if body.height is not None else (2.05 if body.kind == "door" else 1.2),
     }
     plan.setdefault("openings", []).append(opening)
-    report = _revalidate(plan)
+    report = _revalidate(plan, version_label="Manual edit")
     return {"plan": plan, "validation": report, "opening": opening}
 
 
@@ -326,7 +360,7 @@ def patch_opening(plan_id: str, opening_id: int, patch: OpeningPatch):
         opening["sill"] = max(0.0, patch.sill)
     if patch.height is not None:
         opening["height"] = max(0.4, patch.height)
-    report = _revalidate(plan)
+    report = _revalidate(plan, version_label="Manual edit")
     return {"plan": plan, "validation": report, "opening": opening}
 
 
@@ -337,7 +371,7 @@ def delete_opening(plan_id: str, opening_id: int):
     plan["openings"] = [o for o in plan.get("openings", []) if o.get("id") != opening_id]
     if len(plan["openings"]) == before:
         raise HTTPException(status_code=404, detail=f"opening {opening_id} not found")
-    report = _revalidate(plan)
+    report = _revalidate(plan, version_label="Manual edit")
     return {"plan": plan, "validation": report}
 
 
@@ -350,7 +384,7 @@ def delete_opening(plan_id: str, opening_id: int):
 def validate_plan(plan_id: str, body: ValidateRequest | None = None):
     plan = _get_plan(plan_id)
     repair = bool(body.repair) if body else False
-    report = _revalidate(plan, repair=repair)
+    report = _revalidate(plan, repair=repair, version_label="Repair" if repair else None)
     return {"plan": plan, "validation": report}
 
 
