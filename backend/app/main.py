@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import copy
 import os
+import threading
 import time
 from pathlib import Path
 from typing import Literal
@@ -13,6 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from .editor import EditError, edit_plan, is_undo, looks_like_new_plan
 from .genai import get_provider
 from .layout import normalise_type, room_label, scale_of, wall_length
 from .planner import plan_from_prompt
@@ -51,6 +54,9 @@ async def no_stale_frontend(request, call_next):
 store = PlanStore(DATA_DIR)
 app.state.provider = get_provider()
 _health_cache: dict = {"at": 0.0, "value": None}
+_edit_lock = threading.Lock()
+_edit_history: dict[str, list[dict]] = {}
+MAX_EDIT_HISTORY = 20
 
 
 def _provider():
@@ -82,12 +88,19 @@ def _revalidate(plan: dict, repair: bool = False) -> dict:
     return report
 
 
-def _response(plan: dict, message: str, provider: str, warnings: list[str] | None = None) -> dict:
+def _response(
+    plan: dict,
+    message: str,
+    provider: str,
+    warnings: list[str] | None = None,
+    mode: str = "new",
+) -> dict:
     return {
         "plan": plan,
         "message": message,
         "provider": provider,
         "warnings": warnings or [],
+        "mode": mode,
         "validation": plan.get("validation") or validate(plan),
         "metrics": (plan.get("validation") or {}).get("metrics", {}),
     }
@@ -101,6 +114,7 @@ def _response(plan: dict, message: str, provider: str, warnings: list[str] | Non
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     seed: int = 0
+    plan_id: str | None = Field(default=None, max_length=120)
 
 
 class RoomPatch(BaseModel):
@@ -137,12 +151,52 @@ class ValidateRequest(BaseModel):
 
 @app.post("/api/chat")
 def chat(request: ChatRequest):
+    message = request.message.strip()
+
+    if request.plan_id and not looks_like_new_plan(message):
+        with _edit_lock:
+            plan = _get_plan(request.plan_id)
+            try:
+                result = edit_plan(plan, message, provider=_provider())
+            except EditError as exc:
+                raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+            if str((result.get("operation") or {}).get("operation") or "").lower() == "undo":
+                history = _edit_history.get(plan["plan_id"]) or []
+                if not history:
+                    raise HTTPException(status_code=422, detail="There is nothing to undo yet.")
+                restored = history.pop()
+                store.save(restored)
+                return _response(restored, "Undid the last edit.", "history", mode="undo")
+
+            history = _edit_history.setdefault(plan["plan_id"], [])
+            history.append(copy.deepcopy(plan))
+            if len(history) > MAX_EDIT_HISTORY:
+                del history[0]
+            store.save(result["plan"])
+            return _response(
+                result["plan"],
+                result["message"],
+                result["provider"],
+                result["warnings"],
+                mode="edit",
+            )
+
+    if not request.plan_id and is_undo(message):
+        raise HTTPException(status_code=422, detail="There is no plan to undo.")
+
     try:
-        result = plan_from_prompt(request.message, provider=_provider(), seed=request.seed)
+        result = plan_from_prompt(message, provider=_provider(), seed=request.seed)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     store.save(result["plan"])
-    return _response(result["plan"], result["message"], result["provider"], result["warnings"])
+    return _response(
+        result["plan"],
+        result["message"],
+        result["provider"],
+        result["warnings"],
+        mode="new",
+    )
 
 
 @app.post("/api/upload")

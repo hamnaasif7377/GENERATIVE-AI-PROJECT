@@ -252,14 +252,30 @@ class OllamaProvider:
             {"repeat_penalty": 1.15, "repeat_last_n": 128},
         )
 
+    def _model_installed(self, wanted: str, models: list[str]) -> bool:
+        """Match either an exact tag or the same model name with another tag."""
+        wanted = (wanted or "").strip().lower()
+        if not wanted:
+            return False
+        wanted_base = wanted.split(":")[0]
+        for name in models:
+            name = name.strip().lower()
+            if name == wanted or name.split(":")[0] == wanted_base:
+                return True
+        return False
+
     def health(self) -> dict:
+        available = self.available()
+        models = self.models() if available else []
         return {
             "provider": self.name,
             "host": self.host,
             "text_model": self.text_model,
             "vision_model": self.vision_model,
-            "available": self.available(),
-            "models": self.models(),
+            "available": available,
+            "text_ready": available and self._model_installed(self.text_model, models),
+            "vision_ready": available and self._model_installed(self.vision_model, models),
+            "models": models,
         }
 
 
@@ -337,12 +353,15 @@ class OpenAIProvider:
         )
 
     def health(self) -> dict:
+        available = self.available()
         return {
             "provider": self.name,
             "host": self.host,
             "text_model": self.text_model,
             "vision_model": self.vision_model,
-            "available": self.available(),
+            "available": available,
+            "text_ready": available,
+            "vision_ready": available,
             "models": self.models(),
         }
 

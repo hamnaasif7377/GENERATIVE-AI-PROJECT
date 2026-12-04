@@ -7,7 +7,7 @@ import io
 import math
 import re
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 from .genai import GenAIError, get_provider
 from .layout import new_plan_id, normalise_type
@@ -27,12 +27,14 @@ VISION_PROMPT = """You are Plan2Walk's floor-plan reader. Read the uploaded floo
 }
 
 Rules:
-- bbox is [x0, y0, x1, y1] in normalized image coordinates (0..1, x right, y down).
-- Use the room labels written on the drawing. Include every enclosed room once.
+- bbox MUST be [x0, y0, x1, y1] in normalized image coordinates (0..1, x right, y down). x1 is the right edge, y1 is the bottom edge, not width/height.
+- Use the room labels written on the drawing. Include every enclosed room exactly once.
+- Ignore coloured annotation lines and symbols; read the black walls and the room labels.
 - type is one of: living_room, kitchen, bedroom, bathroom, hall, other.
 - windows/doors are counts you can see for that room (0 if none).
 - plot_aspect is plot width divided by depth. plot_width_m is only set if a dimension is legible, otherwise null.
-- Do not invent rooms that are not in the drawing.
+- Do not invent rooms that are not in the drawing. If a room has no label, call it "Room 1", "Room 2", etc. with type "other".
+- Return at most 16 rooms.
 """
 
 
@@ -48,15 +50,19 @@ def image_to_png(data: bytes, filename: str = "") -> tuple[bytes, int, int]:
         except ImportError as exc:  # pragma: no cover
             raise VisionError("PDF support needs PyMuPDF (pip install pymupdf)") from exc
         document = fitz.open(stream=data, filetype="pdf")
-        if document.page_count == 0:
-            raise VisionError("the PDF has no pages")
-        page = document.load_page(0)
-        pixmap = page.get_pixmap(dpi=150, alpha=False)
-        png = pixmap.tobytes("png")
-        image = Image.open(io.BytesIO(png)).convert("RGB")
+        try:
+            if document.page_count == 0:
+                raise VisionError("the PDF has no pages")
+            page = document.load_page(0)
+            pixmap = page.get_pixmap(dpi=150, alpha=False)
+            png = pixmap.tobytes("png")
+            image = Image.open(io.BytesIO(png)).convert("RGB")
+        finally:
+            document.close()
     else:
         try:
-            image = Image.open(io.BytesIO(data)).convert("RGB")
+            image = Image.open(io.BytesIO(data))
+            image = ImageOps.exif_transpose(image).convert("RGB")
         except Exception as exc:  # noqa: BLE001
             raise VisionError("could not read the image (use PNG, JPG or PDF)") from exc
 
@@ -65,28 +71,38 @@ def image_to_png(data: bytes, filename: str = "") -> tuple[bytes, int, int]:
     if max(image.size) > 1024:
         scale = 1024 / max(image.size)
         image = image.resize((max(1, int(image.width * scale)), max(1, int(image.height * scale))))
+    image = ImageOps.autocontrast(image, cutoff=1)
     buffer = io.BytesIO()
     image.save(buffer, format="PNG", optimize=True)
     return buffer.getvalue(), image.width, image.height
 
 
 def _norm_bbox(raw, width: int, height: int) -> tuple[float, float, float, float] | None:
+    """Return a normalized (x0, y0, x1, y1) box.
+
+    The prompt asks for x0/y0/x1/y1, but small models sometimes return pixel
+    coordinates or swap the edges. Both are handled; a box that is still
+    degenerate after cleaning is rejected rather than creating a bad room.
+    """
     if not isinstance(raw, (list, tuple)) or len(raw) < 4:
         return None
     try:
         values = [float(v) for v in raw[:4]]
     except (TypeError, ValueError):
         return None
-    if max(values) > 1.5:
-        values = [values[0] / width, values[1] / height, values[2] / width, values[3] / height]
+    if not all(math.isfinite(v) for v in values):
+        return None
+
+    pixel_coords = max(abs(v) for v in values) > 1.5
     x0, y0, x1, y1 = values
     if x1 < x0:
         x0, x1 = x1, x0
     if y1 < y0:
         y0, y1 = y1, y0
-    # Some models return [x, y, w, h]; convert when it looks like a size.
-    if x1 <= 1.0 and y1 <= 1.0 and x1 > 0 and y1 > 0 and (x1 < x0 + 0.05 or y1 < y0 + 0.05):
-        x1, y1 = x0 + x1, y0 + y1
+    if pixel_coords:
+        x0, x1 = x0 / max(1, width), x1 / max(1, width)
+        y0, y1 = y0 / max(1, height), y1 / max(1, height)
+
     x0, y0 = max(0.0, x0), max(0.0, y0)
     x1, y1 = min(1.0, x1), min(1.0, y1)
     if x1 - x0 < 0.02 or y1 - y0 < 0.02:
@@ -163,6 +179,7 @@ def program_from_reading(reading: dict, image_w: int, image_h: int, width_m: flo
                 "type": room_type,
                 "weight": round(weight, 2),
                 "zone": _zone_for(x0, y0, x1, y1),
+                "bbox": [round(x0, 4), round(y0, 4), round(x1, 4), round(y1, 4)],
                 "windows": int(raw.get("windows") or 0),
                 "doors": int(raw.get("doors") or 1),
             }
@@ -205,16 +222,27 @@ def plan_from_image(
     hint = ""
     if width_m:
         hint = f"\nThe user says the plot is {width_m:.1f} m wide; use that scale."
-    try:
-        reading = provider.vision_json(
-            VISION_PROMPT,
-            f"Read this floor plan and return the JSON room program.{hint}",
-            image_b64,
-        )
-    except GenAIError as exc:
-        raise VisionError(f"vision model failed: {exc}") from exc
+    base_user = f"Read this floor plan and return the JSON room program.{hint}"
 
-    program = program_from_reading(reading, image_w, image_h, width_m)
+    reading = None
+    program = None
+    last_error = None
+    for attempt in range(2):
+        user = base_user
+        if attempt:
+            user += (
+                "\nThe previous attempt had no usable rooms. Return every enclosed "
+                "room exactly once with a valid normalized [x0, y0, x1, y1] bbox."
+            )
+        try:
+            reading = provider.vision_json(VISION_PROMPT, user, image_b64)
+            program = program_from_reading(reading, image_w, image_h, width_m)
+            break
+        except (GenAIError, VisionError) as exc:
+            last_error = exc
+    if program is None:
+        raise VisionError(f"vision model failed after 2 attempts: {last_error}")
+
     program = normalise_program(program, "", 0)
     plan = program_to_layout(program, new_plan_id(program["title"]), 0)
     report = validate(plan)

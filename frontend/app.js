@@ -18,6 +18,7 @@
     lastPrompt: '',
     seed: 0,
     busy: false,
+    visionReady: null,
   };
 
   const ROOM_FILL = {
@@ -916,31 +917,39 @@
     }
   }
 
-  async function generate(seed, useLast, display) {
-    const prompt = useLast ? state.lastPrompt : $('prompt').value.trim();
+  async function generate(seed, useLast, display, promptOverride) {
+    const prompt = (promptOverride || (useLast ? state.lastPrompt : $('prompt').value.trim())).trim();
     if (!prompt) { toast('Describe the home you want first.', true); return; }
-    state.lastPrompt = prompt;
+    const editing = !!state.plan && !seed;
+    const previousId = state.plan && state.plan.plan_id;
+    if (!useLast && !promptOverride) $('prompt').value = '';
     state.seed = seed || 0;
-    if (!useLast) $('prompt').value = '';
     const btn = seed ? $('anotherBtn') : $('generateBtn');
     addMessage('user', display || (seed ? `Another option please.\n${prompt}` : prompt));
-    const thinking = addMessage('assistant', seed ? 'Designing another arrangement…' : 'Designing your layout…');
-    await withBusy(btn, seed ? 'Re-planning' : 'Designing', async () => {
+    const thinking = addMessage('assistant', editing ? 'Refining your layout…' : seed ? 'Designing another arrangement…' : 'Designing your layout…');
+    await withBusy(btn, editing ? 'Refining' : seed ? 'Re-planning' : 'Designing', async () => {
       const started = Date.now();
       try {
-        const data = await api('POST', '/api/chat', { message: prompt, seed: state.seed });
+        const payload = { message: prompt, seed: state.seed };
+        if (editing) payload.plan_id = previousId;
+        const data = await api('POST', '/api/chat', payload);
         const secs = ((Date.now() - started) / 1000).toFixed(1);
         thinking.textContent = `${data.message}\n\n— ${data.provider} · ${secs} s`;
+        if (!previousId || data.plan.plan_id !== previousId) state.lastPrompt = prompt;
         applyPlan(data.plan, data.validation);
         addReplyMeta(thinking, data.plan, data.validation);
       } catch (err) {
-        thinking.textContent = `Could not generate the plan: ${err.message}`;
+        thinking.textContent = `${editing ? 'Could not edit the plan' : 'Could not generate the plan'}: ${err.message}`;
         toast(err.message, true);
       }
     });
   }
 
   async function uploadPlan() {
+    if (state.visionReady === false) {
+      toast('Vision model missing. Run: ollama pull qwen2.5vl:3b', true);
+      return;
+    }
     const input = $('planFile');
     const file = input.files && input.files[0];
     if (!file) { toast('Choose a PNG, JPG or PDF first.', true); return; }
@@ -1085,15 +1094,11 @@
 
   /** Refine the current design with a short instruction. */
   function sendSuggestion(text) {
-    const base = (state.plan && state.plan.prompt) || state.lastPrompt;
-    if (!base) {
-      const ta = $('prompt');
-      ta.value = text;
-      ta.focus();
+    if (!state.plan) {
+      toast('Generate or upload a plan first, then use these edits.', true);
       return;
     }
-    $('prompt').value = `${base}. ${text}`;
-    generate(0, false, text);
+    generate(0, false, text, text);
   }
 
   function newPlan() {
@@ -1124,9 +1129,13 @@
     try {
       const info = await api('GET', '/api/health');
       const ok = info.available;
-      pill.classList.toggle('offline', !ok);
+      state.visionReady = info.vision_ready !== false;
+      pill.classList.toggle('offline', !ok || !state.visionReady);
       if (ok) {
         pill.innerHTML = `<b>●</b><span>${esc(info.provider)} · ${esc(info.text_model)}${info.vision_model ? ` / ${esc(info.vision_model)}` : ''}</span>`;
+        if (!state.visionReady) {
+          pill.title = `Vision model missing. Run: ollama pull ${info.vision_model || 'qwen2.5vl:3b'}`;
+        }
       } else {
         pill.innerHTML = '<b>●</b><span>no GenAI provider · deterministic fallback</span>';
         pill.title = 'Start Ollama (ollama serve) or set OPENAI_API_KEY for the full GenAI path.';

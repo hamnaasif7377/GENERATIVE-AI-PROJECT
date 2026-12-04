@@ -112,6 +112,27 @@ def _as_float(value, fallback):
         return fallback
 
 
+def _norm_bbox(raw) -> list[float] | None:
+    """Keep only a sane normalized bbox; used to follow an uploaded image."""
+    if not isinstance(raw, (list, tuple)) or len(raw) < 4:
+        return None
+    try:
+        x0, y0, x1, y1 = (float(v) for v in raw[:4])
+    except (TypeError, ValueError):
+        return None
+    if max(abs(x0), abs(y0), abs(x1), abs(y1)) > 1.5:
+        return None
+    if x1 < x0:
+        x0, x1 = x1, x0
+    if y1 < y0:
+        y0, y1 = y1, y0
+    x0, y0 = max(0.0, x0), max(0.0, y0)
+    x1, y1 = min(1.0, x1), min(1.0, y1)
+    if x1 - x0 < 0.01 or y1 - y0 < 0.01:
+        return None
+    return [round(x0, 4), round(y0, 4), round(x1, 4), round(y1, 4)]
+
+
 def normalise_program(program: dict, prompt: str = "", seed: int = 0) -> dict:
     program = dict(program or {})
     plot = dict(program.get("plot") or {})
@@ -133,16 +154,18 @@ def normalise_program(program: dict, prompt: str = "", seed: int = 0) -> dict:
         windows = default_windows(room_type) if windows is None else int(_as_float(windows, 0))
         windows = min(max(windows, 0), 4)
         zone = str(raw.get("zone") or "").lower().strip()
-        rooms.append(
-            {
-                "name": name,
-                "type": room_type,
-                "weight": weight,
-                "zone": zone,
-                "windows": windows,
-                "doors": int(_as_float(raw.get("doors"), 1)),
-            }
-        )
+        room = {
+            "name": name,
+            "type": room_type,
+            "weight": weight,
+            "zone": zone,
+            "windows": windows,
+            "doors": int(_as_float(raw.get("doors"), 1)),
+        }
+        bbox = _norm_bbox(raw.get("bbox"))
+        if bbox:
+            room["bbox"] = bbox
+        rooms.append(room)
     if not rooms:
         rooms = [
             {"name": "Living room", "type": "living_room", "weight": 3.2, "zone": "front", "windows": 2, "doors": 1},
@@ -190,11 +213,120 @@ def _quant(value: float) -> float:
     return round(value / QUANT) * QUANT
 
 
+def _bbox_area(room: dict) -> float:
+    bbox = room.get("bbox")
+    if not bbox:
+        return 1.0
+    return max((bbox[2] - bbox[0]) * (bbox[3] - bbox[1]), 1e-6)
+
+
+def _partition_bboxes(indices: list[int], rooms: list[dict], rect: dict, out: list[dict | None]) -> None:
+    """Recursively split the plot so room order follows the image bboxes."""
+    if not indices:
+        return
+    if len(indices) == 1:
+        out[indices[0]] = dict(rect)
+        return
+
+    centers = {}
+    for i in indices:
+        b = rooms[i]["bbox"]
+        centers[i] = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+
+    xs = [centers[i][0] for i in indices]
+    ys = [centers[i][1] for i in indices]
+    spread_x = (max(xs) - min(xs)) * rect["w"]
+    spread_y = (max(ys) - min(ys)) * rect["h"]
+    if spread_x < 1e-9 and spread_y < 1e-9:
+        axis = "x" if rect["w"] >= rect["h"] else "y"
+    else:
+        axis = "x" if spread_x >= spread_y else "y"
+
+    pos = 0 if axis == "x" else 1
+    order = sorted(indices, key=lambda i: (centers[i][pos], -_bbox_area(rooms[i]), i))
+    values = [centers[i][pos] for i in order]
+
+    split_k = len(order) // 2 - 1
+    best_gap = -1.0
+    for k in range(len(order) - 1):
+        gap = values[k + 1] - values[k]
+        if gap > best_gap:
+            best_gap = gap
+            split_k = k
+    if best_gap <= 1e-9:
+        split_k = len(order) // 2 - 1
+    split_k = min(max(split_k, 0), len(order) - 2)
+
+    left = order[: split_k + 1]
+    right = order[split_k + 1 :]
+    area_left = sum(_bbox_area(rooms[i]) for i in left)
+    area_right = sum(_bbox_area(rooms[i]) for i in right)
+    ratio = area_left / (area_left + area_right) if area_left + area_right else 0.5
+
+    side = rect["w"] if axis == "x" else rect["h"]
+    min_ratio = min(0.45, max(0.02, QUANT / max(side, QUANT)))
+    ratio = min(max(ratio, min_ratio), 1.0 - min_ratio)
+
+    if axis == "x":
+        split = _quant(rect["x"] + rect["w"] * ratio)
+        split = min(max(split, rect["x"] + QUANT), rect["x"] + rect["w"] - QUANT)
+        left_rect = {"x": rect["x"], "y": rect["y"], "w": split - rect["x"], "h": rect["h"]}
+        right_rect = {
+            "x": split,
+            "y": rect["y"],
+            "w": rect["x"] + rect["w"] - split,
+            "h": rect["h"],
+        }
+    else:
+        split = _quant(rect["y"] + rect["h"] * ratio)
+        split = min(max(split, rect["y"] + QUANT), rect["y"] + rect["h"] - QUANT)
+        left_rect = {"x": rect["x"], "y": rect["y"], "w": rect["w"], "h": split - rect["y"]}
+        right_rect = {
+            "x": rect["x"],
+            "y": split,
+            "w": rect["w"],
+            "h": rect["y"] + rect["h"] - split,
+        }
+
+    _partition_bboxes(left, rooms, left_rect, out)
+    _partition_bboxes(right, rooms, right_rect, out)
+
+
+def pack_rooms_from_bboxes(program: dict) -> list[dict] | None:
+    """Place rooms at their approximate image positions, or return None."""
+    rooms = program.get("rooms") or []
+    if not rooms or any(not room.get("bbox") for room in rooms):
+        return None
+
+    width = _quant(float(program["plot"]["width_m"]))
+    depth = _quant(float(program["plot"]["depth_m"]))
+    out: list[dict | None] = [None] * len(rooms)
+    _partition_bboxes(list(range(len(rooms))), rooms, {"x": 0.0, "y": 0.0, "w": width, "h": depth}, out)
+
+    rects: list[dict] = []
+    for rect in out:
+        if rect is None:
+            return None
+        x0 = min(max(_quant(rect["x"]), 0.0), width)
+        y0 = min(max(_quant(rect["y"]), 0.0), depth)
+        x1 = min(max(_quant(rect["x"] + rect["w"]), x0 + QUANT), width)
+        y1 = min(max(_quant(rect["y"] + rect["h"]), y0 + QUANT), depth)
+        if x1 - x0 < QUANT or y1 - y0 < QUANT:
+            return None
+        rects.append({"x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0})
+    return rects
+
+
 def pack_rooms(program: dict, seed: int = 0) -> list[dict]:
     plot = program["plot"]
     width = _quant(float(plot["width_m"]))
     depth = _quant(float(plot["depth_m"]))
     rooms = program["rooms"]
+
+    if seed == 0:
+        bbox_rects = pack_rooms_from_bboxes(program)
+        if bbox_rects is not None:
+            return bbox_rects
 
     order = sorted(
         range(len(rooms)),

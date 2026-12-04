@@ -52,7 +52,7 @@
         <input type="number" id="scaleInput" min="3" max="60" step="0.1" placeholder="e.g. 12">
       </label>
       <button class="block" id="uploadBtn">Read plan with vision model</button>
-      <p class="hint">A clear, straight-on scan works best. The vision model reads the room labels, then code rebuilds the geometry.</p>
+      <p class="hint">PNG, JPG or PDF first page. A clear, straight-on scan works best. The vision model reads the room labels, then code rebuilds the geometry in the same arrangement.</p>
     </section>
 
     <nav class="side-foot">
@@ -84,11 +84,12 @@
 
     <div class="composer">
       <div class="suggest" id="suggestChips">
-        <button data-suggest="Add a study">Add a study</button>
+        <button data-suggest="Make the bedroom bigger">Bigger bedroom</button>
         <button id="anotherBtn" title="Same requirements, different arrangement">Another option</button>
-        <button data-suggest="Widen the hall">Widen the hall</button>
+        <button data-suggest="Add a window to the kitchen">Add window</button>
+        <button data-suggest="Undo last edit">Undo</button>
       </div>
-      <textarea id="prompt" rows="2" placeholder="e.g. 4 bedrooms, 2 bathrooms, open kitchen, 15 by 11 metre plot…"></textarea>
+      <textarea id="prompt" rows="2" placeholder="Describe a home, or ask for an edit like “make the bedroom bigger”…"></textarea>
       <div class="composer-row">
         <span class="hint">Enter to send · Shift + Enter for a new line</span>
         <button class="primary" id="generateBtn">Send</button>
