@@ -20,6 +20,7 @@ from .genai import get_provider
 from .layout import normalise_type, room_label, scale_of, wall_length
 from .planner import plan_from_prompt
 from .scene import build_glb
+from .mailer import EmailError, send_plan_by_email
 from .store import PlanStore
 from .validator import validate
 from .vision import VisionError, plan_from_image
@@ -144,6 +145,10 @@ class OpeningPatch(BaseModel):
 
 class ValidateRequest(BaseModel):
     repair: bool = False
+
+
+class EmailShare(BaseModel):
+    to: str | None = Field(default=None, max_length=320)
 
 
 # ---------------------------------------------------------------------------
@@ -411,6 +416,16 @@ def scene_glb(plan_id: str):
 def export_json(plan_id: str):
     plan = _get_plan(plan_id)
     return JSONResponse(plan, headers={"Content-Disposition": f'attachment; filename="{plan_id}.json"'})
+
+
+@app.post("/api/plans/{plan_id}/email")
+def share_by_email(plan_id: str, body: EmailShare | None = None):
+    plan = _get_plan(plan_id)
+    try:
+        result = send_plan_by_email(plan, to=body.to if body else None)
+    except EmailError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return result
 
 
 # ---------------------------------------------------------------------------

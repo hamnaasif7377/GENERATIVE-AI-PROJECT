@@ -258,6 +258,7 @@
     $('historyBtn').disabled = !has;
     $('exportBtn').disabled = !has;
     $('exportGlbBtn').disabled = !has;
+    $('emailBtn').disabled = !has;
     $('validateBtn').disabled = !has;
     $('repairBtn').disabled = !has;
     $('deleteOpeningBtn').disabled = !opening;
@@ -1090,6 +1091,17 @@
     } catch (err) { toast(err.message, true); }
   }
 
+  async function shareEmail() {
+    if (!state.plan) return;
+    const entered = window.prompt('Recipient email (leave blank to use SHARE_EMAIL_TO):', '');
+    if (entered === null) return;
+    const body = entered.trim() ? { to: entered.trim() } : {};
+    try {
+      const data = await api('POST', `/api/plans/${encodeURIComponent(state.plan.plan_id)}/email`, body);
+      toast(`Sent to ${data.to}.`);
+    } catch (err) { toast(err.message, true); }
+  }
+
   // ------------------------------------------------------------- UI chrome
   const mqMobile = window.matchMedia('(max-width: 1020px)');
 
@@ -1257,6 +1269,7 @@
     });
     $('exportBtn').addEventListener('click', () => { closePops(); downloadJson(); });
     $('exportGlbBtn').addEventListener('click', () => { closePops(); downloadGlb(); });
+    $('emailBtn').addEventListener('click', () => { closePops(); shareEmail(); });
     $('docsBtn').addEventListener('click', () => window.open('/docs', '_blank'));
 
     // tabs
