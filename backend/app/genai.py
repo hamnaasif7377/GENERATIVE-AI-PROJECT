@@ -20,6 +20,9 @@ DEFAULT_VISION_MODEL = "qwen2.5vl:3b"
 DEFAULT_OPENAI_BASE = "https://api.openai.com/v1"
 DEFAULT_OPENAI_TEXT = "gpt-4o-mini"
 DEFAULT_OPENAI_VISION = "gpt-4o-mini"
+# A room program is a long list; 1400 tokens cut the JSON off mid-object.
+# Sized to fit the remaining context once the downscaled image is counted.
+VISION_MAX_TOKENS = 2200
 
 
 class GenAIError(RuntimeError):
@@ -52,8 +55,93 @@ def _get(url: str, timeout: float) -> dict:
         raise GenAIError(str(exc)) from exc
 
 
+def _parse(candidate: str, partial: bool = False) -> dict:
+    """Parse one JSON object, tolerating trailing commas and Python literals."""
+    cleaned = re.sub(r",\s*([}\]])", r"\1", candidate)
+    for attempt in (candidate, cleaned):
+        try:
+            return json.loads(attempt)
+        except json.JSONDecodeError:
+            continue
+    try:
+        value = ast.literal_eval(cleaned)
+    except (ValueError, SyntaxError):
+        value = None
+    if isinstance(value, dict):
+        return value
+    raise GenAIError(f"could not parse {'partially written ' if partial else ''}JSON: {candidate[:300]}")
+
+
+def _close_truncated(text: str, start: int) -> str | None:
+    """Finish a JSON object the model stopped writing in the middle of.
+
+    Keeps the longest prefix ending on a complete element, drops the half
+    written one, then closes whatever containers are still open. Returns the
+    repaired text, or None when nothing complete was written.
+    """
+    stack: list[str] = []
+    in_string = escape = False
+    safe_end = -1
+    for i in range(start, len(text)):
+        ch = text[i]
+        if in_string:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch in "{[":
+            stack.append(ch)
+        elif ch in "}]":
+            if stack:
+                stack.pop()
+            if not stack:
+                return text[start:i + 1]  # balanced after all
+            safe_end = i + 1              # just closed a nested element
+        elif ch == "," and len(stack) == 1:
+            safe_end = i                   # cut before this key/value pair
+    if safe_end <= start:
+        return None
+
+    prefix = text[start:safe_end].rstrip()
+    while prefix.endswith(","):
+        prefix = prefix[:-1].rstrip()
+    if ":" not in prefix:                  # never salvage a bare `{`
+        return None
+
+    open_stack: list[str] = []
+    in_string = escape = False
+    for ch in prefix:
+        if in_string:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch in "{[":
+            open_stack.append(ch)
+        elif ch in "}]":
+            if open_stack:
+                open_stack.pop()
+    if not open_stack:
+        return prefix
+    return prefix + "".join("]" if b == "[" else "}" for b in reversed(open_stack))
+
+
 def extract_json(text: str) -> dict:
-    """Pull the first JSON object out of a model response."""
+    """Pull the first JSON object out of a model response.
+
+    A response cut off by the token limit is repaired rather than rejected, so
+    a half-written plan still yields the rooms that were written.
+    """
     if isinstance(text, dict):
         return text
     text = (text or "").strip()
@@ -86,22 +174,11 @@ def extract_json(text: str) -> dict:
                 end = i + 1
                 break
     if end < 0:
+        repaired = _close_truncated(text, start)
+        if repaired:
+            return _parse(repaired, partial=True)
         raise GenAIError(f"unterminated JSON object: {text[:200]}")
-    candidate = text[start:end]
-    try:
-        return json.loads(candidate)
-    except json.JSONDecodeError:
-        cleaned = re.sub(r",\s*([}\]])", r"\1", candidate)
-        try:
-            return json.loads(cleaned)
-        except json.JSONDecodeError:
-            try:
-                value = ast.literal_eval(cleaned)
-                if isinstance(value, dict):
-                    return value
-            except (ValueError, SyntaxError):
-                pass
-    raise GenAIError(f"could not parse JSON: {candidate[:300]}")
+    return _parse(text[start:end])
 
 
 class OllamaProvider:
@@ -126,10 +203,19 @@ class OllamaProvider:
         except GenAIError:
             return []
 
-    def _chat(self, messages: list[dict], model: str, temperature: float, seed: int | None, max_tokens: int) -> dict:
+    def _chat(
+        self,
+        messages: list[dict],
+        model: str,
+        temperature: float,
+        seed: int | None,
+        max_tokens: int,
+        extra_options: dict | None = None,
+    ) -> dict:
         options = {"temperature": temperature, "num_predict": max_tokens}
         if seed is not None:
             options["seed"] = seed
+        options.update(extra_options or {})
         payload = {
             "model": model,
             "messages": messages,
@@ -150,7 +236,7 @@ class OllamaProvider:
             max_tokens,
         )
 
-    def vision_json(self, system: str, user: str, image_b64: str, temperature: float = 0.15, max_tokens: int = 1400) -> dict:
+    def vision_json(self, system: str, user: str, image_b64: str, temperature: float = 0.15, max_tokens: int = VISION_MAX_TOKENS) -> dict:
         return self._chat(
             [
                 {"role": "system", "content": system},
@@ -160,6 +246,10 @@ class OllamaProvider:
             temperature,
             None,
             max_tokens,
+            # Without a penalty the small VLM re-emits the last room forever and
+            # never closes the object, so it always died on the token limit.
+            # Leave num_ctx alone: raising it pushes this 8 GB machine into OOM.
+            {"repeat_penalty": 1.15, "repeat_last_n": 128},
         )
 
     def health(self) -> dict:
@@ -228,7 +318,7 @@ class OpenAIProvider:
             max_tokens,
         )
 
-    def vision_json(self, system: str, user: str, image_b64: str, temperature: float = 0.15, max_tokens: int = 1400) -> dict:
+    def vision_json(self, system: str, user: str, image_b64: str, temperature: float = 0.15, max_tokens: int = VISION_MAX_TOKENS) -> dict:
         return self._chat(
             [
                 {"role": "system", "content": system},

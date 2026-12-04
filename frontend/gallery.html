@@ -5,43 +5,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan2Walk · 3D gallery</title>
 <style>
-  :root { color-scheme: dark; }
+  :root {
+    color-scheme: light;
+    --page: #F3F1EC;
+    --panel: #FBFAF7;
+    --panel-2: #F6F4EE;
+    --line: #E2DFD6;
+    --text: #262B26;
+    --muted: #5F665E;
+    --accent: #3F7D6B;
+    --accent-ink: #2F6B57;
+    --accent-tint: #E0EEE9;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-         background: #0b1016; color: #dfe8f2; }
-  header { max-width: 1180px; margin: 0 auto; padding: 56px 24px 24px; }
-  header h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: -0.02em; }
-  header p { margin: 0; color: #93a4b8; max-width: 760px; line-height: 1.6; }
-  .kpis { display: flex; gap: 28px; margin-top: 22px; flex-wrap: wrap; }
-  .kpi b { display: block; font-size: 24px; color: #fff; }
-  .kpi span { font-size: 12px; color: #8b9bb0; text-transform: uppercase; letter-spacing: .08em; }
+  body {
+    margin: 0;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+                 Helvetica, Arial, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    background: var(--page);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  header { max-width: 1180px; margin: 0 auto; padding: 48px 24px 24px; }
+  .back {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .back:hover { color: var(--accent); }
+  header h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -.02em; font-weight: 660; }
+  header p { margin: 0; color: var(--muted); max-width: 760px; line-height: 1.65; }
+  .kpis { display: flex; gap: 40px; margin-top: 24px; flex-wrap: wrap; }
+  .kpi b { display: block; font-size: 24px; letter-spacing: -.02em; }
+  .kpi span { font-size: 13px; color: var(--muted); }
   main { max-width: 1180px; margin: 0 auto; padding: 8px 24px 72px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
-  .card { background: #121a23; border: 1px solid #223040; border-radius: 16px; overflow: hidden;
-           display: flex; flex-direction: column; }
-  .card img { display: block; width: 100%; aspect-ratio: 18/13; object-fit: cover; background: #0b1016; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+          overflow: hidden; display: flex; flex-direction: column; }
+  .card img { display: block; width: 100%; aspect-ratio: 18/13; object-fit: cover; background: #EBE8DF; }
   .card.featured { grid-column: 1 / -1; }
   .card.featured .shots { display: grid; grid-template-columns: 1fr 1fr; }
   .card.featured .shots img { aspect-ratio: 18/11; }
   .meta { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; }
-  .meta h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
-  .stats { margin: 0; color: #8b9bb0; font-size: 12px; }
+  .meta h3 { margin: 0; font-size: 15px; font-weight: 620; letter-spacing: -.01em; }
+  .stats { margin: 0; color: var(--muted); font-size: 13px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #1b2734;
-           border: 1px solid #2b3b4d; color: #b9c7d6; }
-  .chip.living_room { border-color: #3f6f5a; }
-  .chip.kitchen { border-color: #6f5c33; }
-  .chip.bedroom { border-color: #3d5a7a; }
-  .chip.bathroom { border-color: #4a6f78; }
-  .open { margin-top: 4px; color: #7cc4ff; text-decoration: none; font-size: 13px; font-weight: 600; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px;
+          background: var(--panel-2); color: var(--muted); }
+  .chip.living_room { background: #E0ECDC; }
+  .chip.kitchen { background: #F3E8D2; }
+  .chip.bedroom { background: #DFE9EE; }
+  .chip.bathroom { background: #DCECE8; }
+  .chip.hall { background: #E9E5DC; }
+  .chip.other { background: #EAE6E1; }
+  .open { margin-top: 4px; color: var(--accent-ink); text-decoration: none; font-size: 13.5px;
+          font-weight: 600; }
   .open:hover { text-decoration: underline; }
-  .note { margin: 28px 0 34px; padding: 16px 18px; border-radius: 12px; background: #101820;
-           border: 1px solid #1f2c3a; color: #93a4b8; font-size: 13px; line-height: 1.6; }
-  code { background: #0d1319; padding: 2px 6px; border-radius: 5px; color: #93c5fd; }
+  .note { margin: 28px 0 34px; padding: 18px 20px; border-radius: 14px; background: var(--panel-2);
+          border: 1px solid var(--line); color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+  code { background: var(--panel); border: 1px solid var(--line); padding: 2px 6px; border-radius: 5px;
+         font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--text); }
 </style>
 </head>
 <body>
 <header>
+  <a class="back" href="/">← Back to Plan2Walk</a>
   <h1>Plan2Walk · 3D gallery</h1>
   <p>Deterministic glTF scenes built from converted CubiCasa5K floor plans. Each scene is a
      wall graph with cut openings, door and window frames, floors and a single ceiling.

@@ -33,6 +33,21 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def no_stale_frontend(request, call_next):
+    """Never let the browser keep an old copy of the app shell or its assets.
+
+    Without this, heuristic caching serves stale CSS with fresh HTML (or the
+    reverse) and the layout falls apart after a UI change.
+    """
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/" or path.startswith("/frontend/"):
+        response.headers["Cache-Control"] = "no-store, max-age=0, must-revalidate"
+        response.headers["Pragma"] = "no-cache"
+    return response
+
 store = PlanStore(DATA_DIR)
 app.state.provider = get_provider()
 _health_cache: dict = {"at": 0.0, "value": None}

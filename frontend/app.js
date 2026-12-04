@@ -21,15 +21,19 @@
   };
 
   const ROOM_FILL = {
-    living_room: '#dbeafe',
-    kitchen: '#fde68a',
-    bedroom: '#dcfce7',
-    bathroom: '#cffafe',
-    hall: '#f3e8ff',
-    other: '#fee2e2',
+    living_room: '#E0ECDC',
+    kitchen: '#F3E8D2',
+    bedroom: '#DFE9EE',
+    bathroom: '#DCECE8',
+    hall: '#E9E5DC',
+    other: '#EAE6E1',
   };
   const ROOM_TYPES = ['living_room', 'kitchen', 'bedroom', 'bathroom', 'hall', 'other'];
-  const CANVAS_BG = '#f5f1e9';
+  const CANVAS_BG = '#EBE8DF';
+  const INK = '#262B26';
+  const INK_MUTED = '#5F665E';
+  const WALL_INK = '#3A413A';
+  const ACCENT = '#3F7D6B';
 
   // ------------------------------------------------------------------ utils
   const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
@@ -49,11 +53,53 @@
 
   function addMessage(role, text) {
     const box = $('messages');
-    const el = document.createElement('div');
-    el.className = `msg ${role}`;
-    el.textContent = text;
-    box.appendChild(el);
+    const turn = document.createElement('div');
+    turn.className = `msg ${role}`;
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+    turn.appendChild(bubble);
+    box.appendChild(turn);
+    syncChatEmpty();
     box.scrollTop = box.scrollHeight;
+    return bubble;
+  }
+
+  /** Show example prompts only while the thread is still empty. */
+  function syncChatEmpty() {
+    const empty = $('chatEmpty');
+    if (!empty) return;
+    const hasUser = !!document.querySelector('#messages .msg.user');
+    empty.hidden = hasUser;
+  }
+
+  /** Status chip + small stat chips under an assistant reply. */
+  function addReplyMeta(bubble, plan, report) {
+    if (!bubble || !bubble.parentElement) return;
+    const meta = document.createElement('div');
+    meta.className = 'msg-meta';
+    const r = report || (plan && plan.validation) || {};
+    const errors = (r.errors || []).length;
+    const repairs = (r.repairs || []).length;
+
+    let status, cls;
+    if (errors) { status = `${errors} check${errors === 1 ? '' : 's'} need attention`; cls = 'err'; }
+    else if (repairs) { status = `Repaired ${repairs} issue${repairs === 1 ? '' : 's'}`; cls = 'warn'; }
+    else { status = '✓ All checks passed'; cls = 'ok'; }
+    meta.appendChild(chip(status, cls));
+
+    const m = (r.metrics) || {};
+    if (m.area_m2) meta.appendChild(chip(`${m.area_m2} m²`));
+    if (m.rooms) meta.appendChild(chip(`${m.rooms} room${m.rooms === 1 ? '' : 's'}`));
+    bubble.parentElement.appendChild(meta);
+    const box = $('messages');
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function chip(text, cls) {
+    const el = document.createElement('span');
+    el.className = cls ? `chip ${cls}` : 'chip';
+    el.textContent = text;
     return el;
   }
 
@@ -179,18 +225,29 @@
   }
 
   function renderHeader() {
+    const title = $('planTitle');
+    const sub = $('planSub');
+    const stats = $('statsLine');
     const p = state.plan;
     if (!p) {
-      $('planTitle').textContent = 'No plan loaded';
-      $('planSub').textContent = 'generate or import a plan to begin';
+      title.textContent = 'No plan loaded';
+      sub.textContent = 'Generate or upload a plan to begin';
+      if (stats) stats.textContent = 'No plan loaded';
       return;
     }
     const metrics = (state.report && state.report.metrics) || {};
     const plot = p.plot ? `${p.plot.width_m} × ${p.plot.depth_m} m plot` : '';
-    $('planTitle').innerHTML = `${esc(p.title || p.plan_id)}<small id="planSub">${esc(
-      [plot, `${p.rooms.length} rooms`, metrics.area_m2 ? `${metrics.area_m2} m²` : '', p.source || '']
-        .filter(Boolean).join(' · ')
-    )}</small>`;
+    title.textContent = p.title || p.plan_id;
+    sub.textContent = [plot, p.source ? `from ${p.source}` : ''].filter(Boolean).join(' · ')
+      || 'generate or import a plan to begin';
+    if (stats) {
+      const parts = [];
+      if (metrics.area_m2) parts.push(`<b>${esc(metrics.area_m2)} m²</b> floor area`);
+      if (metrics.rooms) parts.push(`<b>${esc(metrics.rooms)}</b> rooms`);
+      if (metrics.doors !== undefined) parts.push(`<b>${esc(metrics.doors)}</b> doors`);
+      if (metrics.windows !== undefined) parts.push(`<b>${esc(metrics.windows)}</b> windows`);
+      stats.innerHTML = parts.length ? parts.join('<span aria-hidden="true"> · </span>') : 'Geometry not checked yet';
+    }
   }
 
   function renderButtons() {
@@ -233,8 +290,7 @@
       const node = el('polygon', {
         points: pts,
         fill: ROOM_FILL[room.type] || ROOM_FILL.other,
-        stroke: '#ffffff',
-        'stroke-width': 0.01,
+        stroke: 'none',
         'data-rid': room.id,
       }, svg);
       node.style.cursor = 'pointer';
@@ -250,20 +306,20 @@
         x: cx, y: cy,
         'text-anchor': 'middle',
         'dominant-baseline': 'middle',
-        fill: '#1f2937',
-        'font-family': 'ui-sans-serif, system-ui, sans-serif',
+        fill: INK,
+        'font-family': 'Inter, ui-sans-serif, system-ui, sans-serif',
         'font-size': small ? 0.19 : 0.26,
-        'font-weight': 650,
+        'font-weight': 600,
         'pointer-events': 'none',
       }, svg);
       text.textContent = room.name || room.type;
       if (!small) {
         const t2 = el('tspan', {
-          x: cx, dy: 0.24, 'font-size': 0.18, 'font-weight': 450, fill: '#4b5563',
+          x: cx, dy: 0.24, 'font-size': 0.18, 'font-weight': 450, fill: INK_MUTED,
         }, text);
         t2.textContent = `${b.w.toFixed(1)} × ${b.h.toFixed(1)} m`;
         const t3 = el('tspan', {
-          x: cx, dy: 0.19, 'font-size': 0.16, 'font-weight': 450, fill: '#6b7280',
+          x: cx, dy: 0.19, 'font-size': 0.16, 'font-weight': 450, fill: INK_MUTED,
         }, text);
         t3.textContent = `${polygonAreaM2(room.polygon || []).toFixed(1)} m²`;
       }
@@ -275,7 +331,7 @@
       const t = wallThickness(w);
       el('line', {
         x1: g.ax, y1: g.ay, x2: g.bx, y2: g.by,
-        stroke: w.cls === 'exterior' ? '#27272a' : '#3f3f46',
+        stroke: w.cls === 'exterior' ? WALL_INK : '#4A514A',
         'stroke-width': t,
         'stroke-linecap': 'square',
         'pointer-events': 'none',
@@ -302,21 +358,21 @@
       if (o.kind === 'window') {
         el('line', {
           x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y,
-          stroke: '#7fb3e0', 'stroke-width': Math.max(t * 0.55, 0.07), 'pointer-events': 'none',
+          stroke: '#9CC0B4', 'stroke-width': Math.max(t * 0.55, 0.07), 'pointer-events': 'none',
         }, svg);
         el('line', {
           x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y,
-          stroke: '#2f6fa8', 'stroke-width': Math.max(t * 0.16, 0.025), 'pointer-events': 'none',
+          stroke: ACCENT, 'stroke-width': Math.max(t * 0.16, 0.025), 'pointer-events': 'none',
         }, svg);
       } else {
         const leaf = { x: p0.x + g.nx * width, y: p0.y + g.ny * width };
         el('line', {
           x1: p0.x, y1: p0.y, x2: leaf.x, y2: leaf.y,
-          stroke: '#6b7280', 'stroke-width': Math.max(t * 0.22, 0.035), 'pointer-events': 'none',
+          stroke: '#5F665E', 'stroke-width': Math.max(t * 0.22, 0.035), 'pointer-events': 'none',
         }, svg);
         el('path', {
           d: `M ${leaf.x} ${leaf.y} A ${width} ${width} 0 0 1 ${p1.x} ${p1.y}`,
-          fill: 'none', stroke: '#9ca3af', 'stroke-width': Math.max(t * 0.14, 0.02),
+          fill: 'none', stroke: '#A9AFA6', 'stroke-width': Math.max(t * 0.14, 0.02),
           'pointer-events': 'none',
         }, svg);
       }
@@ -335,11 +391,12 @@
     if (sel && sel.kind === 'room') {
       const room = p.rooms.find((r) => r.id === sel.id);
       if (room) {
-        el('polygon', {
+        const outline = el('polygon', {
           points: (room.polygon || []).map(([x, y]) => `${x * S},${y * S}`).join(' '),
-          fill: 'none', stroke: '#2563eb', 'stroke-width': 0.07,
-          'stroke-dasharray': '0.22 0.14', 'pointer-events': 'none',
+          fill: 'none', stroke: ACCENT, 'stroke-width': 2,
+          'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none',
         }, svg);
+        outline.setAttribute('stroke-linejoin', 'round');
       }
     } else if (sel && sel.kind === 'opening') {
       const o = (p.openings || []).find((x) => x.id === sel.id);
@@ -349,8 +406,8 @@
         const p0 = pointAt(g, off), p1 = pointAt(g, off + width);
         el('line', {
           x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y,
-          stroke: '#2563eb', 'stroke-width': Math.max(wallThickness(walls.get(o.wall)) * 1.8, 0.16),
-          'stroke-linecap': 'round', opacity: 0.35, 'pointer-events': 'none',
+          stroke: ACCENT, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke',
+          'stroke-linecap': 'round', 'pointer-events': 'none',
         }, svg);
       }
     }
@@ -409,28 +466,69 @@
     renderSvg();
     renderInspector();
     renderButtons();
+    if (sel) openInspector();
+  }
+
+  function openInspector() {
+    const panel = $('inspector');
+    const scrim = $('inspectorScrim');
+    if (!panel) return;
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    if (scrim) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add('show')); }
+    const close = $('inspectorClose');
+    if (close) close.focus();
+  }
+
+  function closeInspector() {
+    const panel = $('inspector');
+    const scrim = $('inspectorScrim');
+    if (!panel) return;
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    if (scrim) { scrim.classList.remove('show'); scrim.hidden = true; }
+    if (state.selected) {
+      state.selected = null;
+      renderSvg();
+      renderInspector();
+      renderButtons();
+    }
   }
 
   // --------------------------------------------------------------- inspector
+  function syncInspectorOpen() {
+    const panel = $('inspector');
+    const scrim = $('inspectorScrim');
+    if (!panel) return;
+    const open = !!(selectedRoom() || selectedOpening());
+    panel.classList.toggle('open', open);
+    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (scrim) {
+      if (open) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add('show')); }
+      else { scrim.classList.remove('show'); scrim.hidden = true; }
+    }
+  }
+
   function renderInspector() {
     const body = $('inspectorBody');
     const room = selectedRoom();
     const opening = selectedOpening();
-    if (!state.plan) {
+    if (!state.plan || (!room && !opening)) {
       body.innerHTML = '<div class="empty-note">Select a room, door or window on the plan to rename it or change its size and position.</div>';
+      syncInspectorOpen();
       return;
     }
     if (room) {
       const b = roomBounds(room);
       body.innerHTML = `
         <h3>${esc(room.name || 'Room')}</h3>
-        <div class="sub">Room ${room.id} · ${esc(room.type)} · ${b.w.toFixed(2)} × ${b.h.toFixed(2)} m · ${polygonAreaM2(room.polygon || []).toFixed(1)} m²</div>
+        <div class="sub">Room ${room.id} · ${esc(room.type.replace('_', ' ').replace(/^./, (c) => c.toUpperCase()))} · ${b.w.toFixed(2)} × ${b.h.toFixed(2)} m · ${polygonAreaM2(room.polygon || []).toFixed(1)} m²</div>
         <div class="fields">
           <label class="field wide">Room name
             <input id="roomName" maxlength="80" value="${esc(room.name || '')}">
           </label>
           <label class="field wide">Room type
-            <select id="roomType">${ROOM_TYPES.map((t) => `<option value="${t}"${t === room.type ? ' selected' : ''}>${t.replace('_', ' ')}</option>`).join('')}</select>
+            <select id="roomType">${ROOM_TYPES.map((t) => `<option value="${t}"${t === room.type ? ' selected' : ''}>${t.charAt(0).toUpperCase() + t.slice(1).replace('_', ' ')}</option>`).join('')}</select>
           </label>
         </div>
         <div class="selection-actions">
@@ -438,6 +536,7 @@
         </div>`;
       $('applyRoomBtn').addEventListener('click', applyRoom);
       $('roomName').addEventListener('keydown', (e) => { if (e.key === 'Enter') applyRoom(); });
+      syncInspectorOpen();
       return;
     }
     if (opening) {
@@ -472,14 +571,14 @@
         </div>
         <div class="selection-actions">
           <button class="primary" id="applyOpeningBtn">Save opening</button>
-          <button class="danger" id="deleteOpeningBtn2">Delete</button>
+          <button id="deleteOpeningBtn2">Delete</button>
         </div>
-        <div class="examples"><span style="font-size:10.5px;color:var(--muted)">Tip: drag the opening on the plan to slide it along its wall.</span></div>`;
+        <div class="tip">Drag the opening on the plan to slide it along its wall.</div>`;
       $('applyOpeningBtn').addEventListener('click', applyOpening);
       $('deleteOpeningBtn2').addEventListener('click', deleteSelectedOpening);
+      syncInspectorOpen();
       return;
     }
-    body.innerHTML = '<div class="empty-note">Select a room, door or window on the plan to rename it or change its size and position.</div>';
   }
 
   async function applyRoom() {
@@ -610,16 +709,46 @@
   }
 
   // ------------------------------------------------------------------- report
+  /** Extra plain-language advice for each rule, shown under the message. */
+  const ISSUE_HINT = {
+    degenerate_wall: 'Merge it with its neighbour.',
+    bad_wall_vertices: 'That wall is not joined to the layout. Delete it or redraw it.',
+    room_too_small: 'Give the room more space, or merge it with a neighbour.',
+    room_overlap: 'Pull the two rooms apart so they stop overlapping.',
+    bad_room_polygon: 'This room needs a closed outline.',
+    duplicate_room_ids: 'Two rooms share the same number.',
+    duplicate_wall_ids: 'Two walls share the same number.',
+    duplicate_opening_ids: 'Two openings share the same number.',
+    opening_without_wall: 'Move it onto a wall, or delete it.',
+    opening_zero_width: 'Give it a width, or delete it.',
+    door_width: 'A door should be between 0.6 and 1.2 m wide.',
+    window_width: 'A window should be at least 0.6 m wide.',
+    opening_outside_wall: 'Slide it back onto its wall.',
+    door_sill: 'A door sits on the floor — set the sill to 0.',
+    window_sill: 'Raise the sill to at least 0.2 m.',
+    opening_too_tall: 'Make it shorter than the wall height.',
+    opening_overlap: 'Move one of the two so they stop overlapping.',
+    room_unreachable: 'Add a door so every room can be reached.',
+    no_rooms: 'Describe the rooms you need and generate the plan again.',
+    no_walls: 'Describe the rooms you need and generate the plan again.',
+  };
+
+  function plainIssue(issue) {
+    return ISSUE_HINT[issue.code] ? `${issue.message} ${ISSUE_HINT[issue.code]}` : issue.message;
+  }
+
   function renderReport() {
     const pill = $('okPill');
     const list = $('issues');
     const metrics = $('metrics');
+    const badge = $('tabBadge');
     const report = state.report;
-    metrics.innerHTML = '';
+    if (metrics) metrics.innerHTML = '';
     if (!state.plan || !report) {
       pill.className = 'pill';
       pill.textContent = 'not run';
-      list.innerHTML = '<li><small>No plan loaded.</small></li>';
+      if (list) list.innerHTML = '<li class="plain"><span class="msg-text">No plan loaded yet.</span></li>';
+      if (badge) { badge.hidden = true; }
       return;
     }
     const errors = report.errors || [];
@@ -627,33 +756,58 @@
     const repairs = report.repairs || [];
     if (report.ok) {
       pill.className = 'pill ok';
-      pill.textContent = errors.length ? 'valid' : 'valid';
+      pill.textContent = 'all checks passed';
     } else {
       pill.className = 'pill bad';
-      pill.textContent = `${errors.length} error${errors.length === 1 ? '' : 's'}`;
+      pill.textContent = `${errors.length} to fix`;
     }
+    if (badge) {
+      const count = errors.length + warnings.length;
+      badge.hidden = count === 0;
+      badge.textContent = String(count);
+      badge.classList.toggle('ok', count === 0);
+    }
+
     const items = [];
-    for (const issue of repairs) items.push({ cls: 'repair', code: issue.code, message: issue.message });
-    for (const issue of errors) items.push({ cls: 'error', code: issue.code, message: issue.message, entity: issue.entity });
-    for (const issue of warnings) items.push({ cls: 'warning', code: issue.code, message: issue.message, entity: issue.entity });
+    const canFocus = (entity) => {
+      if (entity === undefined || entity === null) return false;
+      const id = Array.isArray(entity) ? entity[0] : entity;
+      return state.plan.rooms.some((r) => r.id === id)
+        || (state.plan.openings || []).some((o) => o.id === id);
+    };
+    for (const issue of repairs) items.push({ cls: 'repair', code: issue.code, text: `Repaired: ${issue.message}` });
+    for (const issue of errors) items.push({ cls: 'error', code: issue.code, text: plainIssue(issue), entity: issue.entity, fix: true });
+    for (const issue of warnings) items.push({ cls: 'warning', code: issue.code, text: plainIssue(issue), entity: issue.entity });
+
     if (!items.length) {
-      list.innerHTML = '<li class="repair"><small>All geometry checks passed: rooms closed, no overlaps, openings on walls, every room reachable.</small></li>';
+      list.innerHTML = '<li class="repair"><span class="msg-text">All geometry checks passed. Rooms are closed, nothing overlaps, openings sit on walls and every room is reachable.</span></li>';
     } else {
-      list.innerHTML = items.map((it, i) =>
-        `<li class="${it.cls}" data-i="${i}"><code>${esc(it.code)}</code><br>${esc(it.message)}</li>`
-      ).join('');
-      list.querySelectorAll('li').forEach((node) => {
-        node.addEventListener('click', () => {
-          const it = items[Number(node.dataset.i)];
-          if (it && it.entity !== undefined && it.entity !== null) focusEntity(it.entity);
-        });
+      list.innerHTML = items.map((it, i) => `
+        <li class="${it.cls}" data-i="${i}">
+          <span class="msg-text">${esc(it.text)}</span>
+          <div class="row">
+            ${canFocus(it.entity) ? '<button class="quiet" data-show="1">Show on plan</button>' : ''}
+            ${it.fix ? '<button class="fix" data-fix="1">Fix automatically</button>' : ''}
+            <details class="tech"><summary>Technical detail</summary><code>${esc(it.code)}</code></details>
+          </div>
+        </li>`).join('');
+
+      list.querySelectorAll('li[data-i]').forEach((node) => {
+        const it = items[Number(node.dataset.i)];
+        const show = node.querySelector('[data-show]');
+        if (show) show.addEventListener('click', () => focusEntity(it.entity));
+        const fix = node.querySelector('[data-fix]');
+        if (fix) fix.addEventListener('click', () => validatePlan(true));
       });
     }
+
     const m = report.metrics || {};
-    metrics.innerHTML = [
-      ['Rooms', m.rooms], ['Floor area', `${m.area_m2 ?? 0} m²`],
-      ['Doors', m.doors], ['Windows', m.windows],
-    ].map(([label, value]) => `<div class="metric"><b>${esc(value ?? '–')}</b><span>${label}</span></div>`).join('');
+    if (metrics) {
+      metrics.innerHTML = [
+        ['Rooms', m.rooms], ['Floor area', `${m.area_m2 ?? 0} m²`],
+        ['Doors', m.doors], ['Windows', m.windows],
+      ].map(([label, value]) => `<div class="metric"><b>${esc(value ?? '–')}</b><span>${label}</span></div>`).join('');
+    }
   }
 
   function focusEntity(entity) {
@@ -714,8 +868,8 @@
       const active = state.plan && state.plan.plan_id === it.plan_id;
       const m = it.metrics || {};
       return `<li data-id="${esc(it.plan_id)}" class="${active ? 'active' : ''}">
-        <span>${esc(it.title)}<br><small>${m.rooms || 0} rooms · ${m.area_m2 || 0} m² · ${esc(it.source || '')}</small></span>
-        <button class="ghost" data-del="${esc(it.plan_id)}" title="Delete plan" style="padding:2px 7px;font-size:14px;line-height:1">×</button>
+        <span><strong>${esc(it.title)}</strong><small>${m.rooms || 0} rooms · ${m.area_m2 || 0} m²</small></span>
+        <button class="del" data-del="${esc(it.plan_id)}" title="Delete plan" aria-label="Delete ${esc(it.title)}">×</button>
       </li>`;
     }).join('');
     list.querySelectorAll('li[data-id]').forEach((node) => {
@@ -762,13 +916,14 @@
     }
   }
 
-  async function generate(seed, useLast) {
+  async function generate(seed, useLast, display) {
     const prompt = useLast ? state.lastPrompt : $('prompt').value.trim();
     if (!prompt) { toast('Describe the home you want first.', true); return; }
     state.lastPrompt = prompt;
     state.seed = seed || 0;
+    if (!useLast) $('prompt').value = '';
     const btn = seed ? $('anotherBtn') : $('generateBtn');
-    addMessage('user', seed ? `Another option please.\n${prompt}` : prompt);
+    addMessage('user', display || (seed ? `Another option please.\n${prompt}` : prompt));
     const thinking = addMessage('assistant', seed ? 'Designing another arrangement…' : 'Designing your layout…');
     await withBusy(btn, seed ? 'Re-planning' : 'Designing', async () => {
       const started = Date.now();
@@ -777,6 +932,7 @@
         const secs = ((Date.now() - started) / 1000).toFixed(1);
         thinking.textContent = `${data.message}\n\n— ${data.provider} · ${secs} s`;
         applyPlan(data.plan, data.validation);
+        addReplyMeta(thinking, data.plan, data.validation);
       } catch (err) {
         thinking.textContent = `Could not generate the plan: ${err.message}`;
         toast(err.message, true);
@@ -801,6 +957,7 @@
         const secs = ((Date.now() - started) / 1000).toFixed(1);
         thinking.textContent = `${data.message}\n\n— ${data.provider} · ${secs} s`;
         applyPlan(data.plan, data.validation);
+        addReplyMeta(thinking, data.plan, data.validation);
       } catch (err) {
         thinking.textContent = `Could not read the plan: ${err.message}`;
         toast(err.message, true);
@@ -815,8 +972,8 @@
       applyPlan(data.plan, data.validation, { keepSelection: true });
       const r = data.validation;
       toast(repair
-        ? (r.repairs.length ? `Repaired ${r.repairs.length} issue(s); ${r.errors.length} left.` : `Nothing to repair; ${r.errors.length} error(s) left.`)
-        : (r.ok ? 'Validation passed.' : `${r.errors.length} error(s) found.`), !r.ok);
+        ? (r.repairs.length ? `Fixed ${r.repairs.length} issue${r.repairs.length === 1 ? '' : 's'}; ${r.errors.length} left.` : `Nothing to fix; ${r.errors.length} left.`)
+        : (r.ok ? 'All checks passed.' : `${r.errors.length} check${r.errors.length === 1 ? '' : 's'} need attention.`), !r.ok);
     } catch (err) { toast(err.message, true); }
   }
 
@@ -832,6 +989,12 @@
     overlay.classList.add('show');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('viewer-open');
+    $('tab3d').classList.add('active');
+    $('tab3d').setAttribute('aria-selected', 'true');
+    $('tabPlan').classList.remove('active');
+    $('tabPlan').setAttribute('aria-selected', 'false');
+    $('tabChecks').classList.remove('active');
+    $('tabChecks').setAttribute('aria-selected', 'false');
     $('viewerClose').focus();
   }
 
@@ -843,6 +1006,8 @@
     document.body.classList.remove('viewer-open');
     const frame = $('viewerFrame');
     if (frame) frame.src = 'about:blank';
+    setTab('plan');
+    setMobileView('plan');
     $('open3dBtn').focus();
   }
 
@@ -867,6 +1032,92 @@
     } catch (err) { toast(err.message, true); }
   }
 
+  // ------------------------------------------------------------- UI chrome
+  const mqMobile = window.matchMedia('(max-width: 1020px)');
+
+  function setTab(name) {
+    const plan = name === 'plan';
+    const checks = name === 'checks';
+    $('panelPlan').hidden = !plan;
+    $('panelChecks').hidden = !checks;
+    [['tabPlan', plan], ['tabChecks', checks], ['tab3d', false]].forEach(([id, on]) => {
+      const btn = $(id);
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+    if (plan && state.plan && !state.view) fitView();
+  }
+
+  function closePops() {
+    const legendPop = $('legendPop');
+    if (legendPop) { legendPop.hidden = true; $('legendBtn').setAttribute('aria-expanded', 'false'); }
+    const menuPop = $('exportMenuPop');
+    if (menuPop) { menuPop.hidden = true; $('exportMenuBtn').setAttribute('aria-expanded', 'false'); }
+  }
+
+  function togglePop(btnId, popId) {
+    const pop = $(popId);
+    const btn = $(btnId);
+    const willOpen = pop.hidden;
+    closePops();
+    pop.hidden = !willOpen;
+    btn.setAttribute('aria-expanded', String(willOpen));
+  }
+
+  function zoomBy(factor) {
+    if (!state.view) { fitView(); setViewBox(); return; }
+    const v = state.view;
+    const cx = v.x + v.w / 2;
+    const cy = v.y + v.h / 2;
+    const w = clamp(v.w * factor, 1, 260);
+    const h = w * (v.h / v.w);
+    state.view = { x: cx - w / 2, y: cy - h / 2, w, h };
+    setViewBox();
+  }
+
+  function setMobileView(view) {
+    if (view === '3d') { open3d(); return; }
+    document.body.dataset.view = view;
+    document.querySelectorAll('.mob-tabs button').forEach((b) => {
+      b.classList.toggle('active', b.dataset.view === view);
+    });
+  }
+
+  /** Refine the current design with a short instruction. */
+  function sendSuggestion(text) {
+    const base = (state.plan && state.plan.prompt) || state.lastPrompt;
+    if (!base) {
+      const ta = $('prompt');
+      ta.value = text;
+      ta.focus();
+      return;
+    }
+    $('prompt').value = `${base}. ${text}`;
+    generate(0, false, text);
+  }
+
+  function newPlan() {
+    state.plan = null;
+    state.report = null;
+    state.selected = null;
+    state.view = null;
+    state.adding = null;
+    state.lastPrompt = '';
+    state.seed = 0;
+    document.querySelectorAll('#messages .msg').forEach((n) => n.remove());
+    syncChatEmpty();
+    $('prompt').value = '';
+    closeInspector();
+    renderAll();
+    refreshPlans();
+    setTab('plan');
+    setMobileView('chat');
+    const url = new URL(location.href);
+    url.searchParams.delete('plan');
+    history.replaceState(null, '', url);
+    $('prompt').focus();
+  }
+
   // -------------------------------------------------------------------- health
   async function loadHealth() {
     const pill = $('providerPill');
@@ -875,14 +1126,14 @@
       const ok = info.available;
       pill.classList.toggle('offline', !ok);
       if (ok) {
-        pill.innerHTML = `<b>●</b> ${esc(info.provider)} · ${esc(info.text_model)}${info.vision_model ? ` / ${esc(info.vision_model)}` : ''}`;
+        pill.innerHTML = `<b>●</b><span>${esc(info.provider)} · ${esc(info.text_model)}${info.vision_model ? ` / ${esc(info.vision_model)}` : ''}</span>`;
       } else {
-        pill.innerHTML = `<b>●</b> no GenAI provider · deterministic fallback`;
+        pill.innerHTML = '<b>●</b><span>no GenAI provider · deterministic fallback</span>';
         pill.title = 'Start Ollama (ollama serve) or set OPENAI_API_KEY for the full GenAI path.';
       }
     } catch {
       pill.classList.add('offline');
-      pill.innerHTML = '<b>●</b> backend unreachable';
+      pill.innerHTML = '<b>●</b><span>backend unreachable</span>';
     }
   }
 
@@ -894,13 +1145,23 @@
       generate(state.seed + 1, true);
     });
     $('prompt').addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') generate(0, false);
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        generate(0, false);
+      } else if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        generate(0, false);
+      }
     });
     $('examples').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-prompt]');
       if (!btn) return;
       $('prompt').value = btn.dataset.prompt;
       $('prompt').focus();
+    });
+    $('suggestChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-suggest]');
+      if (!btn) return;
+      sendSuggestion(btn.dataset.suggest);
     });
     $('uploadBtn').addEventListener('click', uploadPlan);
     $('addDoorBtn').addEventListener('click', () => setAdding('door'));
@@ -914,11 +1175,63 @@
       if (e.target === $('viewerOverlay')) close3d();
     });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && $('viewerOverlay').classList.contains('show')) close3d();
+      if (e.key !== 'Escape') return;
+      if ($('viewerOverlay').classList.contains('show')) { close3d(); return; }
+      const popOpen = !$('legendPop').hidden || !$('exportMenuPop').hidden;
+      if (popOpen) { closePops(); return; }
+      if ($('inspector').classList.contains('open')) { closeInspector(); return; }
+      if (mqMobile.matches && $('shell').classList.contains('sidebar-open')) {
+        $('shell').classList.remove('sidebar-open');
+        $('sidebarToggle').setAttribute('aria-expanded', 'false');
+      }
     });
-    $('exportBtn').addEventListener('click', downloadJson);
-    $('exportGlbBtn').addEventListener('click', downloadGlb);
+    $('exportBtn').addEventListener('click', () => { closePops(); downloadJson(); });
+    $('exportGlbBtn').addEventListener('click', () => { closePops(); downloadGlb(); });
     $('docsBtn').addEventListener('click', () => window.open('/docs', '_blank'));
+
+    // tabs
+    $('tabPlan').addEventListener('click', () => setTab('plan'));
+    $('tabChecks').addEventListener('click', () => setTab('checks'));
+    $('tab3d').addEventListener('click', open3d);
+
+    // sidebar: collapse on desktop, slide in on smaller screens
+    $('sidebarToggle').addEventListener('click', () => {
+      const shell = $('shell');
+      const mobile = mqMobile.matches;
+      const open = mobile
+        ? shell.classList.toggle('sidebar-open')
+        : !shell.classList.toggle('collapsed');
+      $('sidebarToggle').setAttribute('aria-expanded', String(open));
+    });
+
+    $('newPlanBtn').addEventListener('click', newPlan);
+
+    // popovers
+    $('legendBtn').addEventListener('click', () => togglePop('legendBtn', 'legendPop'));
+    $('exportMenuBtn').addEventListener('click', () => togglePop('exportMenuBtn', 'exportMenuPop'));
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.legend, .menu')) return;
+      closePops();
+      if (mqMobile.matches && $('shell').classList.contains('sidebar-open')
+          && !e.target.closest('#sidebar') && !e.target.closest('#sidebarToggle')) {
+        $('shell').classList.remove('sidebar-open');
+        $('sidebarToggle').setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // canvas toolbar
+    $('zoomIn').addEventListener('click', () => zoomBy(0.8));
+    $('zoomOut').addEventListener('click', () => zoomBy(1.25));
+    $('zoomFit').addEventListener('click', () => { fitView(); setViewBox(); });
+
+    // inspector
+    $('inspectorClose').addEventListener('click', closeInspector);
+    $('inspectorScrim').addEventListener('click', closeInspector);
+
+    // mobile section tabs
+    document.querySelectorAll('.mob-tabs button').forEach((btn) => {
+      btn.addEventListener('click', () => setMobileView(btn.dataset.view));
+    });
 
     // background pan + wheel zoom
     svg.addEventListener('pointerdown', (e) => {

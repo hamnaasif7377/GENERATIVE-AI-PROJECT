@@ -60,8 +60,10 @@ def image_to_png(data: bytes, filename: str = "") -> tuple[bytes, int, int]:
         except Exception as exc:  # noqa: BLE001
             raise VisionError("could not read the image (use PNG, JPG or PDF)") from exc
 
-    if max(image.size) > 1400:
-        scale = 1400 / max(image.size)
+    # Bounded so the image plus a full room program both fit in Ollama's
+    # 4096-token context. The encoder clamps to ~800k pixels anyway.
+    if max(image.size) > 1024:
+        scale = 1024 / max(image.size)
         image = image.resize((max(1, int(image.width * scale)), max(1, int(image.height * scale))))
     buffer = io.BytesIO()
     image.save(buffer, format="PNG", optimize=True)
@@ -137,12 +139,19 @@ def program_from_reading(reading: dict, image_w: int, image_h: int, width_m: flo
     depth = min(max(width / aspect, 6.0), 30.0)
 
     rooms = []
+    seen_boxes: set[tuple] = set()
     for raw in reading.get("rooms") or []:
         if not isinstance(raw, dict):
             continue
         bbox = _norm_bbox(raw.get("bbox") or raw.get("box"), image_w, image_h)
         if bbox is None:
             continue
+        # A vision model that loops re-emits one room with identical
+        # coordinates; keep the first copy only.
+        key = tuple(round(v, 2) for v in bbox)
+        if key in seen_boxes:
+            continue
+        seen_boxes.add(key)
         x0, y0, x1, y1 = bbox
         name = str(raw.get("name") or raw.get("label") or "Room").strip()
         room_type = normalise_type(raw.get("type"), name)
