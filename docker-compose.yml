@@ -1,0 +1,33 @@
+services:
+  backend:
+    # The build context is the repo root because requirements.txt lives there.
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      PLAN2WALK_TEXT_MODEL: ${PLAN2WALK_TEXT_MODEL:-qwen2.5:3b}
+      PLAN2WALK_VISION_MODEL: ${PLAN2WALK_VISION_MODEL:-qwen2.5vl:3b}
+      PLAN2WALK_DATA: /app/data/generated
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data/generated:/app/data/generated
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
