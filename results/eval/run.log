@@ -1,0 +1,829 @@
+=== cv baseline Sat Dec  5 01:06:40 PKT 2026
+[cv] items=100 already=3
+  imp_003 ok 6 rooms
+  imp_004 ok 10 rooms
+  imp_005 ok 11 rooms
+  imp_006 ok 3 rooms
+  imp_007 ok 4 rooms
+  imp_008 ok 4 rooms
+  imp_009 ok 4 rooms
+  imp_010 ok 4 rooms
+  imp_011 ok 5 rooms
+  imp_012 ok 11 rooms
+  imp_013 ok 12 rooms
+  imp_014 ok 5 rooms
+  imp_015 ok 12 rooms
+  imp_016 ok 14 rooms
+  imp_017 ok 6 rooms
+  imp_018 ok 6 rooms
+  imp_019 ok 7 rooms
+  imp_020 ok 10 rooms
+  imp_021 ok 8 rooms
+  imp_022 ok 11 rooms
+  imp_023 ok 1 rooms
+  imp_024 ok 5 rooms
+  imp_025 ok 6 rooms
+  imp_026 ok 7 rooms
+  imp_027 ok 12 rooms
+  imp_028 ok 8 rooms
+  imp_029 ok 12 rooms
+  imp_030 ok 11 rooms
+  imp_031 ok 5 rooms
+  imp_032 ok 11 rooms
+  imp_033 ok 5 rooms
+  imp_034 ok 10 rooms
+  imp_035 ok 8 rooms
+  imp_036 ok 14 rooms
+  imp_037 ok 2 rooms
+  imp_038 ok 9 rooms
+  imp_039 ok 13 rooms
+  imp_040 ok 13 rooms
+  imp_041 ok 8 rooms
+  imp_042 ok 7 rooms
+  imp_043 ok 7 rooms
+  imp_044 ok 16 rooms
+  imp_045 error 0 rooms
+  imp_046 ok 3 rooms
+  imp_047 ok 10 rooms
+  imp_048 ok 8 rooms
+  imp_049 ok 9 rooms
+  imp_050 ok 7 rooms
+  imp_051 ok 5 rooms
+  imp_052 ok 8 rooms
+  imp_053 ok 5 rooms
+  imp_054 error 0 rooms
+  imp_055 ok 2 rooms
+  imp_056 ok 11 rooms
+  imp_057 ok 9 rooms
+  imp_058 ok 8 rooms
+  imp_059 ok 15 rooms
+  imp_060 ok 9 rooms
+  imp_061 ok 15 rooms
+  imp_062 ok 13 rooms
+  imp_063 ok 7 rooms
+  imp_064 ok 4 rooms
+  imp_065 ok 12 rooms
+  imp_066 ok 16 rooms
+  imp_067 ok 4 rooms
+  imp_068 ok 4 rooms
+  imp_069 ok 7 rooms
+  imp_070 ok 10 rooms
+  imp_071 ok 10 rooms
+  imp_072 ok 4 rooms
+  imp_073 ok 12 rooms
+  imp_074 ok 8 rooms
+  imp_075 ok 4 rooms
+  imp_076 ok 1 rooms
+  imp_077 ok 7 rooms
+  imp_078 ok 1 rooms
+  imp_079 ok 16 rooms
+  imp_080 ok 4 rooms
+  imp_081 ok 9 rooms
+  imp_082 ok 13 rooms
+  imp_083 ok 2 rooms
+  imp_084 ok 11 rooms
+  imp_085 ok 12 rooms
+  imp_086 ok 2 rooms
+  imp_087 ok 7 rooms
+  imp_088 ok 7 rooms
+  imp_089 ok 14 rooms
+  imp_090 ok 14 rooms
+  imp_091 ok 9 rooms
+  imp_092 ok 3 rooms
+  imp_093 ok 10 rooms
+  imp_094 ok 6 rooms
+  imp_095 ok 8 rooms
+  imp_096 error 0 rooms
+  imp_097 ok 5 rooms
+  imp_098 ok 16 rooms
+  imp_099 ok 4 rooms
+=== offline generation Sat Dec  5 01:07:07 PKT 2026
+[gen] config=offline_rules items=110 already=0
+  gen_core_000 ok 0.007s offline
+  gen_core_001 ok 0.001s offline
+  gen_core_002 ok 0.001s offline
+  gen_core_003 ok 0.0s offline
+  gen_core_004 ok 0.001s offline
+  gen_core_005 ok 0.001s offline
+  gen_core_006 ok 0.0s offline
+  gen_core_007 ok 0.001s offline
+  gen_core_008 ok 0.001s offline
+  gen_core_009 ok 0.001s offline
+  gen_core_010 ok 0.001s offline
+  gen_core_011 ok 0.001s offline
+  gen_core_012 ok 0.0s offline
+  gen_core_013 ok 0.001s offline
+  gen_core_014 ok 0.001s offline
+  gen_core_015 ok 0.0s offline
+  gen_core_016 ok 0.0s offline
+  gen_core_017 ok 0.001s offline
+  gen_core_018 ok 0.001s offline
+  gen_core_019 ok 0.001s offline
+  gen_core_020 ok 0.001s offline
+  gen_core_021 ok 0.001s offline
+  gen_core_022 ok 0.001s offline
+  gen_core_023 ok 0.0s offline
+  gen_core_024 ok 0.001s offline
+  gen_core_025 ok 0.0s offline
+  gen_core_026 ok 0.0s offline
+  gen_core_027 ok 0.0s offline
+  gen_core_028 ok 0.001s offline
+  gen_core_029 ok 0.0s offline
+  gen_core_030 ok 0.0s offline
+  gen_core_031 ok 0.001s offline
+  gen_core_032 ok 0.0s offline
+  gen_core_033 ok 0.001s offline
+  gen_core_034 ok 0.001s offline
+  gen_core_035 ok 0.001s offline
+  gen_core_036 ok 0.001s offline
+  gen_core_037 ok 0.001s offline
+  gen_core_038 ok 0.0s offline
+  gen_core_039 ok 0.001s offline
+  gen_core_040 ok 0.001s offline
+  gen_core_041 ok 0.0s offline
+  gen_core_042 ok 0.001s offline
+  gen_core_043 ok 0.001s offline
+  gen_core_044 ok 0.001s offline
+  gen_core_045 ok 0.0s offline
+  gen_core_046 ok 0.001s offline
+  gen_core_047 ok 0.001s offline
+  gen_core_048 ok 0.0s offline
+  gen_core_049 ok 0.001s offline
+  gen_core_050 ok 0.001s offline
+  gen_core_051 ok 0.001s offline
+  gen_core_052 ok 0.001s offline
+  gen_core_053 ok 0.001s offline
+  gen_core_054 ok 0.0s offline
+  gen_core_055 ok 0.001s offline
+  gen_core_056 ok 0.001s offline
+  gen_core_057 ok 0.0s offline
+  gen_core_058 ok 0.0s offline
+  gen_core_059 ok 0.001s offline
+  gen_core_060 ok 0.001s offline
+  gen_core_061 ok 0.001s offline
+  gen_core_062 ok 0.001s offline
+  gen_core_063 ok 0.001s offline
+  gen_core_064 ok 0.001s offline
+  gen_core_065 ok 0.0s offline
+  gen_core_066 ok 0.001s offline
+  gen_core_067 ok 0.0s offline
+  gen_core_068 ok 0.0s offline
+  gen_core_069 ok 0.0s offline
+  gen_core_070 ok 0.001s offline
+  gen_core_071 ok 0.0s offline
+  gen_core_072 ok 0.0s offline
+  gen_core_073 ok 0.001s offline
+  gen_core_074 ok 0.0s offline
+  gen_core_075 ok 0.001s offline
+  gen_core_076 ok 0.001s offline
+  gen_core_077 ok 0.001s offline
+  gen_core_078 ok 0.001s offline
+  gen_core_079 ok 0.001s offline
+  gen_edge_000 ok 0.001s offline
+  gen_edge_001 ok 0.001s offline
+  gen_edge_002 ok 0.0s offline
+  gen_edge_003 ok 0.0s offline
+  gen_edge_004 ok 0.0s offline
+  gen_edge_005 ok 0.0s offline
+  gen_edge_006 ok 0.001s offline
+  gen_edge_007 ok 0.001s offline
+  gen_edge_008 ok 0.0s offline
+  gen_edge_009 ok 0.001s offline
+  gen_edge_010 ok 0.0s offline
+  gen_edge_011 ok 0.001s offline
+  gen_edge_012 ok 0.001s offline
+  gen_edge_013 ok 0.0s offline
+  gen_edge_014 ok 0.0s offline
+  gen_edge_015 ok 0.002s offline
+  gen_edge_016 ok 0.001s offline
+  gen_edge_017 ok 0.001s offline
+  gen_edge_018 ok 0.001s offline
+  gen_edge_019 ok 0.001s offline
+  gen_edge_020 ok 0.001s offline
+  gen_edge_021 ok 0.001s offline
+  gen_edge_022 ok 0.0s offline
+  gen_edge_023 ok 0.001s offline
+  gen_edge_024 ok 0.001s offline
+  gen_edge_025 ok 0.0s offline
+  gen_edge_026 ok 0.001s offline
+  gen_edge_027 ok 0.0s offline
+  gen_edge_028 ok 0.0s offline
+  gen_edge_029 ok 0.001s offline
+=== VLM plan import Sat Dec  5 01:07:07 PKT 2026
+=== cv baseline Sat Dec  5 01:20:42 PKT 2026
+[cv] items=100 already=100
+=== offline generation Sat Dec  5 01:20:43 PKT 2026
+[gen] config=offline_rules items=110 already=110
+=== VLM plan import Sat Dec  5 01:20:43 PKT 2026
+=== cv baseline Sat Dec  5 17:58:05 PKT 2026
+[cv] items=100 already=100
+=== offline generation Sat Dec  5 17:58:06 PKT 2026
+[gen] config=offline_rules items=110 already=110
+=== VLM plan import Sat Dec  5 17:58:06 PKT 2026
+[import] config=vlm_qwen2.5vl:3b@v2_fixed_scaling prompt_version=v2_fixed_scaling items=100 already=15
+  imp_015 ok 56.059s
+  imp_016 ok 34.689s
+  imp_017 ok 31.948s
+  imp_018 ok 27.881s
+  imp_019 ok 33.857s
+  imp_020 ok 43.241s
+  imp_021 ok 31.246s
+  imp_022 ok 30.755s
+  imp_023 ok 30.502s
+  imp_024 ok 30.411s
+  imp_025 ok 38.22s
+  imp_026 ok 40.79s
+  imp_027 ok 39.696s
+  imp_028 ok 32.695s
+  imp_029 ok 30.977s
+  imp_030 ok 35.807s
+  imp_031 ok 31.707s
+  imp_032 ok 33.728s
+  imp_033 ok 36.232s
+  imp_034 ok 30.269s
+  imp_035 ok 34.701s
+  imp_036 ok 33.823s
+  imp_037 ok 30.988s
+  imp_038 ok 33.375s
+  imp_039 ok 33.469s
+  imp_040 ok 31.229s
+  imp_041 ok 38.983s
+  imp_042 ok 32.361s
+  imp_043 ok 31.305s
+  imp_044 ok 32.25s
+  imp_045 ok 32.673s
+  imp_046 ok 38.343s
+  imp_047 ok 29.633s
+  imp_048 ok 35.143s
+  imp_049 ok 31.095s
+  imp_050 ok 30.87s
+  imp_051 ok 29.653s
+  imp_052 ok 34.621s
+  imp_053 ok 35.534s
+  imp_054 ok 31.563s
+  imp_055 ok 31.988s
+  imp_056 ok 31.31s
+  imp_057 ok 28.908s
+  imp_058 ok 36.201s
+  imp_059 ok 31.113s
+  imp_060 error 39.935s
+  imp_061 ok 38.105s
+  imp_062 ok 33.238s
+  imp_063 ok 31.279s
+  imp_064 ok 30.997s
+  imp_065 ok 36.326s
+  imp_066 ok 33.24s
+  imp_067 ok 34.458s
+  imp_068 ok 36.54s
+  imp_069 ok 61.308s
+  imp_070 ok 36.656s
+  imp_071 ok 38.648s
+  imp_072 ok 35.547s
+  imp_073 ok 36.134s
+  imp_074 ok 39.699s
+  imp_075 ok 41.853s
+  imp_076 ok 36.14s
+  imp_077 ok 41.088s
+  imp_078 ok 48.031s
+  imp_079 ok 39.112s
+  imp_080 ok 41.634s
+  imp_081 ok 61.493s
+  imp_082 ok 69.947s
+  imp_083 error 55.784s
+  imp_084 ok 43.319s
+  imp_085 ok 35.093s
+  imp_086 ok 35.795s
+  imp_087 ok 30.517s
+  imp_088 ok 39.53s
+  imp_089 ok 39.68s
+  imp_090 ok 45.581s
+  imp_091 ok 34.144s
+  imp_092 ok 30.464s
+  imp_093 ok 32.012s
+  imp_094 ok 45.45s
+  imp_095 ok 32.141s
+  imp_096 ok 41.184s
+  imp_097 ok 33.965s
+  imp_098 ok 30.088s
+  imp_099 ok 37.442s
+=== generation qwen2.5:3b Sat Dec  5 18:49:52 PKT 2026
+[gen] config=qwen2.5:3b items=110 already=10
+  gen_core_010 ok 19.049s ollama
+  gen_core_011 ok 16.655s ollama
+  gen_core_012 ok 10.888s ollama
+  gen_core_013 ok 13.944s ollama
+  gen_core_014 ok 18.552s ollama
+  gen_core_015 ok 11.301s ollama
+  gen_core_016 ok 11.419s ollama
+  gen_core_017 ok 17.428s ollama
+  gen_core_018 ok 14.309s ollama
+  gen_core_019 ok 18.458s ollama
+  gen_core_020 ok 14.535s ollama
+  gen_core_021 ok 14.659s ollama
+  gen_core_022 ok 15.624s ollama
+  gen_core_023 ok 8.969s ollama
+  gen_core_024 ok 20.176s ollama
+  gen_core_025 ok 9.354s ollama
+  gen_core_026 ok 8.993s ollama
+  gen_core_027 ok 6.451s ollama
+  gen_core_028 ok 15.31s ollama
+  gen_core_029 ok 11.722s ollama
+  gen_core_030 ok 9.509s ollama
+  gen_core_031 ok 16.072s ollama
+  gen_core_032 ok 11.774s ollama
+  gen_core_033 ok 17.116s ollama
+  gen_core_034 ok 14.457s ollama
+  gen_core_035 ok 13.53s ollama
+  gen_core_036 ok 18.936s ollama
+  gen_core_037 ok 14.07s ollama
+  gen_core_038 ok 9.525s ollama
+  gen_core_039 ok 14.197s ollama
+  gen_core_040 ok 10.691s ollama
+  gen_core_041 ok 11.667s ollama
+  gen_core_042 ok 13.445s ollama
+  gen_core_043 ok 18.746s ollama
+  gen_core_044 ok 13.202s ollama
+  gen_core_045 ok 11.251s ollama
+  gen_core_046 ok 15.789s ollama
+  gen_core_047 ok 14.769s ollama
+  gen_core_048 ok 8.896s ollama
+  gen_core_049 ok 17.363s ollama
+  gen_core_050 ok 18.749s ollama
+  gen_core_051 ok 16.881s ollama
+  gen_core_052 ok 14.549s ollama
+  gen_core_053 ok 16.674s ollama
+  gen_core_054 ok 10.987s ollama
+  gen_core_055 ok 14.171s ollama
+  gen_core_056 ok 18.763s ollama
+  gen_core_057 ok 11.063s ollama
+  gen_core_058 ok 11.465s ollama
+  gen_core_059 ok 17.379s ollama
+  gen_core_060 ok 14.75s ollama
+  gen_core_061 ok 18.49s ollama
+  gen_core_062 ok 14.453s ollama
+  gen_core_063 ok 14.225s ollama
+  gen_core_064 ok 15.561s ollama
+  gen_core_065 ok 10.05s ollama
+  gen_core_066 ok 20.394s ollama
+  gen_core_067 ok 9.567s ollama
+  gen_core_068 ok 9.091s ollama
+  gen_core_069 ok 6.488s ollama
+  gen_core_070 ok 16.985s ollama
+  gen_core_071 ok 11.742s ollama
+  gen_core_072 ok 9.21s ollama
+  gen_core_073 ok 16.484s ollama
+  gen_core_074 ok 12.794s ollama
+  gen_core_075 ok 19.191s ollama
+  gen_core_076 ok 16.043s ollama
+  gen_core_077 ok 15.858s ollama
+  gen_core_078 ok 19.804s ollama
+  gen_core_079 ok 14.513s ollama
+  gen_edge_000 ok 12.511s ollama
+  gen_edge_001 ok 16.924s ollama
+  gen_edge_002 ok 13.209s ollama
+  gen_edge_003 ok 10.696s ollama
+  gen_edge_004 ok 12.333s ollama
+  gen_edge_005 ok 6.976s ollama
+  gen_edge_006 ok 16.954s ollama
+  gen_edge_007 ok 12.926s ollama
+  gen_edge_008 ok 12.385s ollama
+  gen_edge_009 ok 15.342s ollama
+  gen_edge_010 ok 11.895s ollama
+  gen_edge_011 ok 16.433s ollama
+  gen_edge_012 ok 20.009s ollama
+  gen_edge_013 ok 7.376s ollama
+  gen_edge_014 ok 9.396s ollama
+  gen_edge_015 ok 24.612s ollama
+  gen_edge_016 ok 23.384s ollama
+  gen_edge_017 ok 19.243s ollama
+  gen_edge_018 ok 16.949s ollama
+  gen_edge_019 ok 15.212s ollama
+  gen_edge_020 ok 16.652s ollama
+  gen_edge_021 ok 14.787s ollama
+  gen_edge_022 ok 17.25s ollama
+  gen_edge_023 ok 18.775s ollama
+  gen_edge_024 ok 11.806s ollama
+  gen_edge_025 ok 5.006s ollama
+  gen_edge_026 ok 14.592s ollama
+  gen_edge_027 ok 13.013s ollama
+  gen_edge_028 ok 11.175s ollama
+  gen_edge_029 ok 20.346s ollama
+=== generation llama3.2 (50) Sat Dec  5 19:13:40 PKT 2026
+[gen] config=llama3.2 items=50 already=0
+  gen_core_001 ok 26.718s ollama
+  gen_core_002 ok 15.272s ollama
+  gen_core_003 ok 9.955s ollama
+  gen_core_004 ok 15.713s ollama
+  gen_core_007 ok 20.111s ollama
+  gen_core_009 ok 16.986s ollama
+  gen_core_010 ok 16.68s ollama
+  gen_core_015 ok 13.149s ollama
+  gen_core_016 ok 11.366s ollama
+  gen_core_017 ok 14.783s ollama
+  gen_core_018 ok 17.93s ollama
+  gen_core_019 ok 19.264s ollama
+  gen_core_023 ok 8.963s ollama
+  gen_core_024 ok 19.396s ollama
+  gen_core_026 ok 10.175s ollama
+  gen_core_029 ok 11.247s ollama
+  gen_core_030 ok 8.515s ollama
+  gen_core_031 ok 15.48s ollama
+  gen_core_032 ok 11.844s ollama
+  gen_core_033 ok 16.165s ollama
+  gen_core_034 ok 16.004s ollama
+  gen_core_036 ok 19.943s ollama
+  gen_core_037 ok 14.118s ollama
+  gen_core_038 ok 9.977s ollama
+  gen_core_039 ok 15.764s ollama
+  gen_core_040 ok 14.264s ollama
+  gen_core_041 ok 11.656s ollama
+  gen_core_042 ok 15.559s ollama
+  gen_core_044 ok 15.086s ollama
+  gen_core_045 ok 10.606s ollama
+  gen_core_046 ok 15.55s ollama
+  gen_core_047 ok 13.404s ollama
+  gen_core_048 ok 15.007s ollama
+  gen_core_050 ok 17.618s ollama
+  gen_core_051 ok 17.446s ollama
+  gen_core_052 ok 16.658s ollama
+  gen_core_053 ok 15.521s ollama
+  gen_core_054 ok 9.569s ollama
+  gen_core_055 ok 15.334s ollama
+  gen_core_057 ok 10.574s ollama
+  gen_core_058 ok 11.277s ollama
+  gen_core_060 ok 14.956s ollama
+  gen_core_063 ok 16.008s ollama
+  gen_core_066 ok 20.273s ollama
+  gen_core_067 ok 8.983s ollama
+  gen_core_070 ok 14.35s ollama
+  gen_core_071 ok 11.688s ollama
+  gen_core_072 ok 9.152s ollama
+  gen_core_073 ok 15.504s ollama
+  gen_core_074 ok 12.096s ollama
+=== edits: rules only Sat Dec  5 19:25:44 PKT 2026
+[edit] config=edit_rules items=100 already=0
+  edit_000 ok 0.001s
+  edit_001 ok 0.0s
+  edit_002 ok 0.0s
+  edit_003 ok 0.0s
+  edit_004 ok 0.0s
+  edit_005 ok 0.0s
+  edit_006 ok 0.0s
+  edit_007 ok 0.0s
+  edit_008 ok 0.001s
+  edit_009 ok 0.0s
+  edit_010 ok 0.0s
+  edit_011 ok 0.001s
+  edit_012 ok 0.001s
+  edit_013 ok 0.001s
+  edit_014 ok 0.001s
+  edit_015 ok 0.001s
+  edit_016 ok 0.001s
+  edit_017 ok 0.001s
+  edit_018 ok 0.001s
+  edit_019 ok 0.001s
+  edit_020 ok 0.0s
+  edit_021 ok 0.0s
+  edit_022 ok 0.0s
+  edit_023 ok 0.001s
+  edit_024 ok 0.001s
+  edit_025 ok 0.0s
+  edit_026 ok 0.0s
+  edit_027 ok 0.0s
+  edit_028 ok 0.001s
+  edit_029 ok 0.001s
+  edit_030 ok 0.0s
+  edit_031 ok 0.001s
+  edit_032 ok 0.001s
+  edit_033 ok 0.001s
+  edit_034 ok 0.001s
+  edit_035 ok 0.001s
+  edit_036 ok 0.001s
+  edit_037 ok 0.001s
+  edit_038 ok 0.001s
+  edit_039 ok 0.001s
+  edit_040 ok 0.001s
+  edit_041 ok 0.0s
+  edit_042 ok 0.001s
+  edit_043 ok 0.001s
+  edit_044 ok 0.001s
+  edit_045 ok 0.001s
+  edit_046 ok 0.001s
+  edit_047 ok 0.001s
+  edit_048 ok 0.001s
+  edit_049 ok 0.001s
+  edit_050 ok 0.001s
+  edit_051 ok 0.001s
+  edit_052 ok 0.0s
+  edit_053 ok 0.001s
+  edit_054 ok 0.001s
+  edit_055 ok 0.001s
+  edit_056 ok 0.001s
+  edit_057 ok 0.001s
+  edit_058 ok 0.001s
+  edit_059 ok 0.001s
+  edit_060 ok 0.001s
+  edit_061 ok 0.001s
+  edit_062 ok 0.0s
+  edit_063 ok 0.001s
+  edit_064 ok 0.001s
+  edit_065 ok 0.001s
+  edit_066 ok 0.001s
+  edit_067 ok 0.001s
+  edit_068 ok 0.001s
+  edit_069 ok 0.001s
+  edit_070 ok 0.001s
+  edit_071 ok 0.001s
+  edit_072 ok 0.0s
+  edit_073 ok 0.001s
+  edit_074 ok 0.001s
+  edit_075 ok 0.001s
+  edit_076 ok 0.001s
+  edit_077 ok 0.001s
+  edit_078 ok 0.001s
+  edit_079 ok 0.001s
+  edit_080 ok 0.001s
+  edit_081 ok 0.001s
+  edit_082 ok 0.001s
+  edit_083 ok 0.0s
+  edit_084 ok 0.001s
+  edit_085 ok 0.001s
+  edit_086 ok 0.001s
+  edit_087 ok 0.001s
+  edit_088 blocked 0.0s
+  edit_089 blocked 0.025s
+  edit_090 blocked 0.006s
+  edit_091 blocked 0.002s
+  edit_092 blocked 0.003s
+  edit_093 blocked 0.0s
+  edit_094 blocked 0.002s
+  edit_095 blocked 0.002s
+  edit_096 blocked 0.002s
+  edit_097 blocked 0.002s
+  edit_098 ok 0.001s
+  edit_099 blocked 0.002s
+=== edits: LLM only Sat Dec  5 19:25:45 PKT 2026
+[edit] config=edit_llm items=100 already=0
+  edit_000 ok 4.716s
+  edit_001 ok 0.703s
+  edit_002 ok 0.798s
+  edit_003 ok 0.925s
+  edit_004 ok 0.924s
+  edit_005 ok 1.037s
+  edit_006 ok 1.033s
+  edit_007 ok 0.774s
+  edit_008 ok 0.906s
+  edit_009 ok 1.037s
+  edit_010 ok 0.311s
+  edit_011 ok 1.455s
+  edit_012 ok 0.777s
+  edit_013 ok 1.186s
+  edit_014 ok 1.203s
+  edit_015 ok 1.036s
+  edit_016 ok 1.047s
+  edit_017 ok 0.776s
+  edit_018 ok 0.958s
+  edit_019 ok 1.024s
+  edit_020 ok 0.315s
+  edit_021 ok 0.778s
+  edit_022 ok 0.785s
+  edit_023 ok 0.916s
+  edit_024 ok 0.924s
+  edit_025 ok 1.058s
+  edit_026 ok 1.047s
+  edit_027 ok 0.773s
+  edit_028 ok 0.961s
+  edit_029 ok 0.95s
+  edit_030 ok 0.311s
+  edit_031 ok 1.651s
+  edit_032 ok 0.66s
+  edit_033 ok 0.661s
+  edit_034 ok 1.079s
+  edit_035 ok 1.079s
+  edit_036 ok 0.967s
+  edit_037 ok 1.068s
+  edit_038 ok 0.697s
+  edit_039 ok 1.042s
+  edit_040 ok 1.008s
+  edit_041 ok 0.309s
+  edit_042 ok 0.7s
+  edit_043 ok 0.659s
+  edit_044 ok 0.659s
+  edit_045 ok 0.842s
+  edit_046 ok 0.836s
+  edit_047 ok 0.982s
+  edit_048 ok 0.98s
+  edit_049 ok 0.697s
+  edit_050 ok 1.047s
+  edit_051 ok 1.009s
+  edit_052 ok 0.307s
+  edit_053 ok 1.789s
+  edit_054 ok 0.765s
+  edit_055 ok 0.835s
+  edit_056 ok 0.835s
+  edit_057 ok 0.982s
+  edit_058 ok 0.977s
+  edit_059 ok 0.694s
+  edit_060 ok 1.007s
+  edit_061 ok 1.041s
+  edit_062 ok 0.314s
+  edit_063 ok 1.758s
+  edit_064 ok 0.766s
+  edit_065 ok 0.837s
+  edit_066 ok 0.832s
+  edit_067 ok 0.985s
+  edit_068 ok 0.977s
+  edit_069 ok 0.696s
+  edit_070 ok 1.009s
+  edit_071 ok 1.018s
+  edit_072 ok 0.309s
+  edit_073 ok 1.665s
+  edit_074 ok 0.764s
+  edit_075 ok 0.764s
+  edit_076 ok 0.834s
+  edit_077 ok 0.834s
+  edit_078 ok 0.984s
+  edit_079 ok 0.98s
+  edit_080 ok 0.695s
+  edit_081 ok 1.01s
+  edit_082 ok 1.008s
+  edit_083 ok 0.31s
+  edit_084 ok 0.7s
+  edit_085 ok 0.779s
+  edit_086 ok 0.843s
+  edit_087 ok 0.834s
+  edit_088 blocked 0.317s
+  edit_089 blocked 0.316s
+  edit_090 blocked 0.318s
+  edit_091 ok 1.321s
+  edit_092 ok 1.757s
+  edit_093 blocked 0.94s
+  edit_094 blocked 0.835s
+  edit_095 blocked 1.057s
+  edit_096 ok 0.938s
+  edit_097 blocked 1.206s
+  edit_098 blocked 1.258s
+  edit_099 ok 1.166s
+=== edits: hybrid (shipped) Sat Dec  5 19:27:18 PKT 2026
+[edit] config=edit_hybrid items=100 already=4
+  edit_004 ok 0.001s
+  edit_005 ok 0.0s
+  edit_006 ok 0.0s
+  edit_007 ok 0.0s
+  edit_008 ok 0.001s
+  edit_009 ok 0.0s
+  edit_010 ok 0.0s
+  edit_011 ok 0.001s
+  edit_012 ok 0.001s
+  edit_013 ok 0.001s
+  edit_014 ok 0.001s
+  edit_015 ok 0.001s
+  edit_016 ok 0.001s
+  edit_017 ok 0.001s
+  edit_018 ok 0.001s
+  edit_019 ok 0.001s
+  edit_020 ok 0.0s
+  edit_021 ok 0.0s
+  edit_022 ok 0.0s
+  edit_023 ok 0.0s
+  edit_024 ok 0.001s
+  edit_025 ok 0.0s
+  edit_026 ok 0.0s
+  edit_027 ok 0.0s
+  edit_028 ok 0.001s
+  edit_029 ok 0.001s
+  edit_030 ok 0.0s
+  edit_031 ok 0.001s
+  edit_032 ok 0.001s
+  edit_033 ok 0.001s
+  edit_034 ok 0.001s
+  edit_035 ok 0.001s
+  edit_036 ok 0.001s
+  edit_037 ok 0.001s
+  edit_038 ok 0.001s
+  edit_039 ok 0.001s
+  edit_040 ok 0.001s
+  edit_041 ok 0.0s
+  edit_042 ok 0.001s
+  edit_043 ok 0.001s
+  edit_044 ok 0.001s
+  edit_045 ok 0.001s
+  edit_046 ok 0.001s
+  edit_047 ok 0.001s
+  edit_048 ok 0.001s
+  edit_049 ok 0.001s
+  edit_050 ok 0.001s
+  edit_051 ok 0.001s
+  edit_052 ok 0.0s
+  edit_053 ok 0.001s
+  edit_054 ok 0.001s
+  edit_055 ok 0.001s
+  edit_056 ok 0.001s
+  edit_057 ok 0.001s
+  edit_058 ok 0.001s
+  edit_059 ok 0.001s
+  edit_060 ok 0.001s
+  edit_061 ok 0.001s
+  edit_062 ok 0.0s
+  edit_063 ok 0.001s
+  edit_064 ok 0.001s
+  edit_065 ok 0.001s
+  edit_066 ok 0.001s
+  edit_067 ok 0.001s
+  edit_068 ok 0.001s
+  edit_069 ok 0.001s
+  edit_070 ok 0.001s
+  edit_071 ok 0.001s
+  edit_072 ok 0.0s
+  edit_073 ok 0.001s
+  edit_074 ok 0.001s
+  edit_075 ok 0.001s
+  edit_076 ok 0.001s
+  edit_077 ok 0.001s
+  edit_078 ok 0.001s
+  edit_079 ok 0.001s
+  edit_080 ok 0.001s
+  edit_081 ok 0.001s
+  edit_082 ok 0.001s
+  edit_083 ok 0.0s
+  edit_084 ok 0.001s
+  edit_085 ok 0.001s
+  edit_086 ok 0.001s
+  edit_087 ok 0.001s
+  edit_088 blocked 0.0s
+  edit_089 blocked 0.232s
+  edit_090 blocked 0.219s
+  edit_091 ok 1.318s
+  edit_092 ok 1.763s
+  edit_093 blocked 0.0s
+  edit_094 blocked 0.837s
+  edit_095 blocked 1.051s
+  edit_096 ok 0.94s
+  edit_097 blocked 1.185s
+  edit_098 ok 0.002s
+  edit_099 ok 0.246s
+=== robustness Sat Dec  5 19:27:26 PKT 2026
+[robust:generation] items=16 already=16
+[robust:edit] items=12 already=12
+[robust:vision] items=10 already=10
+=== judge llama3.2 Sat Dec  5 19:27:27 PKT 2026
+[judge] model=llama3.2 sample=30 already=10
+  gen_core_058 ok
+  gen_core_068 ok
+  gen_core_039 ok
+  gen_edge_000 ok
+  gen_edge_009 ok
+  gen_core_050 ok
+  gen_core_053 ok
+  gen_edge_005 ok
+  gen_edge_020 ok
+  gen_core_023 ok
+  gen_edge_019 ok
+  gen_core_032 ok
+  gen_edge_029 ok
+  gen_edge_010 ok
+  gen_core_021 ok
+  gen_edge_003 ok
+  gen_core_040 ok
+  gen_core_022 ok
+  gen_core_049 ok
+  gen_edge_025 ok
+  gen_edge_027 ok
+  gen_core_044 ok
+  gen_core_073 ok
+  gen_core_071 ok
+  gen_core_065 ok
+  gen_core_010 ok
+  gen_core_020 ok
+  gen_core_026 ok
+=== judge qwen2.5:3b Sat Dec  5 19:29:13 PKT 2026
+[judge] model=qwen2.5:3b sample=30 already=10
+  gen_core_058 ok
+  gen_core_068 ok
+  gen_core_039 ok
+  gen_edge_000 ok
+  gen_edge_009 ok
+  gen_core_050 ok
+  gen_core_053 ok
+  gen_edge_005 ok
+  gen_edge_020 ok
+  gen_core_023 ok
+  gen_edge_019 ok
+  gen_core_032 ok
+  gen_edge_029 ok
+  gen_edge_010 ok
+  gen_core_021 ok
+  gen_edge_003 ok
+  gen_core_040 ok
+  gen_core_022 ok
+  gen_core_049 ok
+  gen_edge_025 ok
+  gen_edge_027 ok
+  gen_core_044 ok
+  gen_core_073 ok
+  gen_core_071 ok
+  gen_core_065 ok
+  gen_core_010 ok
+  gen_core_020 ok
+  gen_core_026 ok
+=== DONE Sat Dec  5 19:31:10 PKT 2026

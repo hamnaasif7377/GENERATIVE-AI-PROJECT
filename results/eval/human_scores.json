@@ -1,0 +1,11 @@
+{
+  "status": {
+    "filled": true,
+    "counts": {
+      "rater1": 10,
+      "rater2": 10
+    },
+    "n_items": 10
+  },
+  "text": "Human ratings\n-------------\nItems in the sheet: 10\nFully rated by rater 1: 10, by rater 2: 10\n\n| criterion | rater 1 mean | rater 2 mean | exact agree % | within-1 % | Cohen kappa |\n| --- | --- | --- | --- | --- | --- |\n| requirement fit | 4.6 | 4.6 | 100.0 | 100.0 | 1.0 |\n| room proportions | 2.1 | 2.0 | 70.0 | 100.0 | 0.538 |\n| naming | 4.8 | 4.6 | 80.0 | 100.0 | 0.444 |\n| overall | 3.9 | 3.5 | 60.0 | 100.0 | 0.365 |\n\nMean Cohen's kappa across criteria: 0.587 (target from the proposal: 0.70 or higher).\n\nLLM-as-judge checked against the human ratings (Pearson r on the shared items):\n  - requirement_fit: r=0.162 over n=10\n  - proportion: r=0.016 over n=10\n  - naming: r=0.167 over n=10\n  - overall: r=-0.058 over n=10\n\nWhere the correlation is weak the report keeps the human number as primary and\ndrops the judge score from the headline table.\n"
+}

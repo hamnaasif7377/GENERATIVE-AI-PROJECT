@@ -1,0 +1,63 @@
+[robust:generation] items=16 already=0
+  rob_gen_00 ok 9.2s
+  rob_gen_01 ok 4.859s
+  rob_gen_02 ok 9.326s
+  rob_gen_03 ok 4.719s
+  rob_gen_04 ok 7.854s
+  rob_gen_05 error 0.0s
+  rob_gen_06 ok 13.646s
+  rob_gen_07 ok 9.22s
+  rob_gen_08 ok 17.913s
+  rob_gen_09 ok 22.769s
+  rob_gen_10 ok 20.672s
+  rob_gen_11 ok 41.531s
+  rob_gen_12 ok 15.434s
+  rob_gen_13 ok 14.328s
+  rob_gen_14 ok 22.114s
+  rob_gen_15 ok 9.094s
+[robust:edit] items=12 already=0
+  rob_edit_00 ok 3.681s
+  rob_edit_01 ok 1.217s
+  rob_edit_02 blocked 0.59s
+  rob_edit_03 ok 1.144s
+  rob_edit_04 blocked 1.49s
+  rob_edit_05 ok 0.001s
+  rob_edit_06 blocked 0.0s
+  rob_edit_07 ok 0.001s
+  rob_edit_08 blocked 0.545s
+  rob_edit_09 ok 0.001s
+  rob_edit_10 blocked 0.0s
+  rob_edit_11 ok 0.0s
+[robust:vision] items=10 already=0
+  rob_img_00 ok 72.278s
+  rob_img_01 ok 30.691s
+  rob_img_02 ok 35.079s
+  rob_img_03 ok 31.597s
+  rob_img_04 error 0.016s
+  rob_img_05 ok 31.417s
+  rob_img_06 ok 46.573s
+  rob_img_07 ok 45.263s
+  rob_img_08 ok 56.361s
+  rob_img_09 ok 39.832s
+[judge] model=llama3.2 sample=10 already=0
+  gen_core_007 ok
+  gen_core_008 ok
+  gen_core_004 ok
+  gen_core_005 ok
+  gen_core_006 ok
+  gen_core_003 ok
+  gen_core_009 ok
+  gen_core_002 ok
+  gen_core_000 ok
+  gen_core_001 ok
+[judge] model=qwen2.5:3b sample=10 already=0
+  gen_core_007 ok
+  gen_core_008 ok
+  gen_core_004 ok
+  gen_core_005 ok
+  gen_core_006 ok
+  gen_core_003 ok
+  gen_core_009 ok
+  gen_core_002 ok
+  gen_core_000 ok
+  gen_core_001 ok

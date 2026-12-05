@@ -1,0 +1,6 @@
+[gen] config=qwen2.5:3b items=10 already=5
+  gen_core_005 ok 18.785s ollama
+  gen_core_006 ok 9.393s ollama
+  gen_core_007 ok 17.842s ollama
+  gen_core_008 ok 16.755s ollama
+  gen_core_009 ok 17.422s ollama

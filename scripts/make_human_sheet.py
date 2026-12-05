@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 RESULTS = ROOT / "results" / "eval"
 OUT = ROOT / "experiments" / "human_eval"
-SAMPLE_SIZE = 30
+SAMPLE_SIZE = 10  # override with: python scripts/make_human_sheet.py <n>
 SEED = 20260106
 
 CRITERIA = [

@@ -1,0 +1,602 @@
+[
+  {
+    "id": "imp_000",
+    "cubicasa_id": "colorful_11573",
+    "image": "data/processed/test/colorful_11573.png",
+    "gt_json": "data/processed/test/colorful_11573.json"
+  },
+  {
+    "id": "imp_001",
+    "cubicasa_id": "colorful_12139",
+    "image": "data/processed/test/colorful_12139.png",
+    "gt_json": "data/processed/test/colorful_12139.json"
+  },
+  {
+    "id": "imp_002",
+    "cubicasa_id": "colorful_12200",
+    "image": "data/processed/test/colorful_12200.png",
+    "gt_json": "data/processed/test/colorful_12200.json"
+  },
+  {
+    "id": "imp_003",
+    "cubicasa_id": "colorful_12229",
+    "image": "data/processed/test/colorful_12229.png",
+    "gt_json": "data/processed/test/colorful_12229.json"
+  },
+  {
+    "id": "imp_004",
+    "cubicasa_id": "colorful_12729",
+    "image": "data/processed/test/colorful_12729.png",
+    "gt_json": "data/processed/test/colorful_12729.json"
+  },
+  {
+    "id": "imp_005",
+    "cubicasa_id": "colorful_12946",
+    "image": "data/processed/test/colorful_12946.png",
+    "gt_json": "data/processed/test/colorful_12946.json"
+  },
+  {
+    "id": "imp_006",
+    "cubicasa_id": "colorful_12981",
+    "image": "data/processed/test/colorful_12981.png",
+    "gt_json": "data/processed/test/colorful_12981.json"
+  },
+  {
+    "id": "imp_007",
+    "cubicasa_id": "colorful_13019",
+    "image": "data/processed/test/colorful_13019.png",
+    "gt_json": "data/processed/test/colorful_13019.json"
+  },
+  {
+    "id": "imp_008",
+    "cubicasa_id": "colorful_13022",
+    "image": "data/processed/test/colorful_13022.png",
+    "gt_json": "data/processed/test/colorful_13022.json"
+  },
+  {
+    "id": "imp_009",
+    "cubicasa_id": "colorful_13023",
+    "image": "data/processed/test/colorful_13023.png",
+    "gt_json": "data/processed/test/colorful_13023.json"
+  },
+  {
+    "id": "imp_010",
+    "cubicasa_id": "colorful_13181",
+    "image": "data/processed/test/colorful_13181.png",
+    "gt_json": "data/processed/test/colorful_13181.json"
+  },
+  {
+    "id": "imp_011",
+    "cubicasa_id": "colorful_13264",
+    "image": "data/processed/test/colorful_13264.png",
+    "gt_json": "data/processed/test/colorful_13264.json"
+  },
+  {
+    "id": "imp_012",
+    "cubicasa_id": "colorful_13438",
+    "image": "data/processed/test/colorful_13438.png",
+    "gt_json": "data/processed/test/colorful_13438.json"
+  },
+  {
+    "id": "imp_013",
+    "cubicasa_id": "colorful_13500",
+    "image": "data/processed/test/colorful_13500.png",
+    "gt_json": "data/processed/test/colorful_13500.json"
+  },
+  {
+    "id": "imp_014",
+    "cubicasa_id": "colorful_13502",
+    "image": "data/processed/test/colorful_13502.png",
+    "gt_json": "data/processed/test/colorful_13502.json"
+  },
+  {
+    "id": "imp_015",
+    "cubicasa_id": "colorful_13685",
+    "image": "data/processed/test/colorful_13685.png",
+    "gt_json": "data/processed/test/colorful_13685.json"
+  },
+  {
+    "id": "imp_016",
+    "cubicasa_id": "high_quality_1025",
+    "image": "data/processed/test/high_quality_1025.png",
+    "gt_json": "data/processed/test/high_quality_1025.json"
+  },
+  {
+    "id": "imp_017",
+    "cubicasa_id": "high_quality_1140",
+    "image": "data/processed/test/high_quality_1140.png",
+    "gt_json": "data/processed/test/high_quality_1140.json"
+  },
+  {
+    "id": "imp_018",
+    "cubicasa_id": "high_quality_1506",
+    "image": "data/processed/test/high_quality_1506.png",
+    "gt_json": "data/processed/test/high_quality_1506.json"
+  },
+  {
+    "id": "imp_019",
+    "cubicasa_id": "high_quality_1877",
+    "image": "data/processed/test/high_quality_1877.png",
+    "gt_json": "data/processed/test/high_quality_1877.json"
+  },
+  {
+    "id": "imp_020",
+    "cubicasa_id": "high_quality_19",
+    "image": "data/processed/test/high_quality_19.png",
+    "gt_json": "data/processed/test/high_quality_19.json"
+  },
+  {
+    "id": "imp_021",
+    "cubicasa_id": "high_quality_20183",
+    "image": "data/processed/test/high_quality_20183.png",
+    "gt_json": "data/processed/test/high_quality_20183.json"
+  },
+  {
+    "id": "imp_022",
+    "cubicasa_id": "high_quality_3074",
+    "image": "data/processed/test/high_quality_3074.png",
+    "gt_json": "data/processed/test/high_quality_3074.json"
+  },
+  {
+    "id": "imp_023",
+    "cubicasa_id": "high_quality_3106",
+    "image": "data/processed/test/high_quality_3106.png",
+    "gt_json": "data/processed/test/high_quality_3106.json"
+  },
+  {
+    "id": "imp_024",
+    "cubicasa_id": "high_quality_3512",
+    "image": "data/processed/test/high_quality_3512.png",
+    "gt_json": "data/processed/test/high_quality_3512.json"
+  },
+  {
+    "id": "imp_025",
+    "cubicasa_id": "high_quality_3638",
+    "image": "data/processed/test/high_quality_3638.png",
+    "gt_json": "data/processed/test/high_quality_3638.json"
+  },
+  {
+    "id": "imp_026",
+    "cubicasa_id": "high_quality_4712",
+    "image": "data/processed/test/high_quality_4712.png",
+    "gt_json": "data/processed/test/high_quality_4712.json"
+  },
+  {
+    "id": "imp_027",
+    "cubicasa_id": "high_quality_4767",
+    "image": "data/processed/test/high_quality_4767.png",
+    "gt_json": "data/processed/test/high_quality_4767.json"
+  },
+  {
+    "id": "imp_028",
+    "cubicasa_id": "high_quality_5588",
+    "image": "data/processed/test/high_quality_5588.png",
+    "gt_json": "data/processed/test/high_quality_5588.json"
+  },
+  {
+    "id": "imp_029",
+    "cubicasa_id": "high_quality_5632",
+    "image": "data/processed/test/high_quality_5632.png",
+    "gt_json": "data/processed/test/high_quality_5632.json"
+  },
+  {
+    "id": "imp_030",
+    "cubicasa_id": "high_quality_9480",
+    "image": "data/processed/test/high_quality_9480.png",
+    "gt_json": "data/processed/test/high_quality_9480.json"
+  },
+  {
+    "id": "imp_031",
+    "cubicasa_id": "high_quality_architectural_1041",
+    "image": "data/processed/test/high_quality_architectural_1041.png",
+    "gt_json": "data/processed/test/high_quality_architectural_1041.json"
+  },
+  {
+    "id": "imp_032",
+    "cubicasa_id": "high_quality_architectural_1141",
+    "image": "data/processed/test/high_quality_architectural_1141.png",
+    "gt_json": "data/processed/test/high_quality_architectural_1141.json"
+  },
+  {
+    "id": "imp_033",
+    "cubicasa_id": "high_quality_architectural_1235",
+    "image": "data/processed/test/high_quality_architectural_1235.png",
+    "gt_json": "data/processed/test/high_quality_architectural_1235.json"
+  },
+  {
+    "id": "imp_034",
+    "cubicasa_id": "high_quality_architectural_1293",
+    "image": "data/processed/test/high_quality_architectural_1293.png",
+    "gt_json": "data/processed/test/high_quality_architectural_1293.json"
+  },
+  {
+    "id": "imp_035",
+    "cubicasa_id": "high_quality_architectural_141",
+    "image": "data/processed/test/high_quality_architectural_141.png",
+    "gt_json": "data/processed/test/high_quality_architectural_141.json"
+  },
+  {
+    "id": "imp_036",
+    "cubicasa_id": "high_quality_architectural_1599",
+    "image": "data/processed/test/high_quality_architectural_1599.png",
+    "gt_json": "data/processed/test/high_quality_architectural_1599.json"
+  },
+  {
+    "id": "imp_037",
+    "cubicasa_id": "high_quality_architectural_165",
+    "image": "data/processed/test/high_quality_architectural_165.png",
+    "gt_json": "data/processed/test/high_quality_architectural_165.json"
+  },
+  {
+    "id": "imp_038",
+    "cubicasa_id": "high_quality_architectural_1701",
+    "image": "data/processed/test/high_quality_architectural_1701.png",
+    "gt_json": "data/processed/test/high_quality_architectural_1701.json"
+  },
+  {
+    "id": "imp_039",
+    "cubicasa_id": "high_quality_architectural_172",
+    "image": "data/processed/test/high_quality_architectural_172.png",
+    "gt_json": "data/processed/test/high_quality_architectural_172.json"
+  },
+  {
+    "id": "imp_040",
+    "cubicasa_id": "high_quality_architectural_1781",
+    "image": "data/processed/test/high_quality_architectural_1781.png",
+    "gt_json": "data/processed/test/high_quality_architectural_1781.json"
+  },
+  {
+    "id": "imp_041",
+    "cubicasa_id": "high_quality_architectural_1814",
+    "image": "data/processed/test/high_quality_architectural_1814.png",
+    "gt_json": "data/processed/test/high_quality_architectural_1814.json"
+  },
+  {
+    "id": "imp_042",
+    "cubicasa_id": "high_quality_architectural_1838",
+    "image": "data/processed/test/high_quality_architectural_1838.png",
+    "gt_json": "data/processed/test/high_quality_architectural_1838.json"
+  },
+  {
+    "id": "imp_043",
+    "cubicasa_id": "high_quality_architectural_1839",
+    "image": "data/processed/test/high_quality_architectural_1839.png",
+    "gt_json": "data/processed/test/high_quality_architectural_1839.json"
+  },
+  {
+    "id": "imp_044",
+    "cubicasa_id": "high_quality_architectural_1944",
+    "image": "data/processed/test/high_quality_architectural_1944.png",
+    "gt_json": "data/processed/test/high_quality_architectural_1944.json"
+  },
+  {
+    "id": "imp_045",
+    "cubicasa_id": "high_quality_architectural_20019",
+    "image": "data/processed/test/high_quality_architectural_20019.png",
+    "gt_json": "data/processed/test/high_quality_architectural_20019.json"
+  },
+  {
+    "id": "imp_046",
+    "cubicasa_id": "high_quality_architectural_2029",
+    "image": "data/processed/test/high_quality_architectural_2029.png",
+    "gt_json": "data/processed/test/high_quality_architectural_2029.json"
+  },
+  {
+    "id": "imp_047",
+    "cubicasa_id": "high_quality_architectural_2037",
+    "image": "data/processed/test/high_quality_architectural_2037.png",
+    "gt_json": "data/processed/test/high_quality_architectural_2037.json"
+  },
+  {
+    "id": "imp_048",
+    "cubicasa_id": "high_quality_architectural_2053",
+    "image": "data/processed/test/high_quality_architectural_2053.png",
+    "gt_json": "data/processed/test/high_quality_architectural_2053.json"
+  },
+  {
+    "id": "imp_049",
+    "cubicasa_id": "high_quality_architectural_211",
+    "image": "data/processed/test/high_quality_architectural_211.png",
+    "gt_json": "data/processed/test/high_quality_architectural_211.json"
+  },
+  {
+    "id": "imp_050",
+    "cubicasa_id": "high_quality_architectural_2207",
+    "image": "data/processed/test/high_quality_architectural_2207.png",
+    "gt_json": "data/processed/test/high_quality_architectural_2207.json"
+  },
+  {
+    "id": "imp_051",
+    "cubicasa_id": "high_quality_architectural_239",
+    "image": "data/processed/test/high_quality_architectural_239.png",
+    "gt_json": "data/processed/test/high_quality_architectural_239.json"
+  },
+  {
+    "id": "imp_052",
+    "cubicasa_id": "high_quality_architectural_2510",
+    "image": "data/processed/test/high_quality_architectural_2510.png",
+    "gt_json": "data/processed/test/high_quality_architectural_2510.json"
+  },
+  {
+    "id": "imp_053",
+    "cubicasa_id": "high_quality_architectural_2536",
+    "image": "data/processed/test/high_quality_architectural_2536.png",
+    "gt_json": "data/processed/test/high_quality_architectural_2536.json"
+  },
+  {
+    "id": "imp_054",
+    "cubicasa_id": "high_quality_architectural_3038",
+    "image": "data/processed/test/high_quality_architectural_3038.png",
+    "gt_json": "data/processed/test/high_quality_architectural_3038.json"
+  },
+  {
+    "id": "imp_055",
+    "cubicasa_id": "high_quality_architectural_3660",
+    "image": "data/processed/test/high_quality_architectural_3660.png",
+    "gt_json": "data/processed/test/high_quality_architectural_3660.json"
+  },
+  {
+    "id": "imp_056",
+    "cubicasa_id": "high_quality_architectural_3781",
+    "image": "data/processed/test/high_quality_architectural_3781.png",
+    "gt_json": "data/processed/test/high_quality_architectural_3781.json"
+  },
+  {
+    "id": "imp_057",
+    "cubicasa_id": "high_quality_architectural_3860",
+    "image": "data/processed/test/high_quality_architectural_3860.png",
+    "gt_json": "data/processed/test/high_quality_architectural_3860.json"
+  },
+  {
+    "id": "imp_058",
+    "cubicasa_id": "high_quality_architectural_3890",
+    "image": "data/processed/test/high_quality_architectural_3890.png",
+    "gt_json": "data/processed/test/high_quality_architectural_3890.json"
+  },
+  {
+    "id": "imp_059",
+    "cubicasa_id": "high_quality_architectural_3984",
+    "image": "data/processed/test/high_quality_architectural_3984.png",
+    "gt_json": "data/processed/test/high_quality_architectural_3984.json"
+  },
+  {
+    "id": "imp_060",
+    "cubicasa_id": "high_quality_architectural_4014",
+    "image": "data/processed/test/high_quality_architectural_4014.png",
+    "gt_json": "data/processed/test/high_quality_architectural_4014.json"
+  },
+  {
+    "id": "imp_061",
+    "cubicasa_id": "high_quality_architectural_416",
+    "image": "data/processed/test/high_quality_architectural_416.png",
+    "gt_json": "data/processed/test/high_quality_architectural_416.json"
+  },
+  {
+    "id": "imp_062",
+    "cubicasa_id": "high_quality_architectural_4555",
+    "image": "data/processed/test/high_quality_architectural_4555.png",
+    "gt_json": "data/processed/test/high_quality_architectural_4555.json"
+  },
+  {
+    "id": "imp_063",
+    "cubicasa_id": "high_quality_architectural_4845",
+    "image": "data/processed/test/high_quality_architectural_4845.png",
+    "gt_json": "data/processed/test/high_quality_architectural_4845.json"
+  },
+  {
+    "id": "imp_064",
+    "cubicasa_id": "high_quality_architectural_4911",
+    "image": "data/processed/test/high_quality_architectural_4911.png",
+    "gt_json": "data/processed/test/high_quality_architectural_4911.json"
+  },
+  {
+    "id": "imp_065",
+    "cubicasa_id": "high_quality_architectural_4928",
+    "image": "data/processed/test/high_quality_architectural_4928.png",
+    "gt_json": "data/processed/test/high_quality_architectural_4928.json"
+  },
+  {
+    "id": "imp_066",
+    "cubicasa_id": "high_quality_architectural_5018",
+    "image": "data/processed/test/high_quality_architectural_5018.png",
+    "gt_json": "data/processed/test/high_quality_architectural_5018.json"
+  },
+  {
+    "id": "imp_067",
+    "cubicasa_id": "high_quality_architectural_5121",
+    "image": "data/processed/test/high_quality_architectural_5121.png",
+    "gt_json": "data/processed/test/high_quality_architectural_5121.json"
+  },
+  {
+    "id": "imp_068",
+    "cubicasa_id": "high_quality_architectural_552",
+    "image": "data/processed/test/high_quality_architectural_552.png",
+    "gt_json": "data/processed/test/high_quality_architectural_552.json"
+  },
+  {
+    "id": "imp_069",
+    "cubicasa_id": "high_quality_architectural_5642",
+    "image": "data/processed/test/high_quality_architectural_5642.png",
+    "gt_json": "data/processed/test/high_quality_architectural_5642.json"
+  },
+  {
+    "id": "imp_070",
+    "cubicasa_id": "high_quality_architectural_5760",
+    "image": "data/processed/test/high_quality_architectural_5760.png",
+    "gt_json": "data/processed/test/high_quality_architectural_5760.json"
+  },
+  {
+    "id": "imp_071",
+    "cubicasa_id": "high_quality_architectural_591",
+    "image": "data/processed/test/high_quality_architectural_591.png",
+    "gt_json": "data/processed/test/high_quality_architectural_591.json"
+  },
+  {
+    "id": "imp_072",
+    "cubicasa_id": "high_quality_architectural_6007",
+    "image": "data/processed/test/high_quality_architectural_6007.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6007.json"
+  },
+  {
+    "id": "imp_073",
+    "cubicasa_id": "high_quality_architectural_6023",
+    "image": "data/processed/test/high_quality_architectural_6023.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6023.json"
+  },
+  {
+    "id": "imp_074",
+    "cubicasa_id": "high_quality_architectural_6066",
+    "image": "data/processed/test/high_quality_architectural_6066.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6066.json"
+  },
+  {
+    "id": "imp_075",
+    "cubicasa_id": "high_quality_architectural_6094",
+    "image": "data/processed/test/high_quality_architectural_6094.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6094.json"
+  },
+  {
+    "id": "imp_076",
+    "cubicasa_id": "high_quality_architectural_6144",
+    "image": "data/processed/test/high_quality_architectural_6144.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6144.json"
+  },
+  {
+    "id": "imp_077",
+    "cubicasa_id": "high_quality_architectural_6152",
+    "image": "data/processed/test/high_quality_architectural_6152.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6152.json"
+  },
+  {
+    "id": "imp_078",
+    "cubicasa_id": "high_quality_architectural_6187",
+    "image": "data/processed/test/high_quality_architectural_6187.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6187.json"
+  },
+  {
+    "id": "imp_079",
+    "cubicasa_id": "high_quality_architectural_6276",
+    "image": "data/processed/test/high_quality_architectural_6276.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6276.json"
+  },
+  {
+    "id": "imp_080",
+    "cubicasa_id": "high_quality_architectural_6408",
+    "image": "data/processed/test/high_quality_architectural_6408.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6408.json"
+  },
+  {
+    "id": "imp_081",
+    "cubicasa_id": "high_quality_architectural_6483",
+    "image": "data/processed/test/high_quality_architectural_6483.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6483.json"
+  },
+  {
+    "id": "imp_082",
+    "cubicasa_id": "high_quality_architectural_654",
+    "image": "data/processed/test/high_quality_architectural_654.png",
+    "gt_json": "data/processed/test/high_quality_architectural_654.json"
+  },
+  {
+    "id": "imp_083",
+    "cubicasa_id": "high_quality_architectural_6606",
+    "image": "data/processed/test/high_quality_architectural_6606.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6606.json"
+  },
+  {
+    "id": "imp_084",
+    "cubicasa_id": "high_quality_architectural_6726",
+    "image": "data/processed/test/high_quality_architectural_6726.png",
+    "gt_json": "data/processed/test/high_quality_architectural_6726.json"
+  },
+  {
+    "id": "imp_085",
+    "cubicasa_id": "high_quality_architectural_7647",
+    "image": "data/processed/test/high_quality_architectural_7647.png",
+    "gt_json": "data/processed/test/high_quality_architectural_7647.json"
+  },
+  {
+    "id": "imp_086",
+    "cubicasa_id": "high_quality_architectural_772",
+    "image": "data/processed/test/high_quality_architectural_772.png",
+    "gt_json": "data/processed/test/high_quality_architectural_772.json"
+  },
+  {
+    "id": "imp_087",
+    "cubicasa_id": "high_quality_architectural_7858",
+    "image": "data/processed/test/high_quality_architectural_7858.png",
+    "gt_json": "data/processed/test/high_quality_architectural_7858.json"
+  },
+  {
+    "id": "imp_088",
+    "cubicasa_id": "high_quality_architectural_812",
+    "image": "data/processed/test/high_quality_architectural_812.png",
+    "gt_json": "data/processed/test/high_quality_architectural_812.json"
+  },
+  {
+    "id": "imp_089",
+    "cubicasa_id": "high_quality_architectural_8208",
+    "image": "data/processed/test/high_quality_architectural_8208.png",
+    "gt_json": "data/processed/test/high_quality_architectural_8208.json"
+  },
+  {
+    "id": "imp_090",
+    "cubicasa_id": "high_quality_architectural_8281",
+    "image": "data/processed/test/high_quality_architectural_8281.png",
+    "gt_json": "data/processed/test/high_quality_architectural_8281.json"
+  },
+  {
+    "id": "imp_091",
+    "cubicasa_id": "high_quality_architectural_8285",
+    "image": "data/processed/test/high_quality_architectural_8285.png",
+    "gt_json": "data/processed/test/high_quality_architectural_8285.json"
+  },
+  {
+    "id": "imp_092",
+    "cubicasa_id": "high_quality_architectural_84",
+    "image": "data/processed/test/high_quality_architectural_84.png",
+    "gt_json": "data/processed/test/high_quality_architectural_84.json"
+  },
+  {
+    "id": "imp_093",
+    "cubicasa_id": "high_quality_architectural_9384",
+    "image": "data/processed/test/high_quality_architectural_9384.png",
+    "gt_json": "data/processed/test/high_quality_architectural_9384.json"
+  },
+  {
+    "id": "imp_094",
+    "cubicasa_id": "high_quality_architectural_9443",
+    "image": "data/processed/test/high_quality_architectural_9443.png",
+    "gt_json": "data/processed/test/high_quality_architectural_9443.json"
+  },
+  {
+    "id": "imp_095",
+    "cubicasa_id": "high_quality_architectural_9453",
+    "image": "data/processed/test/high_quality_architectural_9453.png",
+    "gt_json": "data/processed/test/high_quality_architectural_9453.json"
+  },
+  {
+    "id": "imp_096",
+    "cubicasa_id": "high_quality_architectural_9488",
+    "image": "data/processed/test/high_quality_architectural_9488.png",
+    "gt_json": "data/processed/test/high_quality_architectural_9488.json"
+  },
+  {
+    "id": "imp_097",
+    "cubicasa_id": "high_quality_architectural_9692",
+    "image": "data/processed/test/high_quality_architectural_9692.png",
+    "gt_json": "data/processed/test/high_quality_architectural_9692.json"
+  },
+  {
+    "id": "imp_098",
+    "cubicasa_id": "high_quality_architectural_9880",
+    "image": "data/processed/test/high_quality_architectural_9880.png",
+    "gt_json": "data/processed/test/high_quality_architectural_9880.json"
+  },
+  {
+    "id": "imp_099",
+    "cubicasa_id": "high_quality_architectural_9886",
+    "image": "data/processed/test/high_quality_architectural_9886.png",
+    "gt_json": "data/processed/test/high_quality_architectural_9886.json"
+  }
+]

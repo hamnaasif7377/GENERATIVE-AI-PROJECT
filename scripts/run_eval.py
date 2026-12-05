@@ -194,10 +194,13 @@ def run_import(limit: int | None) -> None:
     items = load_dataset("import_test.json")
     if limit:
         items = items[:limit]
+    version = getattr(vision, "VISION_PROMPT_VERSION", "v1")
     config = "vlm_" + (os.environ.get("PLAN2WALK_VISION_MODEL") or "qwen2.5vl:3b")
+    if version != "v1":
+        config = f"{config}@{version}"
     already = done_ids("import", config)
     spy = ValidationSpy(vision)
-    print(f"[import] config={config} items={len(items)} already={len(already)}")
+    print(f"[import] config={config} prompt_version={version} items={len(items)} already={len(already)}")
     for item in items:
         if item["id"] in already:
             continue
@@ -207,6 +210,7 @@ def run_import(limit: int | None) -> None:
         record = {
             "suite": "import",
             "config": config,
+            "prompt_version": version,
             "id": item["id"],
             "cubicasa_id": item["cubicasa_id"],
             "image": item["image"],
@@ -220,6 +224,7 @@ def run_import(limit: int | None) -> None:
             record["reading"] = result.get("reading")
             record["program"] = result["program"]
             record["plan"] = result["plan"]
+            record["prompt_version"] = result.get("prompt_version", version)
             record["validation_spy"] = spy.snapshot()
             record["status"] = "ok"
         except Exception as exc:  # noqa: BLE001

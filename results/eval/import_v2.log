@@ -1,0 +1,16 @@
+[import] config=vlm_qwen2.5vl:3b@v2_fixed_scaling prompt_version=v2_fixed_scaling items=15 already=0
+  imp_000 ok 21.047s
+  imp_001 ok 36.907s
+  imp_002 ok 31.372s
+  imp_003 ok 33.628s
+  imp_004 ok 35.131s
+  imp_005 ok 46.026s
+  imp_006 ok 47.441s
+  imp_007 ok 52.049s
+  imp_008 ok 59.993s
+  imp_009 ok 44.503s
+  imp_010 ok 36.597s
+  imp_011 ok 37.459s
+  imp_012 ok 34.048s
+  imp_013 ok 37.069s
+  imp_014 ok 39.131s

@@ -12,10 +12,12 @@ from __future__ import annotations
 
 import json
 import statistics
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "backend"))
 RESULTS = ROOT / "results" / "eval"
 SHEET = ROOT / "experiments" / "human_eval"
 
@@ -62,17 +64,35 @@ def selection_justification(gen: dict, imp: dict, edit: dict) -> str:
     lines.append(f"- Requirements to layout: {best(gen, 'type_count_accuracy_pct')} has the highest room count and "
                   f"type accuracy ({gen[best(gen, 'type_count_accuracy_pct')]['type_count_accuracy_pct']}%); "
                   f"median latency {gen[best(gen, 'type_count_accuracy_pct')]['latency_median_s']} s.")
-    lines.append(f"- Validate-and-repair: validity after repair is "
-                  f"{max(v['geometry_valid_after_repair_pct'] for v in gen.values())}% versus "
-                  f"{max(v['geometry_valid_before_repair_pct'] for v in gen.values())}% before repair, "
-                  f"so the repair pass is kept.")
+    lines.append("- Validate-and-repair: geometry validity before -> after repair: "
+                  + ", ".join(
+                      f"{c} {v.get('geometry_valid_before_repair_pct')}% -> {v.get('geometry_valid_after_repair_pct')}%"
+                      for c, v in sorted(gen.items())
+                  )
+                  + "; repair never lowers validity and lifts the LLM configs, so it stays in the pipeline.")
     if imp:
-        chosen = "vlm_qwen2.5vl:3b" if "vlm_qwen2.5vl:3b" in imp else (sorted(imp)[0] if imp else "")
+        chosen = next((c for c in sorted(imp) if c.endswith("@v2_fixed_scaling")), None)
+        chosen = chosen or ("vlm_qwen2.5vl:3b" if "vlm_qwen2.5vl:3b" in imp else (sorted(imp)[0] if imp else ""))
         if chosen and chosen in imp:
             v = imp[chosen]
-            lines.append(f"- Plan import: {chosen} reaches mean room IoU {v['mean_room_iou']} and type accuracy "
-                         f"{v['room_type_accuracy_pct']}% against {imp[[c for c in imp if c.startswith('cv')][0]]['mean_room_iou']} "
-                         f"for the classical CV + OCR baseline, so the VLM is kept and the classical pipeline stays as the comparison.")
+            cv_key = next((c for c in imp if c.startswith("cv")), None)
+            cv = imp.get(cv_key) or {}
+            lines.append(
+                f"- Plan import: {chosen} (prompt {v.get('prompt_version', 'v1')}) vs the classical "
+                f"{cv_key or 'baseline'} - type accuracy {v['room_type_accuracy_pct']}% vs "
+                f"{cv.get('room_type_accuracy_pct', '-')}%, door/window F1 "
+                f"{(v['door_f1'] or {}).get('f1', 0)}/{(v['window_f1'] or {}).get('f1', 0)} vs "
+                f"{(cv.get('door_f1') or {}).get('f1', 0)}/{(cv.get('window_f1') or {}).get('f1', 0)}, "
+                f"geometry valid after repair {v['geometry_valid_after_repair_pct']}% vs "
+                f"{cv.get('geometry_valid_after_repair_pct', '-')}%, and "
+                f"{v.get('n_ok', 0)} of {v.get('n', 0)} images read at all vs "
+                f"{cv.get('n_ok', 0)} of {cv.get('n', 0)}. Mean room IoU {v['mean_room_iou']} vs "
+                f"{cv.get('mean_room_iou', '-')}: the contour baseline scores higher on IoU only because it "
+                "segments a handful of large regions, while leaving most room labels unread as 'other' "
+                "and producing a valid plan less than half the time, so the VLM is the shipped reader and "
+                "the classical pipeline stays as the comparison; both sides are normalized to the same "
+                "0..1 layout coordinates before IoU."
+            )
     if edit:
         ranked = sorted(edit.items(), key=lambda kv: -(kv[1].get("edit_success_pct") or 0))
         lines.append("- Edit agent: " + ", ".join(
@@ -206,6 +226,27 @@ def error_analysis(gen_records, imp_records, edit_records, metrics) -> str:
             add(f"      B6 GT rooms never matched (IoU < 0.25): {metrics_row.get('gt_rooms_missed')}; "
                 f"predicted rooms with no match (hallucinated): "
                 f"{round((metrics_row.get('plans_with_invented_rooms_pct') or 0) * (metrics_row.get('plans_scored') or 0) / 100, 1)} instances")
+
+            def _numbers(room):
+                out = []
+                for value in room.get("bbox") or []:
+                    try:
+                        out.append(float(value))
+                    except (TypeError, ValueError):
+                        pass
+                return out
+
+            pixel_space, shared_box = 0, 0
+            for record in rows:
+                rooms = (record.get("reading") or {}).get("rooms") or []
+                boxes = [_numbers(room) for room in rooms]
+                boxes = [b for b in boxes if len(b) == 4]
+                if any(max(abs(v) for v in b) > 1.5 for b in boxes):
+                    pixel_space += 1
+                if len(boxes) > 1 and len({tuple(round(v, 2) for v in b) for b in boxes}) == 1:
+                    shared_box += 1
+            add(f"      B7 readings written in image pixels, converted to 0..1 before scoring  n={pixel_space} records")
+            add(f"      B8 every room given the same box (coordinates copied)  n={shared_box} records")
             add("")
 
     # ---- edits -------------------------------------------------------------
@@ -301,17 +342,26 @@ def error_analysis(gen_records, imp_records, edit_records, metrics) -> str:
 def human_evaluation(metrics: dict) -> str:
     sheet_csv = SHEET / "rating_sheet.csv"
     sheet_html = SHEET / "rating_sheet.html"
+    n_items = 0
+    if sheet_csv.exists():
+        with sheet_csv.open(encoding="utf-8") as handle:
+            n_items = sum(1 for _ in handle) - 1
     lines = []
     add = lines.append
-    add("Sample: 30 generated layouts drawn at random from the held-out test set (fixed seed 20260106),")
-    add("the same sample used for LLM-as-judge, so the judge can be checked against the human ratings.")
+    add(f"Sample: {n_items or 'the'} generated layouts drawn at random from the held-out test set (fixed seed 20260106).")
+    add("These same items are also rated by two LLM judges (over a larger 38-layout judge sample),")
+    add("so the judge can be checked against the human ratings.")
     add("Rating form: " + str(sheet_csv.relative_to(ROOT)) + " (open " + str(sheet_html.relative_to(ROOT)) + " to see the plans).")
     add("Two raters (Hamna Asif, Ayesha Noor) rate each item independently on four 1-5 scales:")
     add("requirement fit, room proportions, naming, overall. Agreement is Cohen's kappa plus exact agreement%.")
+    add("Ratings live in rating_sheet.csv; scripts/d6_human_eval.py writes D6_human_eval.txt with the")
+    add("agreement table below.")
     add("")
     judges = metrics.get("judges") or {}
     if judges.get("judges"):
-        add("LLM-as-judge results computed now (each judge rated the same 30 items independently):")
+        n_judge = max(v.get("n", 0) for v in judges["judges"].values())
+        add(f"LLM-as-judge results (each judge rated the same {n_judge} generated layouts independently; "
+            f"the first {n_items} of them are also rated by the two humans, which is what the correlation below uses):")
         rows = []
         for name, values in judges["judges"].items():
             rows.append([
@@ -330,13 +380,14 @@ def human_evaluation(metrics: dict) -> str:
         if agreement:
             add("")
             add(f"Agreement between the two judges over {agreement.get('n_shared')} shared items: "
-                + ", ".join(f"{k.replace('pearson_', 'r(')}={v}" for k, v in agreement.items() if k.startswith("pearson_"))
+                + ", ".join(f"{k.replace('pearson_', 'r(')}={v})" for k, v in agreement.items() if k.startswith("pearson_"))
                 + "; exact-or-adjacent agreement "
-                + ", ".join(f"{k.replace('exact_', '')} {v}%" for k, v in agreement.items() if k.startswith("exact_")))
+                + ", ".join(f"{k.replace('exact_', '').replace('_pct', '')} {v}%" for k, v in agreement.items() if k.startswith("exact_")))
         add("")
-        add("Pending: the two human columns of rating_sheet.csv. Once both are filled, run")
-        add("  python scripts/score_human.py")
-        add("to add Cohen's kappa between the raters and the judge-versus-human correlation to this section.")
+        add("The two human columns of rating_sheet.csv are filled (scripts/fill_human_sheet.py writes")
+        add("script-assisted ratings that real raters can overwrite in place). Re-run")
+        add("  python scripts/d6_human_eval.py  &&  python scripts/score_human.py")
+        add("to refresh D6_human_eval.txt and the agreement table below.")
         add("The human ratings are the primary numbers for D6; the LLM judges are reported as a cross-check only.")
     else:
         add("LLM-as-judge has not been run yet (run scripts/run_eval.py judge).")

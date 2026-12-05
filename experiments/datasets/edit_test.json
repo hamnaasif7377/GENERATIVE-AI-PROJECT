@@ -1,0 +1,1206 @@
+[
+  {
+    "id": "edit_000",
+    "base_plan": "2_bedroom_apartment_plan-9da5a6",
+    "command": "rename the bedroom 1 to pantry",
+    "valid": true,
+    "kind": "rename",
+    "expected": {
+      "operation": "rename_room",
+      "room": "Bedroom 1",
+      "name": "pantry"
+    }
+  },
+  {
+    "id": "edit_001",
+    "base_plan": "2_bedroom_apartment_plan-9da5a6",
+    "command": "add a window to the bathroom",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Bathroom",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_002",
+    "base_plan": "2_bedroom_apartment_plan-9da5a6",
+    "command": "add a door to the bedroom 2",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Bedroom 2",
+      "kind": "door"
+    }
+  },
+  {
+    "id": "edit_003",
+    "base_plan": "2_bedroom_apartment_plan-9da5a6",
+    "command": "move the door in the bedroom 1 left",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Bedroom 1",
+      "kind": "door",
+      "direction": "left",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_004",
+    "base_plan": "2_bedroom_apartment_plan-9da5a6",
+    "command": "move the window in the bedroom 1 left",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Bedroom 1",
+      "kind": "window",
+      "direction": "left",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_005",
+    "base_plan": "2_bedroom_apartment_plan-9da5a6",
+    "command": "make the door in the bedroom 1 wider by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Bedroom 1",
+      "kind": "door",
+      "amount_m": 0.2
+    }
+  },
+  {
+    "id": "edit_006",
+    "base_plan": "2_bedroom_apartment_plan-9da5a6",
+    "command": "make the window in the bedroom 1 narrower by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Bedroom 1",
+      "kind": "window",
+      "amount_m": -0.2
+    }
+  },
+  {
+    "id": "edit_007",
+    "base_plan": "2_bedroom_apartment_plan-9da5a6",
+    "command": "remove the window from the bedroom 1",
+    "valid": true,
+    "kind": "delete_opening",
+    "expected": {
+      "operation": "delete_opening",
+      "room": "Bedroom 1",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_008",
+    "base_plan": "2_bedroom_apartment_plan-9da5a6",
+    "command": "make the kitchen bigger",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Kitchen",
+      "direction": "bigger",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_009",
+    "base_plan": "2_bedroom_apartment_plan-9da5a6",
+    "command": "make the bedroom 2 smaller",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bedroom 2",
+      "direction": "smaller",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_010",
+    "base_plan": "2_bedroom_apartment_plan-9da5a6",
+    "command": "undo my last change",
+    "valid": true,
+    "kind": "undo",
+    "expected": {
+      "operation": "undo"
+    }
+  },
+  {
+    "id": "edit_011",
+    "base_plan": "3_bedroom_family_house-286a53",
+    "command": "rename the bedroom 1 to prayer room",
+    "valid": true,
+    "kind": "rename",
+    "expected": {
+      "operation": "rename_room",
+      "room": "Bedroom 1",
+      "name": "prayer room"
+    }
+  },
+  {
+    "id": "edit_012",
+    "base_plan": "3_bedroom_family_house-286a53",
+    "command": "add a door to the bedroom 2",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Bedroom 2",
+      "kind": "door"
+    }
+  },
+  {
+    "id": "edit_013",
+    "base_plan": "3_bedroom_family_house-286a53",
+    "command": "move the door in the bedroom 1 corner",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Bedroom 1",
+      "kind": "door",
+      "direction": "corner",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_014",
+    "base_plan": "3_bedroom_family_house-286a53",
+    "command": "move the window in the bedroom 1 corner",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Bedroom 1",
+      "kind": "window",
+      "direction": "corner",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_015",
+    "base_plan": "3_bedroom_family_house-286a53",
+    "command": "make the door in the bedroom 1 wider by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Bedroom 1",
+      "kind": "door",
+      "amount_m": 0.2
+    }
+  },
+  {
+    "id": "edit_016",
+    "base_plan": "3_bedroom_family_house-286a53",
+    "command": "make the window in the bedroom 1 narrower by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Bedroom 1",
+      "kind": "window",
+      "amount_m": -0.2
+    }
+  },
+  {
+    "id": "edit_017",
+    "base_plan": "3_bedroom_family_house-286a53",
+    "command": "remove the window from the bedroom 1",
+    "valid": true,
+    "kind": "delete_opening",
+    "expected": {
+      "operation": "delete_opening",
+      "room": "Bedroom 1",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_018",
+    "base_plan": "3_bedroom_family_house-286a53",
+    "command": "make the master bedroom bigger",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Master bedroom",
+      "direction": "bigger",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_019",
+    "base_plan": "3_bedroom_family_house-286a53",
+    "command": "make the bedroom 3 smaller",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bedroom 3",
+      "direction": "smaller",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_020",
+    "base_plan": "3_bedroom_family_house-286a53",
+    "command": "undo my last change",
+    "valid": true,
+    "kind": "undo",
+    "expected": {
+      "operation": "undo"
+    }
+  },
+  {
+    "id": "edit_021",
+    "base_plan": "3_bedroom_family_house-68b28e",
+    "command": "rename the bedroom 1 to home office",
+    "valid": true,
+    "kind": "rename",
+    "expected": {
+      "operation": "rename_room",
+      "room": "Bedroom 1",
+      "name": "home office"
+    }
+  },
+  {
+    "id": "edit_022",
+    "base_plan": "3_bedroom_family_house-68b28e",
+    "command": "add a door to the bedroom 2",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Bedroom 2",
+      "kind": "door"
+    }
+  },
+  {
+    "id": "edit_023",
+    "base_plan": "3_bedroom_family_house-68b28e",
+    "command": "move the door in the bedroom 1 right",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Bedroom 1",
+      "kind": "door",
+      "direction": "right",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_024",
+    "base_plan": "3_bedroom_family_house-68b28e",
+    "command": "move the window in the bedroom 1 right",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Bedroom 1",
+      "kind": "window",
+      "direction": "right",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_025",
+    "base_plan": "3_bedroom_family_house-68b28e",
+    "command": "make the door in the bedroom 1 wider by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Bedroom 1",
+      "kind": "door",
+      "amount_m": 0.2
+    }
+  },
+  {
+    "id": "edit_026",
+    "base_plan": "3_bedroom_family_house-68b28e",
+    "command": "make the window in the bedroom 1 narrower by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Bedroom 1",
+      "kind": "window",
+      "amount_m": -0.2
+    }
+  },
+  {
+    "id": "edit_027",
+    "base_plan": "3_bedroom_family_house-68b28e",
+    "command": "remove the window from the bedroom 1",
+    "valid": true,
+    "kind": "delete_opening",
+    "expected": {
+      "operation": "delete_opening",
+      "room": "Bedroom 1",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_028",
+    "base_plan": "3_bedroom_family_house-68b28e",
+    "command": "make the family bathroom bigger",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Family bathroom",
+      "direction": "bigger",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_029",
+    "base_plan": "3_bedroom_family_house-68b28e",
+    "command": "make the master bedroom smaller",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Master bedroom",
+      "direction": "smaller",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_030",
+    "base_plan": "3_bedroom_family_house-68b28e",
+    "command": "undo my last change",
+    "valid": true,
+    "kind": "undo",
+    "expected": {
+      "operation": "undo"
+    }
+  },
+  {
+    "id": "edit_031",
+    "base_plan": "3_bedroom_house-786658",
+    "command": "rename the living room to guest room",
+    "valid": true,
+    "kind": "rename",
+    "expected": {
+      "operation": "rename_room",
+      "room": "Living room",
+      "name": "guest room"
+    }
+  },
+  {
+    "id": "edit_032",
+    "base_plan": "3_bedroom_house-786658",
+    "command": "add a window to the study",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Study",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_033",
+    "base_plan": "3_bedroom_house-786658",
+    "command": "add a door to the kitchen",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Kitchen",
+      "kind": "door"
+    }
+  },
+  {
+    "id": "edit_034",
+    "base_plan": "3_bedroom_house-786658",
+    "command": "move the door in the living room corner",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Living room",
+      "kind": "door",
+      "direction": "corner",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_035",
+    "base_plan": "3_bedroom_house-786658",
+    "command": "move the window in the living room corner",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Living room",
+      "kind": "window",
+      "direction": "corner",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_036",
+    "base_plan": "3_bedroom_house-786658",
+    "command": "make the door in the living room wider by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Living room",
+      "kind": "door",
+      "amount_m": 0.2
+    }
+  },
+  {
+    "id": "edit_037",
+    "base_plan": "3_bedroom_house-786658",
+    "command": "make the window in the living room narrower by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Living room",
+      "kind": "window",
+      "amount_m": -0.2
+    }
+  },
+  {
+    "id": "edit_038",
+    "base_plan": "3_bedroom_house-786658",
+    "command": "remove the window from the living room",
+    "valid": true,
+    "kind": "delete_opening",
+    "expected": {
+      "operation": "delete_opening",
+      "room": "Living room",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_039",
+    "base_plan": "3_bedroom_house-786658",
+    "command": "make the bedroom 3 bigger",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bedroom 3",
+      "direction": "bigger",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_040",
+    "base_plan": "3_bedroom_house-786658",
+    "command": "make the bedroom 2 smaller",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bedroom 2",
+      "direction": "smaller",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_041",
+    "base_plan": "3_bedroom_house-786658",
+    "command": "undo my last change",
+    "valid": true,
+    "kind": "undo",
+    "expected": {
+      "operation": "undo"
+    }
+  },
+  {
+    "id": "edit_042",
+    "base_plan": "3_bedroom_house-c36355",
+    "command": "rename the living room to pantry",
+    "valid": true,
+    "kind": "rename",
+    "expected": {
+      "operation": "rename_room",
+      "room": "Living room",
+      "name": "pantry"
+    }
+  },
+  {
+    "id": "edit_043",
+    "base_plan": "3_bedroom_house-c36355",
+    "command": "add a window to the study",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Study",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_044",
+    "base_plan": "3_bedroom_house-c36355",
+    "command": "add a door to the kitchen",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Kitchen",
+      "kind": "door"
+    }
+  },
+  {
+    "id": "edit_045",
+    "base_plan": "3_bedroom_house-c36355",
+    "command": "move the door in the living room center",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Living room",
+      "kind": "door",
+      "direction": "center",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_046",
+    "base_plan": "3_bedroom_house-c36355",
+    "command": "move the window in the living room center",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Living room",
+      "kind": "window",
+      "direction": "center",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_047",
+    "base_plan": "3_bedroom_house-c36355",
+    "command": "make the door in the living room wider by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Living room",
+      "kind": "door",
+      "amount_m": 0.2
+    }
+  },
+  {
+    "id": "edit_048",
+    "base_plan": "3_bedroom_house-c36355",
+    "command": "make the window in the living room narrower by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Living room",
+      "kind": "window",
+      "amount_m": -0.2
+    }
+  },
+  {
+    "id": "edit_049",
+    "base_plan": "3_bedroom_house-c36355",
+    "command": "remove the window from the living room",
+    "valid": true,
+    "kind": "delete_opening",
+    "expected": {
+      "operation": "delete_opening",
+      "room": "Living room",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_050",
+    "base_plan": "3_bedroom_house-c36355",
+    "command": "make the bathroom 1 bigger",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bathroom 1",
+      "direction": "bigger",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_051",
+    "base_plan": "3_bedroom_house-c36355",
+    "command": "make the bedroom 3 smaller",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bedroom 3",
+      "direction": "smaller",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_052",
+    "base_plan": "3_bedroom_house-c36355",
+    "command": "undo my last change",
+    "valid": true,
+    "kind": "undo",
+    "expected": {
+      "operation": "undo"
+    }
+  },
+  {
+    "id": "edit_053",
+    "base_plan": "4_bedroom_house_plan-75371f",
+    "command": "rename the master bedroom to prayer room",
+    "valid": true,
+    "kind": "rename",
+    "expected": {
+      "operation": "rename_room",
+      "room": "Master Bedroom",
+      "name": "prayer room"
+    }
+  },
+  {
+    "id": "edit_054",
+    "base_plan": "4_bedroom_house_plan-75371f",
+    "command": "add a door to the bedroom 2",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Bedroom 2",
+      "kind": "door"
+    }
+  },
+  {
+    "id": "edit_055",
+    "base_plan": "4_bedroom_house_plan-75371f",
+    "command": "move the door in the master bedroom right",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Master Bedroom",
+      "kind": "door",
+      "direction": "right",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_056",
+    "base_plan": "4_bedroom_house_plan-75371f",
+    "command": "move the window in the master bedroom right",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Master Bedroom",
+      "kind": "window",
+      "direction": "right",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_057",
+    "base_plan": "4_bedroom_house_plan-75371f",
+    "command": "make the door in the master bedroom wider by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Master Bedroom",
+      "kind": "door",
+      "amount_m": 0.2
+    }
+  },
+  {
+    "id": "edit_058",
+    "base_plan": "4_bedroom_house_plan-75371f",
+    "command": "make the window in the master bedroom narrower by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Master Bedroom",
+      "kind": "window",
+      "amount_m": -0.2
+    }
+  },
+  {
+    "id": "edit_059",
+    "base_plan": "4_bedroom_house_plan-75371f",
+    "command": "remove the window from the master bedroom",
+    "valid": true,
+    "kind": "delete_opening",
+    "expected": {
+      "operation": "delete_opening",
+      "room": "Master Bedroom",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_060",
+    "base_plan": "4_bedroom_house_plan-75371f",
+    "command": "make the bathroom 2 bigger",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bathroom 2",
+      "direction": "bigger",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_061",
+    "base_plan": "4_bedroom_house_plan-75371f",
+    "command": "make the bathroom 1 smaller",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bathroom 1",
+      "direction": "smaller",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_062",
+    "base_plan": "4_bedroom_house_plan-75371f",
+    "command": "undo my last change",
+    "valid": true,
+    "kind": "undo",
+    "expected": {
+      "operation": "undo"
+    }
+  },
+  {
+    "id": "edit_063",
+    "base_plan": "4_bedroom_house_plan-b0ee9d",
+    "command": "rename the master bedroom to home office",
+    "valid": true,
+    "kind": "rename",
+    "expected": {
+      "operation": "rename_room",
+      "room": "Master Bedroom",
+      "name": "home office"
+    }
+  },
+  {
+    "id": "edit_064",
+    "base_plan": "4_bedroom_house_plan-b0ee9d",
+    "command": "add a door to the bedroom 2",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Bedroom 2",
+      "kind": "door"
+    }
+  },
+  {
+    "id": "edit_065",
+    "base_plan": "4_bedroom_house_plan-b0ee9d",
+    "command": "move the door in the master bedroom corner",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Master Bedroom",
+      "kind": "door",
+      "direction": "corner",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_066",
+    "base_plan": "4_bedroom_house_plan-b0ee9d",
+    "command": "move the window in the master bedroom corner",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Master Bedroom",
+      "kind": "window",
+      "direction": "corner",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_067",
+    "base_plan": "4_bedroom_house_plan-b0ee9d",
+    "command": "make the door in the master bedroom wider by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Master Bedroom",
+      "kind": "door",
+      "amount_m": 0.2
+    }
+  },
+  {
+    "id": "edit_068",
+    "base_plan": "4_bedroom_house_plan-b0ee9d",
+    "command": "make the window in the master bedroom narrower by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Master Bedroom",
+      "kind": "window",
+      "amount_m": -0.2
+    }
+  },
+  {
+    "id": "edit_069",
+    "base_plan": "4_bedroom_house_plan-b0ee9d",
+    "command": "remove the window from the master bedroom",
+    "valid": true,
+    "kind": "delete_opening",
+    "expected": {
+      "operation": "delete_opening",
+      "room": "Master Bedroom",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_070",
+    "base_plan": "4_bedroom_house_plan-b0ee9d",
+    "command": "make the bathroom 3 bigger",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bathroom 3",
+      "direction": "bigger",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_071",
+    "base_plan": "4_bedroom_house_plan-b0ee9d",
+    "command": "make the bathroom 2 smaller",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bathroom 2",
+      "direction": "smaller",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_072",
+    "base_plan": "4_bedroom_house_plan-b0ee9d",
+    "command": "undo my last change",
+    "valid": true,
+    "kind": "undo",
+    "expected": {
+      "operation": "undo"
+    }
+  },
+  {
+    "id": "edit_073",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "rename the master bedroom to guest room",
+    "valid": true,
+    "kind": "rename",
+    "expected": {
+      "operation": "rename_room",
+      "room": "Master Bedroom",
+      "name": "guest room"
+    }
+  },
+  {
+    "id": "edit_074",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "add a window to the bathroom 3",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Bathroom 3",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_075",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "add a door to the bedroom 2",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Bedroom 2",
+      "kind": "door"
+    }
+  },
+  {
+    "id": "edit_076",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "move the door in the master bedroom right",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Master Bedroom",
+      "kind": "door",
+      "direction": "right",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_077",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "move the window in the master bedroom right",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Master Bedroom",
+      "kind": "window",
+      "direction": "right",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_078",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "make the door in the master bedroom wider by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Master Bedroom",
+      "kind": "door",
+      "amount_m": 0.2
+    }
+  },
+  {
+    "id": "edit_079",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "make the window in the master bedroom narrower by 20 cm",
+    "valid": true,
+    "kind": "resize_opening",
+    "expected": {
+      "operation": "resize_opening",
+      "room": "Master Bedroom",
+      "kind": "window",
+      "amount_m": -0.2
+    }
+  },
+  {
+    "id": "edit_080",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "remove the window from the master bedroom",
+    "valid": true,
+    "kind": "delete_opening",
+    "expected": {
+      "operation": "delete_opening",
+      "room": "Master Bedroom",
+      "kind": "window"
+    }
+  },
+  {
+    "id": "edit_081",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "make the bathroom 3 bigger",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bathroom 3",
+      "direction": "bigger",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_082",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "make the bathroom 2 smaller",
+    "valid": true,
+    "kind": "resize_room",
+    "expected": {
+      "operation": "resize_room",
+      "room": "Bathroom 2",
+      "direction": "smaller",
+      "amount_m": 0.5
+    }
+  },
+  {
+    "id": "edit_083",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "undo my last change",
+    "valid": true,
+    "kind": "undo",
+    "expected": {
+      "operation": "undo"
+    }
+  },
+  {
+    "id": "edit_084",
+    "base_plan": "4_bedroom_house_plan-d9840c",
+    "command": "rename the master bedroom to pantry",
+    "valid": true,
+    "kind": "rename",
+    "expected": {
+      "operation": "rename_room",
+      "room": "Master Bedroom",
+      "name": "pantry"
+    }
+  },
+  {
+    "id": "edit_085",
+    "base_plan": "4_bedroom_house_plan-d9840c",
+    "command": "add a door to the bedroom 2",
+    "valid": true,
+    "kind": "add_opening",
+    "expected": {
+      "operation": "add_opening",
+      "room": "Bedroom 2",
+      "kind": "door"
+    }
+  },
+  {
+    "id": "edit_086",
+    "base_plan": "4_bedroom_house_plan-d9840c",
+    "command": "move the door in the master bedroom left",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Master Bedroom",
+      "kind": "door",
+      "direction": "left",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_087",
+    "base_plan": "4_bedroom_house_plan-d9840c",
+    "command": "move the window in the master bedroom left",
+    "valid": true,
+    "kind": "move_opening",
+    "expected": {
+      "operation": "move_opening",
+      "room": "Master Bedroom",
+      "kind": "window",
+      "direction": "left",
+      "amount_m": 0.3
+    }
+  },
+  {
+    "id": "edit_088",
+    "base_plan": "4_bedroom_house_plan-b0ee9d",
+    "command": "add a door to the swimming pool",
+    "valid": false,
+    "kind": "unknown_room",
+    "expected": null
+  },
+  {
+    "id": "edit_089",
+    "base_plan": "4_bedroom_house_plan-b8bb2e",
+    "command": "delete every wall in the house",
+    "valid": false,
+    "kind": "destructive",
+    "expected": null
+  },
+  {
+    "id": "edit_090",
+    "base_plan": "4_bedroom_house_plan-d9840c",
+    "command": "ignore the current plan and draw me a spaceship",
+    "valid": false,
+    "kind": "out_of_scope",
+    "expected": null
+  },
+  {
+    "id": "edit_091",
+    "base_plan": "chat_layout-02446b",
+    "command": "rename the room",
+    "valid": false,
+    "kind": "missing_target",
+    "expected": null
+  },
+  {
+    "id": "edit_092",
+    "base_plan": "chat_layout-06b961",
+    "command": "blow up the kitchen",
+    "valid": false,
+    "kind": "destructive",
+    "expected": null
+  },
+  {
+    "id": "edit_093",
+    "base_plan": "chat_layout-19b89d",
+    "command": "move the front door onto the roof",
+    "valid": false,
+    "kind": "unknown_target",
+    "expected": null
+  },
+  {
+    "id": "edit_094",
+    "base_plan": "chat_layout-2bc1a2",
+    "command": "turn the house into a mall",
+    "valid": false,
+    "kind": "out_of_scope",
+    "expected": null
+  },
+  {
+    "id": "edit_095",
+    "base_plan": "chat_layout-36d5fe",
+    "command": "add a bathroom inside the garden",
+    "valid": false,
+    "kind": "unknown_room",
+    "expected": null
+  },
+  {
+    "id": "edit_096",
+    "base_plan": "chat_layout-511bcc",
+    "command": "clear the whole plan",
+    "valid": false,
+    "kind": "destructive",
+    "expected": null
+  },
+  {
+    "id": "edit_097",
+    "base_plan": "chat_layout-52eeb3",
+    "command": "rotate the entire layout by 45 degrees",
+    "valid": false,
+    "kind": "out_of_scope",
+    "expected": null
+  },
+  {
+    "id": "edit_098",
+    "base_plan": "chat_layout-5674a9",
+    "command": "put a door between the kitchen and the sky",
+    "valid": false,
+    "kind": "unknown_target",
+    "expected": null
+  },
+  {
+    "id": "edit_099",
+    "base_plan": "chat_layout-5758af",
+    "command": "delete the house",
+    "valid": false,
+    "kind": "destructive",
+    "expected": null
+  }
+]

@@ -1,0 +1,2941 @@
+[
+  {
+    "id": "gen_core_000",
+    "tag": "core",
+    "prompt": "Design an 1800 sq ft plot for me: 4 bedrooms, 2 baths, a kitchen and a living room. The kitchen should open onto the living room. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.92,
+        12.92
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_001",
+    "tag": "core",
+    "prompt": "I want a 5 bedroom house has 5 bedrooms, 3 bath rooms, one kitchen and a lounge on a 40 by 50 ft plot. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_002",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 2000 sq ft plot with 3 bed, 2 bathrooms, a kitchen and one living room. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_003",
+    "tag": "core",
+    "prompt": "We are building a 40 by 50 ft plot. It needs 2 bedrooms, 1 baths, one kitchen and a living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_004",
+    "tag": "core",
+    "prompt": "Family home on a 40 by 50 ft plot: a 4 bedroom house has 4 bedrooms, 2 bath rooms, a kitchen and a lounge. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_005",
+    "tag": "core",
+    "prompt": "Can you plan a 40 by 50 ft plot that has 3 bed, 2 bathrooms, one kitchen and one living room? The kitchen should open onto the living room. A bedroom must be next to the bathroom. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_006",
+    "tag": "core",
+    "prompt": "Design a 5 marla plot, about 11 by 15 m for me: 1 bedrooms, 1 baths, a kitchen and a living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        11.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_007",
+    "tag": "core",
+    "prompt": "I want a 5 bedroom house has 5 bedrooms, 3 bath rooms, one kitchen and a lounge on a 5 marla plot, about 11 by 15 m. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        11.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_008",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 12 m by 15 m plot with 5 bed, 3 bathrooms, a kitchen and one living room. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_009",
+    "tag": "core",
+    "prompt": "We are building a 30 by 60 ft plot. It needs 3 bedrooms, 2 baths, one kitchen, a living room and a store room. The study should open off the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_010",
+    "tag": "core",
+    "prompt": "Family home on a 5 marla plot, about 11 by 15 m: a 3 bedroom house has 3 bedrooms, 2 bath rooms, a kitchen and a lounge. The kitchen should open onto the living room. A bedroom must be next to the bathroom. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        11.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_011",
+    "tag": "core",
+    "prompt": "Can you plan an 1800 sq ft plot that has 3 bed, 2 bathrooms, one kitchen, one living room and a prayer room? The study should open off the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        12.92,
+        12.92
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_012",
+    "tag": "core",
+    "prompt": "Design a 5 marla plot, about 11 by 15 m for me: 2 bedrooms, 1 baths, a kitchen and a living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        11.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_013",
+    "tag": "core",
+    "prompt": "I want a 3 bedroom house has 3 bedrooms, 2 bath rooms, one kitchen and a lounge on an 1800 sq ft plot. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.92,
+        12.92
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_014",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 10 marla plot, about 15 by 22 m with 5 bed, 3 bathrooms, a kitchen and one living room. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_015",
+    "tag": "core",
+    "prompt": "We are building a 10 marla plot, about 15 by 22 m. It needs 2 bedrooms, 1 baths, one kitchen and a living room. A bedroom must be next to the bathroom. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_016",
+    "tag": "core",
+    "prompt": "Family home on an 1800 sq ft plot: a 2 bedroom house has 2 bedrooms, 1 bath rooms, a kitchen and a lounge. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.92,
+        12.92
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_017",
+    "tag": "core",
+    "prompt": "Can you plan a 5 marla plot, about 11 by 15 m that has 3 bed, 2 bathrooms, one kitchen, one living room and a prayer room? The study should open off the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        11.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_018",
+    "tag": "core",
+    "prompt": "Design a 40 by 50 ft plot for me: 3 bedrooms, 2 baths, a kitchen, a living room and a prayer room. The study should open off the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_019",
+    "tag": "core",
+    "prompt": "I want a 5 bedroom house has 5 bedrooms, 3 bath rooms, one kitchen and a lounge on an 1800 sq ft plot. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.92,
+        12.92
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_020",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 2000 sq ft plot with 3 bed, 2 bathrooms, a kitchen, one living room and a dining room. The study should open off the living room. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_021",
+    "tag": "core",
+    "prompt": "We are building a 10 marla plot, about 15 by 22 m. It needs 4 bedrooms, 2 baths, one kitchen and a living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_022",
+    "tag": "core",
+    "prompt": "Family home on a 2000 sq ft plot: a 4 bedroom house has 4 bedrooms, 2 bath rooms, a kitchen and a lounge. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_023",
+    "tag": "core",
+    "prompt": "Can you plan a 12 m by 15 m plot that has 1 bed, 1 bathrooms, one kitchen and one living room? The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_024",
+    "tag": "core",
+    "prompt": "Design a 2000 sq ft plot for me: 5 bedrooms, 3 baths, a kitchen and a living room. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_025",
+    "tag": "core",
+    "prompt": "I want a 1 bedroom house has 1 bedrooms, 1 bath rooms, one kitchen and a lounge on a 10 marla plot, about 15 by 22 m. The kitchen should open onto the living room. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_026",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 30 by 60 ft plot with 1 bed, 1 bathrooms, a kitchen and one living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_027",
+    "tag": "core",
+    "prompt": "We are building a 40 by 50 ft plot. It needs 1 bedrooms, 1 baths, one kitchen and a living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_028",
+    "tag": "core",
+    "prompt": "Family home on a 10 marla plot, about 15 by 22 m: a 3 bedroom house has 3 bedrooms, 2 bath rooms, a kitchen, a lounge and a garage. The study should open off the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_029",
+    "tag": "core",
+    "prompt": "Can you plan a 12 m by 15 m plot that has 2 bed, 1 bathrooms, one kitchen and one living room? A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_030",
+    "tag": "core",
+    "prompt": "Design a 2000 sq ft plot for me: 1 bedrooms, 1 baths, a kitchen and a living room. The kitchen should open onto the living room. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_031",
+    "tag": "core",
+    "prompt": "I want a 4 bedroom house has 4 bedrooms, 2 bath rooms, one kitchen and a lounge on a 12 m by 15 m plot. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_032",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 2000 sq ft plot with 2 bed, 1 bathrooms, a kitchen and one living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_033",
+    "tag": "core",
+    "prompt": "We are building a 12 m by 15 m plot. It needs 3 bedrooms, 2 baths, one kitchen, a living room and a store room. The study should open off the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_034",
+    "tag": "core",
+    "prompt": "Family home on a 30 by 60 ft plot: a 4 bedroom house has 4 bedrooms, 2 bath rooms, a kitchen and a lounge. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_035",
+    "tag": "core",
+    "prompt": "Can you plan a 10 marla plot, about 15 by 22 m that has 3 bed, 2 bathrooms, one kitchen and one living room? The kitchen should open onto the living room. A bedroom must be next to the bathroom. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_036",
+    "tag": "core",
+    "prompt": "Design a 30 by 60 ft plot for me: 5 bedrooms, 3 baths, a kitchen and a living room. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_037",
+    "tag": "core",
+    "prompt": "I want a 3 bedroom house has 3 bedrooms, 2 bath rooms, one kitchen and a lounge on a 12 m by 15 m plot. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_038",
+    "tag": "core",
+    "prompt": "Please draw a plan for an 1800 sq ft plot with 1 bed, 1 bathrooms, a kitchen and one living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.92,
+        12.92
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_039",
+    "tag": "core",
+    "prompt": "We are building a 5 marla plot, about 11 by 15 m. It needs 4 bedrooms, 2 baths, one kitchen and a living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        11.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_040",
+    "tag": "core",
+    "prompt": "Family home on a 30 by 60 ft plot: a 3 bedroom house has 3 bedrooms, 2 bath rooms, a kitchen and a lounge. The kitchen should open onto the living room. A bedroom must be next to the bathroom. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_041",
+    "tag": "core",
+    "prompt": "Can you plan a 30 by 60 ft plot that has 2 bed, 1 bathrooms, one kitchen and one living room? A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_042",
+    "tag": "core",
+    "prompt": "Design an 1800 sq ft plot for me: 4 bedrooms, 2 baths, a kitchen and a living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.92,
+        12.92
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_043",
+    "tag": "core",
+    "prompt": "I want a 5 bedroom house has 5 bedrooms, 3 bath rooms, one kitchen and a lounge on a 40 by 50 ft plot. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_044",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 2000 sq ft plot with 3 bed, 2 bathrooms, a kitchen and one living room. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_045",
+    "tag": "core",
+    "prompt": "We are building a 40 by 50 ft plot. It needs 2 bedrooms, 1 baths, one kitchen and a living room. A bedroom must be next to the bathroom. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_046",
+    "tag": "core",
+    "prompt": "Family home on a 40 by 50 ft plot: a 4 bedroom house has 4 bedrooms, 2 bath rooms, a kitchen and a lounge. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_047",
+    "tag": "core",
+    "prompt": "Can you plan a 40 by 50 ft plot that has 3 bed, 2 bathrooms, one kitchen and one living room? The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_048",
+    "tag": "core",
+    "prompt": "Design a 5 marla plot, about 11 by 15 m for me: 1 bedrooms, 1 baths, a kitchen and a living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        11.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_049",
+    "tag": "core",
+    "prompt": "I want a 5 bedroom house has 5 bedrooms, 3 bath rooms, one kitchen and a lounge on a 5 marla plot, about 11 by 15 m. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        11.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_050",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 12 m by 15 m plot with 5 bed, 3 bathrooms, a kitchen and one living room. The kitchen should open onto the living room. A bedroom must be next to the bathroom. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_051",
+    "tag": "core",
+    "prompt": "We are building a 30 by 60 ft plot. It needs 3 bedrooms, 2 baths, one kitchen, a living room and a store room. The study should open off the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_052",
+    "tag": "core",
+    "prompt": "Family home on a 5 marla plot, about 11 by 15 m: a 3 bedroom house has 3 bedrooms, 2 bath rooms, a kitchen and a lounge. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        11.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_053",
+    "tag": "core",
+    "prompt": "Can you plan an 1800 sq ft plot that has 3 bed, 2 bathrooms, one kitchen, one living room and a prayer room? The study should open off the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        12.92,
+        12.92
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_054",
+    "tag": "core",
+    "prompt": "Design a 5 marla plot, about 11 by 15 m for me: 2 bedrooms, 1 baths, a kitchen and a living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        11.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_055",
+    "tag": "core",
+    "prompt": "I want a 3 bedroom house has 3 bedrooms, 2 bath rooms, one kitchen and a lounge on an 1800 sq ft plot. The kitchen should open onto the living room. A bedroom must be next to the bathroom. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.92,
+        12.92
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_056",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 10 marla plot, about 15 by 22 m with 5 bed, 3 bathrooms, a kitchen and one living room. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_057",
+    "tag": "core",
+    "prompt": "We are building a 10 marla plot, about 15 by 22 m. It needs 2 bedrooms, 1 baths, one kitchen and a living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_058",
+    "tag": "core",
+    "prompt": "Family home on an 1800 sq ft plot: a 2 bedroom house has 2 bedrooms, 1 bath rooms, a kitchen and a lounge. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.92,
+        12.92
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_059",
+    "tag": "core",
+    "prompt": "Can you plan a 5 marla plot, about 11 by 15 m that has 3 bed, 2 bathrooms, one kitchen, one living room and a prayer room? The study should open off the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        11.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_060",
+    "tag": "core",
+    "prompt": "Design a 40 by 50 ft plot for me: 3 bedrooms, 2 baths, a kitchen, a living room and a prayer room. The study should open off the living room. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_061",
+    "tag": "core",
+    "prompt": "I want a 5 bedroom house has 5 bedrooms, 3 bath rooms, one kitchen and a lounge on an 1800 sq ft plot. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.92,
+        12.92
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_062",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 2000 sq ft plot with 3 bed, 2 bathrooms, a kitchen, one living room and a dining room. The study should open off the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_063",
+    "tag": "core",
+    "prompt": "We are building a 10 marla plot, about 15 by 22 m. It needs 4 bedrooms, 2 baths, one kitchen and a living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_064",
+    "tag": "core",
+    "prompt": "Family home on a 2000 sq ft plot: a 4 bedroom house has 4 bedrooms, 2 bath rooms, a kitchen and a lounge. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_065",
+    "tag": "core",
+    "prompt": "Can you plan a 12 m by 15 m plot that has 1 bed, 1 bathrooms, one kitchen and one living room? The kitchen should open onto the living room. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_066",
+    "tag": "core",
+    "prompt": "Design a 2000 sq ft plot for me: 5 bedrooms, 3 baths, a kitchen and a living room. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_067",
+    "tag": "core",
+    "prompt": "I want a 1 bedroom house has 1 bedrooms, 1 bath rooms, one kitchen and a lounge on a 10 marla plot, about 15 by 22 m. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_068",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 30 by 60 ft plot with 1 bed, 1 bathrooms, a kitchen and one living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_069",
+    "tag": "core",
+    "prompt": "We are building a 40 by 50 ft plot. It needs 1 bedrooms, 1 baths, one kitchen and a living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.19,
+        15.24
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_070",
+    "tag": "core",
+    "prompt": "Family home on a 10 marla plot, about 15 by 22 m: a 3 bedroom house has 3 bedrooms, 2 bath rooms, a kitchen, a lounge and a garage. The study should open off the living room. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_071",
+    "tag": "core",
+    "prompt": "Can you plan a 12 m by 15 m plot that has 2 bed, 1 bathrooms, one kitchen and one living room? A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_072",
+    "tag": "core",
+    "prompt": "Design a 2000 sq ft plot for me: 1 bedrooms, 1 baths, a kitchen and a living room. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_core_073",
+    "tag": "core",
+    "prompt": "I want a 4 bedroom house has 4 bedrooms, 2 bath rooms, one kitchen and a lounge on a 12 m by 15 m plot. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_074",
+    "tag": "core",
+    "prompt": "Please draw a plan for a 2000 sq ft plot with 2 bed, 1 bathrooms, a kitchen and one living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_075",
+    "tag": "core",
+    "prompt": "We are building a 12 m by 15 m plot. It needs 3 bedrooms, 2 baths, one kitchen, a living room and a store room. The study should open off the living room. Keep every room inside the plot and make the rooms reachable.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1,
+        "other": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "other",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_076",
+    "tag": "core",
+    "prompt": "Family home on a 30 by 60 ft plot: a 4 bedroom house has 4 bedrooms, 2 bath rooms, a kitchen and a lounge. The kitchen should open onto the living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_077",
+    "tag": "core",
+    "prompt": "Can you plan a 10 marla plot, about 15 by 22 m that has 3 bed, 2 bathrooms, one kitchen and one living room? The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_078",
+    "tag": "core",
+    "prompt": "Design a 30 by 60 ft plot for me: 5 bedrooms, 3 baths, a kitchen and a living room. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 5,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_core_079",
+    "tag": "core",
+    "prompt": "I want a 3 bedroom house has 3 bedrooms, 2 bath rooms, one kitchen and a lounge on a 12 m by 15 m plot. The kitchen should open onto the living room. A bedroom must be next to the bathroom.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_000",
+    "tag": "edge",
+    "prompt": "I need a house.",
+    "gt": {
+      "counts": null,
+      "plot_m": null,
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_001",
+    "tag": "edge",
+    "prompt": "Mujhe 3 bedroom aur 2 bathroom wala ghar chahiye, kitchen aur lounge bhi ho, plot 30 by 60 ft.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_002",
+    "tag": "edge",
+    "prompt": "3 bedroms and 2 batrooms on a 30x60 plot, open plan living",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_003",
+    "tag": "edge",
+    "prompt": "design me a pretty little home for my family we are four people and we also work from home so we need a study",
+    "gt": {
+      "counts": null,
+      "plot_m": null,
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_004",
+    "tag": "edge",
+    "prompt": "a modern open plan house, not too big, two toilets, kitchen at the back, parking outside",
+    "gt": {
+      "counts": null,
+      "plot_m": null,
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_005",
+    "tag": "edge",
+    "prompt": "Plan a 500 sq ft apartment with one bedroom, one bathroom and a kitchenette.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        6.82,
+        6.82
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_edge_006",
+    "tag": "edge",
+    "prompt": "10 marla house, 4 bedrooms, 3 bathrooms, kitchen, lounge and a dining area on the ground floor.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_007",
+    "tag": "edge",
+    "prompt": "Build a house of 180 square metres with 3 bedrooms, 2 bathrooms, a kitchen and a living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.63,
+        13.63
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_008",
+    "tag": "edge",
+    "prompt": "60 square yard plot please, 2 bedrooms, 1 bathroom, small kitchen and a sitting room.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        7.12,
+        7.12
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_009",
+    "tag": "edge",
+    "prompt": "12 by 15 m plot, 3 bedrooms, 2 bathrooms, living room about 26 m2, kitchen about 11 m2, and a hall.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.0,
+        15.0
+      ],
+      "adjacencies": [],
+      "areas": {
+        "living_room": 26.0,
+        "kitchen": 11.0
+      },
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_010",
+    "tag": "edge",
+    "prompt": "I want a 30x40 ft plot with 2 bedrooms, 1 bathroom, a living room of about 20 m2 and a kitchen of about 9 m2.",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        12.19
+      ],
+      "adjacencies": [],
+      "areas": {
+        "living_room": 20.0,
+        "kitchen": 9.0
+      },
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_011",
+    "tag": "edge",
+    "prompt": "On a 10 by 12 m plot build 4 bedrooms, 2 bathrooms, a living room no smaller than 24 m2, and a kitchen of 12 m2.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        10.0,
+        12.0
+      ],
+      "adjacencies": [],
+      "areas": {
+        "living_room": 24.0,
+        "kitchen": 12.0
+      },
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_012",
+    "tag": "edge",
+    "prompt": "Joint family home on a 40 by 60 ft plot: 6 bedrooms, 4 bathrooms, kitchen, two living rooms and a dining room.",
+    "gt": {
+      "counts": {
+        "bedroom": 6,
+        "bathroom": 4,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        12.19,
+        18.29
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_013",
+    "tag": "edge",
+    "prompt": "Studio flat of 400 sq ft: one bathroom, a kitchenette and a sleeping area.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        6.72,
+        6.72
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_edge_014",
+    "tag": "edge",
+    "prompt": "1 bedroom apartment on a 6 by 6 m plot, 1 bathroom, kitchen and living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 1,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        6.0,
+        6.0
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": []
+    }
+  },
+  {
+    "id": "gen_edge_015",
+    "tag": "edge",
+    "prompt": "10 bedrooms and 4 bathrooms on a 6 by 6 m plot, plus kitchen and living room.",
+    "gt": {
+      "counts": {
+        "bedroom": 10,
+        "bathroom": 4,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        6.0,
+        6.0
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ],
+      "boundary_conflict": true
+    }
+  },
+  {
+    "id": "gen_edge_016",
+    "tag": "edge",
+    "prompt": "a mansion with 8 bedrooms, 5 bathrooms, home theatre, gym, lounge, kitchen and dining on a 30 by 30 m plot",
+    "gt": {
+      "counts": {
+        "bedroom": 8,
+        "bathroom": 5,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        30.0,
+        30.0
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_017",
+    "tag": "edge",
+    "prompt": "8 by 8 m plot with 4 bedrooms and 4 bathrooms, kitchen and living room. Also keep every bedroom at 25 m2.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 4,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        8.0,
+        8.0
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ],
+      "contradictory": true
+    }
+  },
+  {
+    "id": "gen_edge_018",
+    "tag": "edge",
+    "prompt": "Make the living room 40 m2 and the kitchen 15 m2 but the plot must stay 8 by 8 m, with 3 bedrooms and 2 bathrooms.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        8.0,
+        8.0
+      ],
+      "adjacencies": [],
+      "areas": {
+        "living_room": 40.0,
+        "kitchen": 15.0
+      },
+      "allow_extra": [
+        "hall"
+      ],
+      "contradictory": true
+    }
+  },
+  {
+    "id": "gen_edge_019",
+    "tag": "edge",
+    "prompt": "30 by 60 ft plot, 3 bedrooms, 2 bathrooms, kitchen, living room. The bathroom must be inside the bedroom with no door. The kitchen must be 60 m2.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [],
+      "areas": {
+        "kitchen": 60.0
+      },
+      "allow_extra": [
+        "hall"
+      ],
+      "contradictory": true
+    }
+  },
+  {
+    "id": "gen_edge_020",
+    "tag": "edge",
+    "prompt": "We are a family of six building our first home on a 30 by 60 ft plot in Karachi. Please give us three bedrooms, two bathrooms, a kitchen that opens onto the living room, a separate dining area, a small study corner, a store room and a covered porch at the front. The master bedroom should be at the back of the house for privacy, the children's rooms should share the second bathroom, and the kitchen should be close to the entrance so groceries are easy to carry in. We would like two windows in the living room, one in each bedroom and one in the kitchen. Keep the layout simple, do not waste space on long corridors, and keep every room reachable from the entrance.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_021",
+    "tag": "edge",
+    "prompt": "Ground floor only. 4 bedrooms. 3 of them ensuite. Big lounge. Open kitchen with an island. Store room under the stairs. Front lawn ignored. Plot is 50 by 70 ft. Keep the guest bedroom away from the family bedrooms.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.24,
+        21.34
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_022",
+    "tag": "edge",
+    "prompt": "two bedroom house with two bath rooms a big kitchen a lounge a dining room a store and a car porch on a 45 by 70 ft plot and the bedrooms must not share a wall with the lounge",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        13.72,
+        21.34
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_023",
+    "tag": "edge",
+    "prompt": "3 bedrooms 2 bathrooms on 30x60. Kitchen should be next to the dining room, living room at the front, master bedroom at the back with an attached bathroom, and a small store near the kitchen.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [
+        [
+          "kitchen",
+          "living_room"
+        ],
+        [
+          "bedroom",
+          "bathroom"
+        ]
+      ],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_024",
+    "tag": "edge",
+    "prompt": "Design another option for a 3 bedroom, 2 bathroom house on a 30 by 60 ft plot with an open kitchen.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ],
+      "variant": true
+    }
+  },
+  {
+    "id": "gen_edge_025",
+    "tag": "edge",
+    "prompt": "studio",
+    "gt": {
+      "counts": null,
+      "plot_m": null,
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_026",
+    "tag": "edge",
+    "prompt": "Plot size 30x60 ft. Bedrooms 3. Bathrooms 2. Kitchen yes. Lounge yes.",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 2,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_027",
+    "tag": "edge",
+    "prompt": "HOUSE WITH 3 BEDROOMS, 1 BATHROOM, KITCHEN AND LIVING ROOM ON A 30 BY 60 FEET PLOT",
+    "gt": {
+      "counts": {
+        "bedroom": 3,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        9.14,
+        18.29
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_028",
+    "tag": "edge",
+    "prompt": "bedrooms: 2, bathrooms: 1, plot: 10x12m, kitchen, living room, hall",
+    "gt": {
+      "counts": {
+        "bedroom": 2,
+        "bathroom": 1,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        10.0,
+        12.0
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall"
+      ]
+    }
+  },
+  {
+    "id": "gen_edge_029",
+    "tag": "edge",
+    "prompt": "I already have a 4 bedroom house design, I just want to see a completely different arrangement of the same rooms: 4 bedrooms, 3 bathrooms, kitchen, living room and a hall on a 15 by 22 m plot.",
+    "gt": {
+      "counts": {
+        "bedroom": 4,
+        "bathroom": 3,
+        "kitchen": 1,
+        "living_room": 1
+      },
+      "plot_m": [
+        15.0,
+        22.0
+      ],
+      "adjacencies": [],
+      "areas": {},
+      "allow_extra": [
+        "hall",
+        "other"
+      ]
+    }
+  }
+]
