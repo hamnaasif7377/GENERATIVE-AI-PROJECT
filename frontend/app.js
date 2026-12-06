@@ -104,6 +104,8 @@
     return el;
   }
 
+  const API_BASE = "https://layout-charlotte-arg-knows.trycloudflare.com";
+
   async function api(method, path, body) {
     const opts = { method, headers: {} };
     if (body instanceof FormData) {
@@ -112,7 +114,7 @@
       opts.headers['Content-Type'] = 'application/json';
       opts.body = JSON.stringify(body);
     }
-    const res = await fetch(path, opts);
+    const res = await fetch(API_BASE + path, opts);
     let data = null;
     try { data = await res.json(); } catch { /* empty body */ }
     if (!res.ok) {
