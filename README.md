@@ -244,3 +244,7 @@ docs/               Proposal and project notes
 - Generated plans and version history under `data/generated/` are local runtime data.
 - Telegram sharing was replaced by SMTP email sharing.
 - The evaluation report reflects the committed raw runs; rerunning the suites will append to the existing JSONL files, so remove the relevant `results/eval/<suite>.json` first if you want a clean run.
+
+## 🌐 Live Deployment
+- **Frontend (Vercel):** [https://generative-ai-project-frontend-three.vercel.app/](https://generative-ai-project-frontend-three.vercel.app/)
+- **Backend API (Cloudflare Tunnel):** [https://layout-charlotte-arg-knows.trycloudflare.com](https://layout-charlotte-arg-knows.trycloudflare.com)
