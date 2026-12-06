@@ -80,9 +80,7 @@
 
 <div id="error"><div class="card">
   <b>Could not load the 3D model.</b>
-  <p>The viewer must be served over HTTP, not opened as a file. From the repository root run:</p>
-  <p><code>python3 -m http.server 8000</code></p>
-  <p>then open <code>http://localhost:8000/viewer.html?model=/results/3d/high_quality_architectural_22.glb</code></p>
+  <p>The viewer could not reach the 3D model. Check that the backend is online and the model URL is reachable.</p>
   <p id="errorDetail" style="color:#fca5a5"></p>
 </div></div>
 
@@ -102,6 +100,7 @@ import { PointerLockControls } from 'three/addons/controls/PointerLockControls.j
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const params = new URLSearchParams(location.search);
+const apiBase = (params.get('api') || '').replace(/\/$/, '');
 const modelUrl = params.get('model') || '/results/3d/high_quality_architectural_22.glb';
 const planLabel = params.get('name') || decodeURIComponent(modelUrl.split('/').pop().replace(/\.glb$/i, ''));
 document.getElementById('planName').textContent = planLabel;
@@ -378,7 +377,7 @@ async function fetchEntranceRoom(url) {
   const match = /\/api\/plans\/([^/]+)\/scene\.glb(?:\?|$)/.exec(url);
   if (!match) return null;
   try {
-    const res = await fetch(`/api/plans/${encodeURIComponent(decodeURIComponent(match[1]))}`);
+    const res = await fetch(`${apiBase}/api/plans/${encodeURIComponent(decodeURIComponent(match[1]))}`);
     if (!res.ok) return null;
     const plan = await res.json();
     const wanted = String(plan?.program?.entrance || '').toLowerCase();

@@ -104,7 +104,12 @@
     return el;
   }
 
-  const API_BASE = "https://layout-charlotte-arg-knows.trycloudflare.com";
+  const API_BASE = (
+    window.PLAN2WALK_API_BASE ??
+    (["localhost", "127.0.0.1"].includes(location.hostname)
+      ? ""
+      : "https://layout-charlotte-arg-knows.trycloudflare.com")
+  ).replace(/\/$/, "");
 
   async function api(method, path, body) {
     const opts = { method, headers: {} };
@@ -1040,13 +1045,13 @@
 
   function open3d() {
     if (!state.plan) return;
-    const model = `/api/plans/${encodeURIComponent(state.plan.plan_id)}/scene.glb`;
+    const model = `${API_BASE}/api/plans/${encodeURIComponent(state.plan.plan_id)}/scene.glb`;
     const name = state.plan.title || state.plan.plan_id;
     const overlay = $('viewerOverlay');
     const frame = $('viewerFrame');
     if (!overlay || !frame) return;
     $('viewerTitle').textContent = name;
-    frame.src = `/viewer.html?model=${encodeURIComponent(model)}&name=${encodeURIComponent(name)}`;
+    frame.src = `/viewer.html?model=${encodeURIComponent(model)}&api=${encodeURIComponent(API_BASE)}&name=${encodeURIComponent(name)}`;
     overlay.classList.add('show');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('viewer-open');
@@ -1074,13 +1079,13 @@
 
   function downloadJson() {
     if (!state.plan) return;
-    window.location.href = `/api/plans/${encodeURIComponent(state.plan.plan_id)}/export.json`;
+    window.location.href = `${API_BASE}/api/plans/${encodeURIComponent(state.plan.plan_id)}/export.json`;
   }
 
   async function downloadGlb() {
     if (!state.plan) return;
     try {
-      const res = await fetch(`/api/plans/${encodeURIComponent(state.plan.plan_id)}/scene.glb`);
+      const res = await fetch(`${API_BASE}/api/plans/${encodeURIComponent(state.plan.plan_id)}/scene.glb`);
       if (!res.ok) throw new Error(`GLB export failed (${res.status})`);
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
