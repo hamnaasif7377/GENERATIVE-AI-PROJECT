@@ -1046,7 +1046,7 @@
     const frame = $('viewerFrame');
     if (!overlay || !frame) return;
     $('viewerTitle').textContent = name;
-    frame.src = `/frontend/viewer.html?model=${encodeURIComponent(model)}&name=${encodeURIComponent(name)}`;
+    frame.src = `/viewer.html?model=${encodeURIComponent(model)}&name=${encodeURIComponent(name)}`;
     overlay.classList.add('show');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('viewer-open');

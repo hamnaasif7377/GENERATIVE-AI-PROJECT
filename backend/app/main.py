@@ -47,7 +47,15 @@ async def no_stale_frontend(request, call_next):
     """
     response = await call_next(request)
     path = request.url.path
-    if path == "/" or path.startswith("/frontend/"):
+    frontend_assets = {
+        "/",
+        "/app.html",
+        "/app.css",
+        "/app.js",
+        "/gallery.html",
+        "/viewer.html",
+    }
+    if path in frontend_assets or path.startswith(("/frontend/", "/vendor/")):
         response.headers["Cache-Control"] = "no-store, max-age=0, must-revalidate"
         response.headers["Pragma"] = "no-cache"
     return response
@@ -442,3 +450,9 @@ def index():
     if not target.exists():
         return {"service": "Plan2Walk", "docs": "/docs"}
     return FileResponse(target)
+
+
+# Serve the frontend assets at the site root too. The app shell uses root-relative
+# paths such as /app.css and /app.js, which also match the Vercel deployment.
+if FRONTEND.exists():
+    app.mount("/", StaticFiles(directory=str(FRONTEND), html=True), name="frontend-root")

@@ -1,0 +1,444 @@
+{
+  "plan_id": "2_bedroom_apartment-cdecac",
+  "title": "2 Bedroom Apartment",
+  "units": "m",
+  "grid": 1.0,
+  "plan_width_m": 1.0,
+  "wall_height": 2.7,
+  "plot": {
+    "width_m": 12.0,
+    "depth_m": 10.0
+  },
+  "vertices": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      6.65
+    ],
+    [
+      0.0,
+      10.0
+    ],
+    [
+      5.55,
+      0.0
+    ],
+    [
+      5.55,
+      5.7
+    ],
+    [
+      5.55,
+      6.65
+    ],
+    [
+      5.55,
+      10.0
+    ],
+    [
+      12.0,
+      0.0
+    ],
+    [
+      12.0,
+      5.7
+    ],
+    [
+      12.0,
+      10.0
+    ]
+  ],
+  "walls": [
+    {
+      "id": 0,
+      "a": 0,
+      "b": 1,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        null,
+        1
+      ]
+    },
+    {
+      "id": 1,
+      "a": 1,
+      "b": 2,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        null,
+        3
+      ]
+    },
+    {
+      "id": 2,
+      "a": 3,
+      "b": 4,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": 3,
+      "a": 4,
+      "b": 5,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 4,
+      "a": 5,
+      "b": 6,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": 5,
+      "a": 7,
+      "b": 8,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        0,
+        null
+      ]
+    },
+    {
+      "id": 6,
+      "a": 8,
+      "b": 9,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        2,
+        null
+      ]
+    },
+    {
+      "id": 7,
+      "a": 0,
+      "b": 3,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        null,
+        1
+      ]
+    },
+    {
+      "id": 8,
+      "a": 3,
+      "b": 7,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        null,
+        0
+      ]
+    },
+    {
+      "id": 9,
+      "a": 4,
+      "b": 8,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": 10,
+      "a": 1,
+      "b": 5,
+      "cls": "interior",
+      "thickness": 0.1,
+      "adjacent_rooms": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": 11,
+      "a": 2,
+      "b": 6,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        3,
+        null
+      ]
+    },
+    {
+      "id": 12,
+      "a": 6,
+      "b": 9,
+      "cls": "exterior",
+      "thickness": 0.2,
+      "adjacent_rooms": [
+        2,
+        null
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": 0,
+      "type": "bedroom",
+      "name": "Bedroom 1",
+      "source_name": "Bedroom 1",
+      "windows": 1,
+      "doors": 1,
+      "polygon": [
+        [
+          5.55,
+          0.0
+        ],
+        [
+          12.0,
+          0.0
+        ],
+        [
+          12.0,
+          5.7
+        ],
+        [
+          5.55,
+          5.7
+        ]
+      ],
+      "area_m2": 36.77
+    },
+    {
+      "id": 1,
+      "type": "bedroom",
+      "name": "Bedroom 2",
+      "source_name": "Bedroom 2",
+      "windows": 1,
+      "doors": 1,
+      "polygon": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          5.55,
+          0.0
+        ],
+        [
+          5.55,
+          6.65
+        ],
+        [
+          0.0,
+          6.65
+        ]
+      ],
+      "area_m2": 36.91
+    },
+    {
+      "id": 2,
+      "type": "kitchen",
+      "name": "Kitchen",
+      "source_name": "Kitchen",
+      "windows": 1,
+      "doors": 1,
+      "polygon": [
+        [
+          5.55,
+          5.7
+        ],
+        [
+          12.0,
+          5.7
+        ],
+        [
+          12.0,
+          10.0
+        ],
+        [
+          5.55,
+          10.0
+        ]
+      ],
+      "area_m2": 27.73
+    },
+    {
+      "id": 3,
+      "type": "bathroom",
+      "name": "Bathroom",
+      "source_name": "Bathroom",
+      "windows": 0,
+      "doors": 1,
+      "polygon": [
+        [
+          0.0,
+          6.65
+        ],
+        [
+          5.55,
+          6.65
+        ],
+        [
+          5.55,
+          10.0
+        ],
+        [
+          0.0,
+          10.0
+        ]
+      ],
+      "area_m2": 18.59
+    }
+  ],
+  "openings": [
+    {
+      "id": 0,
+      "kind": "door",
+      "wall": 8,
+      "offset": 2.75,
+      "width": 0.95,
+      "sill": 0.0,
+      "height": 2.05
+    },
+    {
+      "id": 1,
+      "kind": "door",
+      "wall": 2,
+      "offset": 2.43,
+      "width": 0.85,
+      "sill": 0.0,
+      "height": 2.05
+    },
+    {
+      "id": 2,
+      "kind": "door",
+      "wall": 9,
+      "offset": 2.8,
+      "width": 0.85,
+      "sill": 0.0,
+      "height": 2.05
+    },
+    {
+      "id": 3,
+      "kind": "door",
+      "wall": 10,
+      "offset": 2.35,
+      "width": 0.85,
+      "sill": 0.0,
+      "height": 2.05
+    },
+    {
+      "id": 4,
+      "kind": "window",
+      "wall": 8,
+      "offset": 1.25,
+      "width": 1.4,
+      "sill": 0.9,
+      "height": 1.2
+    },
+    {
+      "id": 5,
+      "kind": "window",
+      "wall": 0,
+      "offset": 1.52,
+      "width": 1.4,
+      "sill": 0.9,
+      "height": 1.2
+    },
+    {
+      "id": 6,
+      "kind": "window",
+      "wall": 12,
+      "offset": 1.45,
+      "width": 1.4,
+      "sill": 0.9,
+      "height": 1.2
+    }
+  ],
+  "program": {
+    "title": "2 Bedroom Apartment",
+    "summary": "A compact 2-bedroom apartment with an open kitchen and bathroom, suitable for a 60m\u00b2 living space.",
+    "plot": {
+      "width_m": 12.0,
+      "depth_m": 10.0
+    },
+    "rooms": [
+      {
+        "name": "Bedroom 1",
+        "type": "bedroom",
+        "weight": 2.0,
+        "zone": "front",
+        "windows": 1,
+        "doors": 1
+      },
+      {
+        "name": "Bedroom 2",
+        "type": "bedroom",
+        "weight": 2.0,
+        "zone": "back",
+        "windows": 1,
+        "doors": 1
+      },
+      {
+        "name": "Kitchen",
+        "type": "kitchen",
+        "weight": 1.5,
+        "zone": "front",
+        "windows": 1,
+        "doors": 1
+      },
+      {
+        "name": "Bathroom",
+        "type": "bathroom",
+        "weight": 1.0,
+        "zone": "back",
+        "windows": 0,
+        "doors": 1
+      }
+    ],
+    "entrance": "Hall",
+    "notes": "Includes an open kitchen and bathroom, suitable for a 2-bedroom apartment.",
+    "variant": 0
+  },
+  "source": "ollama",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "repairs": [],
+    "metrics": {
+      "rooms": 4,
+      "walls": 13,
+      "openings": 7,
+      "doors": 4,
+      "windows": 3,
+      "area_m2": 120.0,
+      "min_room_m2": 18.6,
+      "wall_height_m": 2.7,
+      "scale_m_per_unit": 1.0
+    }
+  },
+  "prompt": "2 bedroom apartment, 60 m\u00b2, open kitchen and one bathroom",
+  "updated_at": 1796549980.44155,
+  "_version": {
+    "id": "1796549980443984800",
+    "label": "Created",
+    "at": 1796549980.4441772
+  }
+}
