@@ -104,11 +104,12 @@
     return el;
   }
 
+   // Allow override via window variable, otherwise use relative paths for local, or the new Cloudflare URL for prod
   const API_BASE = (
     window.PLAN2WALK_API_BASE ??
     (["localhost", "127.0.0.1"].includes(location.hostname)
       ? ""
-      : "https://layout-charlotte-arg-knows.trycloudflare.com")
+      : "https://von-recorder-previously-lauren.trycloudflare.com")
   ).replace(/\/$/, "");
 
   async function api(method, path, body) {
